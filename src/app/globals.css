@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --rim-black: #0b0a0b;
+  --video-black: #000000;
+  --carbon-disc: #222222;
+  --carbon-soft: #2e2d2e;
+  --silver-mist: #edebec;
+  --silver-rule: #d0cdce;
+  --silver-dim: #525051;
+  --magenta: #ab1076;
+  --magenta-bright: #d6018d;
+  --leaf-green: #0f8f11;
+  --leaf-button: #0b6e0d;
+  --leaf-button-hover: #08590a;
+  --tank-cobalt: #111e9a;
+}
+
+@theme inline {
+  --color-rim-black: var(--rim-black);
+  --color-carbon-disc: var(--carbon-disc);
+  --color-silver-mist: var(--silver-mist);
+  --color-silver-rule: var(--silver-rule);
+  --color-silver-dim: var(--silver-dim);
+  --color-magenta: var(--magenta);
+  --color-leaf-green: var(--leaf-green);
+  --color-leaf-button: var(--leaf-button);
+  --color-tank-cobalt: var(--tank-cobalt);
+  --font-heading: var(--font-baloo-chettan-2), "Baloo Chettan 2", system-ui, sans-serif;
+  --font-body: var(--font-noto-sans), var(--font-noto-sans-malayalam), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--rim-black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--silver-mist);
+  color: var(--carbon-disc);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+}
+
+/* Visible, high-contrast keyboard focus rings everywhere */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2.5px solid var(--tank-cobalt);
+  outline-offset: 3px;
+}
+
+.dark-surface a:focus-visible,
+.dark-surface button:focus-visible {
+  outline-color: #f4e8f0;
+}
+
+/* Hide native scrollbar on mobile horizontal category rail while preserving swipe */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth hairline transition for interactive links and rows */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle bottom padding clearance for sticky WhatsApp button on mobile */
+@media (max-width: 767px) {
+  footer {
+    padding-bottom: 5.5rem;
+  }
+}
