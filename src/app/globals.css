@@ -1,92 +1,242 @@
 @import "tailwindcss";
 
-:root {
-  --rim-black: #0b0a0b;
-  --video-black: #000000;
-  --carbon-disc: #222222;
-  --carbon-soft: #2e2d2e;
-  --silver-mist: #edebec;
-  --silver-rule: #d0cdce;
-  --silver-dim: #525051;
-  --magenta: #ab1076;
-  --magenta-bright: #d6018d;
-  --leaf-green: #0f8f11;
-  --leaf-button: #0b6e0d;
-  --leaf-button-hover: #08590a;
-  --tank-cobalt: #111e9a;
+/* ── MFH Brand Tokens (sampled directly from logo-transparent.png) ── */
+:root,
+[data-theme="dark"] {
+  --bg-page: #0b0a0b;          /* Logo outer ring (Rim Black) */
+  --bg-surface: #141314;       /* Subtle dark band */
+  --bg-elevated: #222222;      /* Logo perforated disc (Carbon Disc) */
+  --bg-elevated-2: #2b2a2b;    /* Interactive hover surface */
+  --bg-header: rgba(11, 10, 11, 0.9);
+  --bg-hero: #000000;          /* Seamless pitch-black for betta video */
+  --border-subtle: rgba(210, 209, 209, 0.13);
+  --border-strong: rgba(210, 209, 209, 0.28);
+  --text-primary: #edebec;     /* Logo brightest chrome highlight */
+  --text-secondary: #d2d1d1;   /* Logo silver chrome */
+  --text-muted: #a19fa0;       /* AA+ muted ink on #0b0a0b & #222222 */
+  --accent-magenta: #ab1076;   /* Logo M stroke */
+  --accent-magenta-bright: #d6018d;
+  --accent-magenta-text: #f376c6;
+  --accent-green: #0f8f11;     /* Logo leaf mark */
+  --accent-green-btn: #0b6e0d; /* AA+ button fill with white text */
+  --accent-green-btn-hover: #0d8510;
+  --accent-green-text: #62db65;
+  --accent-cobalt: #111e9a;    /* Logo H tips */
+  --accent-cobalt-text: #8e9dff;
+  --carbon-dot: rgba(255, 255, 255, 0.045);
+  --shimmer-a: #1a191a;
+  --shimmer-b: #282728;
+  --focus-ring: #f376c6;
+  --shadow-card: 0 18px 44px -24px rgba(0, 0, 0, 0.85);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-page: #f5f3f4;          /* Cool chrome daylight paper */
+  --bg-surface: #ece9ea;       /* Silver Mist secondary band */
+  --bg-elevated: #fcfbfc;      /* Clean plate surface */
+  --bg-elevated-2: #e3dfe1;    /* Subtle hover surface */
+  --bg-header: rgba(245, 243, 244, 0.92);
+  --bg-hero: #000000;          /* Keeps black-ground betta footage seamless */
+  --border-subtle: #d6d2d4;
+  --border-strong: #b8b3b6;
+  --text-primary: #0b0a0b;     /* Rim Black ink */
+  --text-secondary: #222222;   /* Carbon Disc ink */
+  --text-muted: #524f50;       /* AA+ muted ink on #f5f3f4 */
+  --accent-magenta: #ab1076;
+  --accent-magenta-bright: #c41286;
+  --accent-magenta-text: #990c68;
+  --accent-green: #0f8f11;
+  --accent-green-btn: #0b6e0d;
+  --accent-green-btn-hover: #08590a;
+  --accent-green-text: #0a630c;
+  --accent-cobalt: #111e9a;
+  --accent-cobalt-text: #111e9a;
+  --carbon-dot: rgba(11, 10, 11, 0.042);
+  --shimmer-a: #e5e2e3;
+  --shimmer-b: #f1eff0;
+  --focus-ring: #111e9a;
+  --shadow-card: 0 16px 38px -26px rgba(11, 10, 11, 0.28);
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-rim-black: var(--rim-black);
-  --color-carbon-disc: var(--carbon-disc);
-  --color-silver-mist: var(--silver-mist);
-  --color-silver-rule: var(--silver-rule);
-  --color-silver-dim: var(--silver-dim);
-  --color-magenta: var(--magenta);
-  --color-leaf-green: var(--leaf-green);
-  --color-leaf-button: var(--leaf-button);
-  --color-tank-cobalt: var(--tank-cobalt);
   --font-heading: var(--font-baloo-chettan-2), "Baloo Chettan 2", system-ui, sans-serif;
   --font-body: var(--font-noto-sans), var(--font-noto-sans-malayalam), system-ui, sans-serif;
 }
 
+/* Fluid root scale: smooth progression from 360px phone to 15"/17" laptop to 4K/TV */
 html {
+  font-size: clamp(15px, 0.14vw + 14.5px, 18.5px);
   scroll-behavior: smooth;
   overflow-x: clip;
-  background-color: var(--rim-black);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  background-color: var(--bg-page);
 }
 
 body {
   font-family: var(--font-body);
-  background-color: var(--silver-mist);
-  color: var(--carbon-disc);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
   overflow-x: clip;
   text-rendering: optimizeLegibility;
+  transition: background-color 240ms ease, color 240ms ease;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
 }
 
-/* Visible, high-contrast keyboard focus rings everywhere */
+/* Fluid container matching phone, tablet, 13", 15", 17", desktop & TV */
+.mfh-container {
+  width: 100%;
+  max-width: min(94vw, 1860px);
+  margin-inline: auto;
+  padding-inline: clamp(0.875rem, 2.8vw, 3.5rem);
+}
+
+/* Perforated carbon disc surface inspired directly by MFH's circular logo */
+.mfh-carbon-grid {
+  background-image: radial-gradient(circle, var(--carbon-dot) 1.5px, transparent 1.65px);
+  background-size: 16px 16px;
+}
+
+.mfh-carbon-grid-dark {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.055) 1.45px, transparent 1.6px);
+  background-size: 15px 15px;
+}
+
+/* Accessible focus outlines across both modes */
 a:focus-visible,
 button:focus-visible,
+input:focus-visible,
+select:focus-visible,
 summary:focus-visible {
-  outline: 2.5px solid var(--tank-cobalt);
-  outline-offset: 3px;
+  outline: 2.5px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
-.dark-surface a:focus-visible,
-.dark-surface button:focus-visible {
-  outline-color: #f4e8f0;
+.always-dark a:focus-visible,
+.always-dark button:focus-visible {
+  outline-color: #f376c6;
 }
 
-/* Hide native scrollbar on mobile horizontal category rail while preserving swipe */
+/* Hide scrollbars cleanly for swipeable category chips & strips */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
-
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
-/* Smooth hairline transition for interactive links and rows */
+/* ── Light, purposeful animations ── */
+
+/* 1. Branded top hairline loader sweeping logo triad on initial mount */
+@keyframes mfh-top-load {
+  0% { transform: scaleX(0); opacity: 1; }
+  65% { transform: scaleX(0.92); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+.mfh-load-bar {
+  transform-origin: left center;
+  background: linear-gradient(90deg, #ab1076 0%, #d6018d 38%, #0f8f11 72%, #111e9a 100%);
+  animation: mfh-top-load 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 2. Soft card/panel entrance when switching tabs or searching */
+@keyframes mfh-panel-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mfh-panel-in {
+  animation: mfh-panel-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 3. Image loading shimmer */
+@keyframes mfh-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.mfh-img-bg {
+  background: linear-gradient(
+    90deg,
+    var(--shimmer-a) 25%,
+    var(--shimmer-b) 50%,
+    var(--shimmer-a) 75%
+  );
+  background-size: 200% 100%;
+  animation: mfh-shimmer 1.8s ease-in-out infinite;
+}
+
+/* 4. Tactile click/press feedback + subtle light sheen on buttons */
+.mfh-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms ease,
+              border-color 180ms ease,
+              box-shadow 180ms ease;
+}
+
+.mfh-btn:active {
+  transform: scale(0.965);
+}
+
+.mfh-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-115%);
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.mfh-btn:hover::after {
+  transform: translateX(115%);
+}
+
+/* Ripple ring emitted on click inside TactileButton/Action links */
+@keyframes mfh-ripple {
+  0% { transform: scale(0); opacity: 0.45; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+.mfh-ripple-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+  animation: mfh-ripple 520ms ease-out forwards;
+}
+
+/* Respect reduced motion strictly */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .mfh-load-bar {
+    display: none;
+  }
+  .mfh-img-bg {
+    animation: none;
+    background: var(--shimmer-a);
+  }
 }
 
-/* Subtle bottom padding clearance for sticky WhatsApp button on mobile */
 @media (max-width: 767px) {
   footer {
     padding-bottom: 5.5rem;

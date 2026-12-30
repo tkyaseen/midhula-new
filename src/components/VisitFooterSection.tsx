@@ -10,6 +10,7 @@ import {
   MapPinIcon,
   WhatsAppIcon,
 } from "./Icons";
+import { TactileLink } from "./TactileLink";
 
 interface VisitFooterSectionProps {
   lang: Lang;
@@ -25,13 +26,12 @@ export function VisitFooterSection({ lang }: VisitFooterSectionProps) {
   return (
     <footer
       id="visit"
-      className="dark-surface scroll-mt-16 bg-[#0b0a0b] px-4 pt-16 text-[#edebec] sm:px-6 sm:pt-24 sm:pb-12"
+      className="always-dark mfh-carbon-grid-dark scroll-mt-16 border-t border-white/10 bg-[#0b0a0b] pt-16 text-[#edebec] sm:pb-12 sm:pt-20 lg:pt-24"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mfh-container">
         <div className="grid grid-cols-1 gap-12 pb-14 lg:grid-cols-12 lg:gap-10">
-          {/* Primary contact */}
           <div className="lg:col-span-6">
-            <h2 className="font-[family-name:var(--font-heading)] text-[clamp(1.85rem,5vw,2.75rem)] font-bold leading-[1.1] tracking-[-0.015em] text-[#edebec]">
+            <h2 className="font-[family-name:var(--font-heading)] text-[clamp(1.85rem,4vw,3.2rem)] font-bold leading-[1.1] tracking-[-0.018em] text-[#edebec]">
               {FARM_DATA.visitSection.heading[lang]}
             </h2>
             <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[#bebcbd] sm:text-base">
@@ -39,15 +39,15 @@ export function VisitFooterSection({ lang }: VisitFooterSectionProps) {
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
-              <a
+              <TactileLink
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-[#0b6e0d] px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#08590a]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[5px] bg-[#0b6e0d] px-5 py-3 text-[15px] font-semibold text-white hover:bg-[#0d8510]"
               >
                 <WhatsAppIcon className="h-5 w-5 shrink-0" />
                 <span>{FARM_DATA.visitSection.whatsappCta[lang]}</span>
-              </a>
+              </TactileLink>
             </div>
 
             <p className="mt-5 text-sm font-medium text-[#d2d1d1]">
@@ -55,7 +55,6 @@ export function VisitFooterSection({ lang }: VisitFooterSectionProps) {
             </p>
           </div>
 
-          {/* Structured contact details separated by clean hairlines */}
           <div className="divide-y divide-white/15 border-t border-white/15 lg:col-span-6 lg:border-t-0">
             <div className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between lg:pt-0">
               <span className="text-sm text-[#a5a3a4]">
@@ -129,15 +128,14 @@ export function VisitFooterSection({ lang }: VisitFooterSectionProps) {
           </div>
         </div>
 
-        {/* Minimal brand footer */}
         <div className="flex flex-col gap-4 border-t border-white/15 py-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <Image
               src={FARM_DATA.business.logoPath}
               alt="Midhula Farm Hut emblem"
-              width={32}
-              height={32}
-              className="h-8 w-8 rounded-full"
+              width={34}
+              height={34}
+              className="h-8.5 w-8.5 rounded-full ring-1 ring-white/20"
             />
             <div className="leading-tight">
               <p className="font-[family-name:var(--font-heading)] text-[15px] font-bold text-[#edebec]">

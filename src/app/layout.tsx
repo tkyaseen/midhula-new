@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Midhula Farm Hut — Ornamental & edible fish farm in Thrissur, Kerala",
   description:
-    "Family-run fish farm in Nooluvally, Chembuchira, Thrissur. Guppies, swordtails, platies, bettas, cichlids, crayfish, aquatic plants, live food and edible fish with courier delivery across India.",
+    "Family-run fish farm in Nooluvally, Chembuchira, Thrissur. Browse all 140+ guppies, swordtails, platies, bettas, cichlids, crayfish, aquatic plants, live food and prices with WhatsApp ordering across India.",
   alternates: {
     canonical: "/",
   },
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     siteName: FARM_DATA.business.name,
     title: "Midhula Farm Hut — Thrissur, Kerala",
     description:
-      "Find your need and feel the reality. Guppies, swordtails, bettas, cichlids, fish food and edible fish from Nooluvally, Chembuchira.",
+      "Find your need and feel the reality. Guppies, swordtails, bettas, cichlids, plants, fish food and edible fish from Nooluvally, Chembuchira.",
     images: [
       {
         url: FARM_DATA.business.ogImagePath,
@@ -71,6 +71,18 @@ export const metadata: Metadata = {
     images: [FARM_DATA.business.ogImagePath],
   },
 };
+
+const themeInitScript = `
+(function(){
+  try {
+    var saved = localStorage.getItem('mfh-theme');
+    var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -107,8 +119,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
       className={`${balooChettan2.variable} ${notoSans.variable} ${notoSansMalayalam.variable} antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-screen flex-col">
         <script
           type="application/ld+json"
