@@ -1,73 +1,79 @@
 @import "tailwindcss";
 
-/* ── MFH Brand Tokens (sampled directly from logo-transparent.png) ── */
+/* ── MFH Brand Tokens (strictly following logo-transparent.png in dark mode) ── */
 :root,
 [data-theme="dark"] {
-  --bg-page: #0b0a0b;          /* Logo outer ring (Rim Black) */
-  --bg-surface: #141314;       /* Subtle dark band */
-  --bg-elevated: #222222;      /* Logo perforated disc (Carbon Disc) */
-  --bg-elevated-2: #2b2a2b;    /* Interactive hover surface */
-  --bg-header: rgba(11, 10, 11, 0.9);
-  --bg-hero: #000000;          /* Seamless pitch-black for betta video */
-  --border-subtle: rgba(210, 209, 209, 0.13);
-  --border-strong: rgba(210, 209, 209, 0.28);
-  --text-primary: #edebec;     /* Logo brightest chrome highlight */
-  --text-secondary: #d2d1d1;   /* Logo silver chrome */
-  --text-muted: #a19fa0;       /* AA+ muted ink on #0b0a0b & #222222 */
+  --bg-page: #0a090a;          /* Rim Black outer ring */
+  --bg-surface: #131214;       /* Deep carbon band */
+  --bg-elevated: #1c1b1d;      /* Card surface step */
+  --bg-disc: #222222;          /* Exact perforated logo disc */
+  --bg-elevated-2: #28272a;    /* Hover elevation */
+  --bg-header: rgba(10, 9, 10, 0.88);
+  --bg-hero: #000000;
+  --border-subtle: rgba(237, 235, 236, 0.11);
+  --border-strong: rgba(237, 235, 236, 0.24);
+  --text-primary: #f2f0f1;     /* Chrome highlight */
+  --text-secondary: #d4d2d3;   /* Logo silver */
+  --text-muted: #9e9b9d;
   --accent-magenta: #ab1076;   /* Logo M stroke */
-  --accent-magenta-bright: #d6018d;
-  --accent-magenta-text: #f376c6;
+  --accent-magenta-bright: #e11d9c;
+  --accent-magenta-text: #f77bcc;
   --accent-green: #0f8f11;     /* Logo leaf mark */
-  --accent-green-btn: #0b6e0d; /* AA+ button fill with white text */
-  --accent-green-btn-hover: #0d8510;
-  --accent-green-text: #62db65;
+  --accent-green-btn: #0b7a0e; /* Crisp AA+ white-text button */
+  --accent-green-btn-hover: #0e9612;
+  --accent-green-text: #65e369;
   --accent-cobalt: #111e9a;    /* Logo H tips */
-  --accent-cobalt-text: #8e9dff;
-  --carbon-dot: rgba(255, 255, 255, 0.045);
-  --shimmer-a: #1a191a;
-  --shimmer-b: #282728;
-  --focus-ring: #f376c6;
-  --shadow-card: 0 18px 44px -24px rgba(0, 0, 0, 0.85);
+  --accent-cobalt-bright: #3b4ff5;
+  --accent-cobalt-text: #94a4ff;
+  --carbon-dot: rgba(255, 255, 255, 0.042);
+  --shimmer-a: #181719;
+  --shimmer-b: #252427;
+  --focus-ring: #f77bcc;
+  --shadow-card: 0 22px 54px -26px rgba(0, 0, 0, 0.9);
+  --shadow-pop: 0 28px 70px -20px rgba(0, 0, 0, 0.85);
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg-page: #f5f3f4;          /* Cool chrome daylight paper */
-  --bg-surface: #ece9ea;       /* Silver Mist secondary band */
-  --bg-elevated: #fcfbfc;      /* Clean plate surface */
-  --bg-elevated-2: #e3dfe1;    /* Subtle hover surface */
-  --bg-header: rgba(245, 243, 244, 0.92);
-  --bg-hero: #000000;          /* Keeps black-ground betta footage seamless */
-  --border-subtle: #d6d2d4;
-  --border-strong: #b8b3b6;
-  --text-primary: #0b0a0b;     /* Rim Black ink */
-  --text-secondary: #222222;   /* Carbon Disc ink */
-  --text-muted: #524f50;       /* AA+ muted ink on #f5f3f4 */
+  --bg-page: #f4f3f5;          /* Crisp Flipkart-clean chrome canvas */
+  --bg-surface: #eae7ea;       /* Soft surface contrast band */
+  --bg-elevated: #ffffff;      /* Pure daylight product surface */
+  --bg-disc: #222222;          /* Preserved for signature dark vendor card */
+  --bg-elevated-2: #e9e6ea;
+  --bg-header: rgba(255, 255, 255, 0.92);
+  --bg-hero: #000000;
+  --border-subtle: #e2dfe3;
+  --border-strong: #c8c3c9;
+  --text-primary: #0f0e10;
+  --text-secondary: #2c2a2e;
+  --text-muted: #5d595f;
   --accent-magenta: #ab1076;
-  --accent-magenta-bright: #c41286;
-  --accent-magenta-text: #990c68;
+  --accent-magenta-bright: #c51287;
+  --accent-magenta-text: #9c0d6b;
   --accent-green: #0f8f11;
   --accent-green-btn: #0b6e0d;
   --accent-green-btn-hover: #08590a;
   --accent-green-text: #0a630c;
   --accent-cobalt: #111e9a;
+  --accent-cobalt-bright: #1c2aaf;
   --accent-cobalt-text: #111e9a;
-  --carbon-dot: rgba(11, 10, 11, 0.042);
-  --shimmer-a: #e5e2e3;
-  --shimmer-b: #f1eff0;
+  --carbon-dot: rgba(15, 14, 16, 0.038);
+  --shimmer-a: #e8e5e8;
+  --shimmer-b: #f5f3f5;
   --focus-ring: #111e9a;
-  --shadow-card: 0 16px 38px -26px rgba(11, 10, 11, 0.28);
+  --shadow-card: 0 18px 40px -26px rgba(15, 14, 16, 0.22);
+  --shadow-pop: 0 26px 64px -18px rgba(15, 14, 16, 0.28);
   color-scheme: light;
 }
 
 @theme inline {
   --font-heading: var(--font-baloo-chettan-2), "Baloo Chettan 2", system-ui, sans-serif;
-  --font-body: var(--font-noto-sans), var(--font-noto-sans-malayalam), system-ui, sans-serif;
+  --font-body: var(--font-jakarta), var(--font-noto-sans-malayalam), system-ui, sans-serif;
 }
 
-/* Fluid root scale: smooth progression from 360px phone to 15"/17" laptop to 4K/TV */
+/* Fluid scale across phone -> tablet -> 13"/15"/17" laptop -> TV */
 html {
-  font-size: clamp(15px, 0.14vw + 14.5px, 18.5px);
+  font-size: clamp(14.5px, 0.14vw + 14.2px, 18px);
   scroll-behavior: smooth;
   overflow-x: clip;
   background-color: var(--bg-page);
@@ -86,41 +92,41 @@ h1, h2, h3, h4 {
   font-family: var(--font-heading);
 }
 
-/* Fluid container matching phone, tablet, 13", 15", 17", desktop & TV */
+/* Fluid container with generous breathing room up to 4K TVs */
 .mfh-container {
   width: 100%;
-  max-width: min(94vw, 1860px);
+  max-width: min(94vw, 1880px);
   margin-inline: auto;
-  padding-inline: clamp(0.875rem, 2.8vw, 3.5rem);
+  padding-inline: clamp(0.875rem, 2.5vw, 3.25rem);
 }
 
-/* Perforated carbon disc surface inspired directly by MFH's circular logo */
+/* Perforated carbon disc texture sampled directly from MFH's circular logo */
 .mfh-carbon-grid {
-  background-image: radial-gradient(circle, var(--carbon-dot) 1.5px, transparent 1.65px);
+  background-image: radial-gradient(circle, var(--carbon-dot) 1.4px, transparent 1.55px);
   background-size: 16px 16px;
 }
 
 .mfh-carbon-grid-dark {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.055) 1.45px, transparent 1.6px);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.055) 1.4px, transparent 1.55px);
   background-size: 15px 15px;
 }
 
-/* Accessible focus outlines across both modes */
+/* Subtle glass surface for navbar & mega-dropdowns */
+.mfh-glass {
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Accessible focus outlines */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-select:focus-visible,
-summary:focus-visible {
+select:focus-visible {
   outline: 2.5px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
-.always-dark a:focus-visible,
-.always-dark button:focus-visible {
-  outline-color: #f376c6;
-}
-
-/* Hide scrollbars cleanly for swipeable category chips & strips */
+/* Hide scrollbars cleanly for swipeable Flipkart-style shelves */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -129,49 +135,35 @@ summary:focus-visible {
   display: none;
 }
 
-/* ── Light, purposeful animations ── */
-
-/* 1. Branded top hairline loader sweeping logo triad on initial mount */
-@keyframes mfh-top-load {
-  0% { transform: scaleX(0); opacity: 1; }
-  65% { transform: scaleX(0.92); opacity: 1; }
-  100% { transform: scaleX(1); opacity: 0; }
-}
-
-.mfh-load-bar {
-  transform-origin: left center;
-  background: linear-gradient(90deg, #ab1076 0%, #d6018d 38%, #0f8f11 72%, #111e9a 100%);
-  animation: mfh-top-load 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* 2. Soft card/panel entrance when switching tabs or searching */
-@keyframes mfh-panel-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.mfh-panel-in {
-  animation: mfh-panel-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* 3. Image loading shimmer */
+/* Shimmer loading surface for decoded WebPs */
 @keyframes mfh-shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
 
 .mfh-img-bg {
-  background: linear-gradient(
-    90deg,
-    var(--shimmer-a) 25%,
-    var(--shimmer-b) 50%,
-    var(--shimmer-a) 75%
-  );
+  background: linear-gradient(90deg, var(--shimmer-a) 25%, var(--shimmer-b) 50%, var(--shimmer-a) 75%);
   background-size: 200% 100%;
   animation: mfh-shimmer 1.8s ease-in-out infinite;
 }
 
-/* 4. Tactile click/press feedback + subtle light sheen on buttons */
+/* Smooth infinite marquee ribbon (pauses on hover) */
+@keyframes mfh-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.mfh-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mfh-marquee 32s linear infinite;
+}
+
+.mfh-marquee:hover .mfh-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Shimmer sheen on primary buttons (Aceternity / Magic UI style) */
 .mfh-btn {
   position: relative;
   overflow: hidden;
@@ -182,7 +174,7 @@ summary:focus-visible {
 }
 
 .mfh-btn:active {
-  transform: scale(0.965);
+  transform: scale(0.96);
 }
 
 .mfh-btn::after {
@@ -192,11 +184,11 @@ summary:focus-visible {
   background: linear-gradient(
     115deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.24) 50%,
     transparent 80%
   );
   transform: translateX(-115%);
-  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
@@ -204,18 +196,17 @@ summary:focus-visible {
   transform: translateX(115%);
 }
 
-/* Ripple ring emitted on click inside TactileButton/Action links */
-@keyframes mfh-ripple {
-  0% { transform: scale(0); opacity: 0.45; }
-  100% { transform: scale(2.8); opacity: 0; }
+/* Animated gradient border frame on signature Vendor Catalogue pass */
+@keyframes mfh-border-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-.mfh-ripple-dot {
-  position: absolute;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.42);
-  pointer-events: none;
-  animation: mfh-ripple 520ms ease-out forwards;
+.mfh-triad-border {
+  background: linear-gradient(120deg, #ab1076, #e11d9c, #0f8f11, #3b4ff5, #ab1076);
+  background-size: 260% 260%;
+  animation: mfh-border-flow 9s ease infinite;
 }
 
 /* Respect reduced motion strictly */
@@ -228,8 +219,8 @@ summary:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .mfh-load-bar {
-    display: none;
+  .mfh-marquee-track {
+    animation: none;
   }
   .mfh-img-bg {
     animation: none;

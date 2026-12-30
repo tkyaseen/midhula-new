@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import {
   Baloo_Chettan_2,
-  Noto_Sans,
   Noto_Sans_Malayalam,
+  Plus_Jakarta_Sans,
 } from "next/font/google";
+import { AppShell } from "@/components/AppShell";
 import { FARM_DATA } from "@/data/farmData";
 import "./globals.css";
 
@@ -14,10 +15,10 @@ const balooChettan2 = Baloo_Chettan_2({
   display: "swap",
 });
 
-const notoSans = Noto_Sans({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-noto-sans",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -33,26 +34,26 @@ const siteUrl =
   FARM_DATA.business.siteUrl;
 
 export const viewport: Viewport = {
-  themeColor: "#0b0a0b",
+  themeColor: "#0a090a",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Midhula Farm Hut — Ornamental & edible fish farm in Thrissur, Kerala",
-  description:
-    "Family-run fish farm in Nooluvally, Chembuchira, Thrissur. Browse all 140+ guppies, swordtails, platies, bettas, cichlids, crayfish, aquatic plants, live food and prices with WhatsApp ordering across India.",
-  alternates: {
-    canonical: "/",
+  title: {
+    default: "Midhula Farm Hut — Ornamental & edible fish farm in Thrissur, Kerala",
+    template: "%s | Midhula Farm Hut",
   },
+  description:
+    "Family-run fish farm in Nooluvally, Chembuchira, Thrissur. Browse 142 guppies, swordtails, platies, bettas, cichlids, crayfish, aquatic plants, live food & prices, add to cart and order all at once on WhatsApp.",
   openGraph: {
     type: "website",
     url: "/",
     siteName: FARM_DATA.business.name,
     title: "Midhula Farm Hut — Thrissur, Kerala",
     description:
-      "Find your need and feel the reality. Guppies, swordtails, bettas, cichlids, plants, fish food and edible fish from Nooluvally, Chembuchira.",
+      "Find your need and feel the reality. Guppies, swordtails, bettas, cichlids, plants, food and edible fish from Nooluvally, Chembuchira.",
     images: [
       {
         url: FARM_DATA.business.ogImagePath,
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Midhula Farm Hut — Thrissur, Kerala",
     description:
-      "Family-run ornamental & edible fish farm in Chembuchira, Thrissur. Order on WhatsApp (+91 81291 20437).",
+      "Order ornamental & edible fish together on WhatsApp (+91 81291 20437).",
     images: [FARM_DATA.business.ogImagePath],
   },
 };
@@ -94,7 +95,7 @@ export default function RootLayout({
     "@type": "LocalBusiness",
     name: FARM_DATA.business.name,
     description:
-      "Family-run ornamental and edible fish farm in Nooluvally, Chembuchira, Thrissur, Kerala. Guppies, swordtails, platies, bettas, cichlids, fry, aquatic plants, fish food and edible fish with courier delivery across India.",
+      "Family-run ornamental and edible fish farm in Nooluvally, Chembuchira, Thrissur, Kerala.",
     slogan: FARM_DATA.business.tagline.en,
     url: siteUrl,
     image: `${siteUrl}${FARM_DATA.business.ogImagePath}`,
@@ -108,10 +109,7 @@ export default function RootLayout({
       postalCode: "680684",
       addressCountry: "IN",
     },
-    areaServed: {
-      "@type": "Country",
-      name: "India",
-    },
+    areaServed: { "@type": "Country", name: "India" },
     hasMap: FARM_DATA.business.mapsUrl,
     sameAs: [FARM_DATA.business.instagramUrl, FARM_DATA.business.youtubeUrl],
   };
@@ -121,7 +119,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${balooChettan2.variable} ${notoSans.variable} ${notoSansMalayalam.variable} antialiased`}
+      className={`${balooChettan2.variable} ${plusJakartaSans.variable} ${notoSansMalayalam.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
@@ -133,7 +131,7 @@ export default function RootLayout({
             __html: JSON.stringify(localBusinessSchema),
           }}
         />
-        {children}
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

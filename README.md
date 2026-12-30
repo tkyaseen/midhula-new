@@ -1,38 +1,27 @@
-# Midhula Farm Hut — Homepage
+# Midhula Farm Hut — Multi-Page Storefront
 
-Mobile-first bilingual (**English / മലയാളം**) homepage built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS** using Midhula Farm Hut's official WhatsApp Business catalogue photos, logo, swimming hero video, and shared WhatsApp price list.
+Flipkart-inspired, mobile-first bilingual (**English / മലയാളം**) multi-page storefront built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Motion**, and **Lucide React** using Midhula Farm Hut's official WhatsApp Business catalogue photos, logo, swimming hero video, and shared WhatsApp price list.
 
-## Local Development
+## Routes
+
+- **`/`** — Short scrolling showcase (swimming betta hero, category quick rail, infinite marquee ticker, smooth horizontal *Farm jar favourites* carousel, animated-border Official WhatsApp Vendor Catalogue banner, 3 page gateway cards, compact Instagram strip).
+- **`/catalogue`** — Full searchable **142-item** catalogue from both the official WhatsApp Business export and shared price sheet, with Malayalam/English/price/spelling keyword search, sort, filters (`With photos`, `Vendor catalogue`, `Priced only`), Quick View modal, and bulk **Add to Cart**.
+- **`/gallery`** — **71 clean real farm photos** with category filters and a keyboard-navigable lightbox modal (`←`, `→`, `Esc`) + Add to Cart.
+- **`/journey`** — Scroll-driven **Pond to Tank** timeline across the 4 stages supported by real farm photos.
+- **`/about`** — Family story, Nooluvally origin, feed/net photos, WhatsApp, Instagram, YouTube, and Google Maps link.
+
+## Key Features
+
+- **Bulk Cart → One WhatsApp Order:** Add multiple fish, plants, food, or unpriced items across any page, adjust quantities, optionally add Name & City/PIN code, and send everything together in one formatted WhatsApp message.
+- **Logo-Strict Dark Mode + Light Mode:** Zero-FOUC persistence defaulting to the MFH circular logo theme (`#0a090a` / `#222222` perforated carbon disc / `#f2f0f1` silver / `#ab1076` magenta / `#0f8f11` green / `#111e9a` cobalt).
+- **Flipkart-Style Animated Mega-Dropdown & Live Search:** Hover/click spring dropdown menus with real thumbnails + instant navbar search suggestions.
+- **Single Admin-Ready Data Source:** [`src/data/farmData.ts`](src/data/farmData.ts).
+
+## Commands
 
 ```bash
 npm install
 npm run dev
-```
-
-## Production Build & Checks
-
-```bash
 npm run lint
 npm run build
-npm run start
 ```
-
-## Editing Content (Admin-Panel Ready)
-
-All text (English and Malayalam), fish categories, featured photos, the complete WhatsApp price list, the 4-step Pond-to-Tank journey, Instagram showcase entries, Google Maps link, and WhatsApp number live in one typed file:
-
-- [`src/data/farmData.ts`](src/data/farmData.ts)
-
-### Swapping in Missing Photos Later
-
-- **Farm overview / founder portrait:** replace `/images/catalog/moina-net.webp` in `FARM_DATA.farmStory.primaryImage`.
-- **Packing & courier step:** add a step to `FARM_DATA.journey.steps` once oxygen-bag / `"LIVE FISH"` box photos are available.
-- **Fry & edible fish photos:** add `featured` items and set `enquiryOnly: false` on the `fry-edible` category.
-- **Direct Instagram post URLs:** update `url` on each entry in `FARM_DATA.instagramSection.posts`.
-
-## Deploy to Vercel
-
-1. Push this repository to GitHub.
-2. Open [vercel.com/new](https://vercel.com/new) and import the `midhula-new` repository.
-3. Keep the detected **Next.js** preset and optionally set `NEXT_PUBLIC_SITE_URL` to your final domain (used for canonical URL, Open Graph image, and `LocalBusiness` schema).
-4. Click **Deploy**.
