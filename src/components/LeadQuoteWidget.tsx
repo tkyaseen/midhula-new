@@ -1,0 +1,194 @@
+"use client";
+
+import { useState } from "react";
+import { motion } from "motion/react";
+import { ArrowUpRight, MapPin, MessageCircle, Sparkles } from "lucide-react";
+import { buildWhatsAppUrl } from "@/data/farmData";
+import { useStore } from "./StoreProvider";
+
+const INTEREST_OPTIONS = [
+  { id: "guppies", en: "Guppies", ml: "ഗപ്പികൾ" },
+  { id: "starter", en: "Starter mix", ml: "സ്റ്റാർട്ടർ മിക്സ്" },
+  { id: "betta", en: "Betta pair", ml: "ബെറ്റ" },
+  { id: "planted", en: "Planted setup", ml: "പ്ലാന്റഡ് ടാങ്ക്" },
+  { id: "bulk", en: "Bulk / resale", ml: "ബൾക്ക് / ഹോൾസെയിൽ" },
+  { id: "edible", en: "Fry / edible fish", ml: "കുഞ്ഞുങ്ങൾ / ഭക്ഷ്യ മത്സ്യം" },
+] as const;
+
+const BUDGET_OPTIONS = [
+  { id: "under300", en: "Under ₹300", ml: "₹300 വരെ" },
+  { id: "300-800", en: "₹300–₹800", ml: "₹300–₹800" },
+  { id: "1000+", en: "₹1,000+", ml: "₹1,000+" },
+  { id: "ask", en: "Quote me", ml: "വില ചോദിക്കണം" },
+] as const;
+
+interface LeadQuoteWidgetProps {
+  compact?: boolean;
+}
+
+/**
+ * Zero-backend lead capture card that converts browsing intent into a structured WhatsApp enquiry
+ * with interest, budget range, and optional delivery PIN code for courier checking.
+ */
+export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
+  const { lang } = useStore();
+  const [interest, setInterest] = useState<string>("guppies");
+  const [budget, setBudget] = useState<string>("300-800");
+  const [pinOrCity, setPinOrCity] = useState("");
+  const [note, setNote] = useState("");
+
+  const activeInterest =
+    INTEREST_OPTIONS.find((o) => o.id === interest) ?? INTEREST_OPTIONS[0];
+  const activeBudget =
+    BUDGET_OPTIONS.find((o) => o.id === budget) ?? BUDGET_OPTIONS[1];
+
+  const lines = [
+    "Hi Midhula Farm Hut, I would like a quick stock check and quote:",
+    `• Looking for: ${activeInterest.en}`,
+    `• Budget range: ${activeBudget.en}`,
+    ...(pinOrCity.trim() ? [`• Delivery city / PIN: ${pinOrCity.trim()}`] : []),
+    ...(note.trim() ? [`• Details: ${note.trim()}`] : []),
+    "",
+    "Please share current availability and courier details.",
+  ];
+
+  const leadUrl = buildWhatsAppUrl(lines.join("\n"));
+
+  return (
+    <div className="relative z-10 flex h-full flex-col">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--accent-green-text)]">
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>
+              {lang === "ml" ? "വാട്സാപ്പ് ക്വിക്ക് ക്വോട്ട്" : "Quick quote & courier check"}
+            </span>
+          </p>
+          <h3
+            className={`mt-1 font-[family-name:var(--font-heading)] font-bold leading-tight text-[var(--text-primary)] ${
+              compact ? "text-[clamp(1.3rem,2.1vw,1.75rem)]" : "text-[clamp(1.45rem,2.4vw,2rem)]"
+            }`}
+          >
+            {lang === "ml"
+              ? "നിങ്ങളുടെ ടാങ്കിന് അനുയോജ്യമായ ലിസ്റ്റ് ചോദിക്കൂ"
+              : "Tell us what you need. Get live stock on WhatsApp."}
+          </h3>
+        </div>
+      </div>
+
+      {/* Interest chips */}
+      <div className="mt-4">
+        <p className="mb-2 text-[12px] font-medium text-[var(--text-muted)]">
+          {lang === "ml" ? "ആവശ്യമുള്ള ഇനം" : "What are you looking for?"}
+        </p>
+        <div className="flex flex-wrap gap-1.5 sm:gap-2">
+          {INTEREST_OPTIONS.map((opt) => {
+            const active = interest === opt.id;
+            return (
+              <motion.button
+                key={opt.id}
+                type="button"
+                whileTap={{ scale: 0.95 }}
+                onClick={() => setInterest(opt.id)}
+                aria-pressed={active}
+                className={`cursor-pointer rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-all sm:text-[12.5px] ${
+                  active
+                    ? "border-[var(--accent-magenta-bright)] bg-[var(--accent-magenta)] text-white shadow-sm"
+                    : "border-[var(--glass-border)] bg-[var(--glass-pill)] text-[var(--text-secondary)] hover:border-[var(--glass-border-strong)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {opt[lang]}
+              </motion.button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Budget & PIN row */}
+      <div className={`mt-4 grid grid-cols-1 gap-3 ${compact ? "sm:grid-cols-2" : "md:grid-cols-2"}`}>
+        <div>
+          <label
+            htmlFor={compact ? "home-lead-budget" : "about-lead-budget"}
+            className="mb-1.5 block text-[12px] font-medium text-[var(--text-muted)]"
+          >
+            {lang === "ml" ? "ബജറ്റ്" : "Budget range"}
+          </label>
+          <select
+            id={compact ? "home-lead-budget" : "about-lead-budget"}
+            value={budget}
+            onChange={(e) => setBudget(e.target.value)}
+            className="h-10.5 w-full cursor-pointer rounded-[11px] border border-[var(--glass-border-strong)] bg-[var(--bg-elevated)] px-3 text-[13.5px] font-semibold text-[var(--text-primary)]"
+          >
+            {BUDGET_OPTIONS.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b[lang]}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label
+            htmlFor={compact ? "home-lead-pin" : "about-lead-pin"}
+            className="mb-1.5 block text-[12px] font-medium text-[var(--text-muted)]"
+          >
+            {lang === "ml" ? "സ്ഥലം / പിൻ കോഡ് (കൊറിയറിന്)" : "City or PIN code (optional)"}
+          </label>
+          <div className="relative">
+            <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+            <input
+              id={compact ? "home-lead-pin" : "about-lead-pin"}
+              type="text"
+              value={pinOrCity}
+              onChange={(e) => setPinOrCity(e.target.value)}
+              placeholder={lang === "ml" ? "ഉദാ. 680684, കൊച്ചി" : "e.g. 680684, Kochi"}
+              className="h-10.5 w-full rounded-[11px] border border-[var(--glass-border-strong)] bg-[var(--bg-elevated)] pl-9 pr-3 text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+            />
+          </div>
+        </div>
+      </div>
+
+      {!compact && (
+        <div className="mt-3">
+          <label
+            htmlFor="about-lead-note"
+            className="mb-1.5 block text-[12px] font-medium text-[var(--text-muted)]"
+          >
+            {lang === "ml" ? "കൂടുതൽ വിവരങ്ങൾ (ഓപ്ഷണൽ)" : "Specific species or quantity (optional)"}
+          </label>
+          <input
+            id="about-lead-note"
+            type="text"
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            placeholder={
+              lang === "ml"
+                ? "ഉദാ. 3 പെയർ AFR ഗപ്പിയും കുറച്ച് ഫോക്സ്റ്റെയിലും"
+                : "e.g. 3 pairs AFR guppy + foxtail pack"
+            }
+            className="h-10.5 w-full rounded-[11px] border border-[var(--glass-border-strong)] bg-[var(--bg-elevated)] px-3 text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+          />
+        </div>
+      )}
+
+      <div className="mt-auto flex flex-col gap-2 pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-[12px] text-[var(--text-muted)]">
+          {lang === "ml"
+            ? `${activeInterest.ml} · ${activeBudget.ml}${pinOrCity.trim() ? ` · ${pinOrCity.trim()}` : ""}`
+            : `Ready: ${activeInterest.en} · ${activeBudget.en}${pinOrCity.trim() ? ` · ${pinOrCity.trim()}` : ""}`}
+        </p>
+
+        <a
+          href={leadUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mfh-btn inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-[12px] bg-[var(--accent-green-btn)] px-5 text-[14px] font-bold text-white hover:bg-[var(--accent-green-btn-hover)] sm:w-auto"
+        >
+          <MessageCircle className="h-4.5 w-4.5 shrink-0" />
+          <span>{lang === "ml" ? "വാട്സാപ്പിൽ അയക്കൂ" : "Send on WhatsApp"}</span>
+          <ArrowUpRight className="h-4 w-4 shrink-0" />
+        </a>
+      </div>
+    </div>
+  );
+}

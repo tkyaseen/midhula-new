@@ -25,7 +25,7 @@ export function MobileQuickBar() {
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
             onClick={() => setCartOpen(true)}
-            className="mfh-btn pointer-events-auto flex h-12 w-full cursor-pointer items-center justify-between rounded-[12px] bg-[#ab1076] px-4 text-white shadow-[0_12px_30px_rgba(0,0,0,0.45)]"
+            className="mfh-btn pointer-events-auto flex h-12 w-full cursor-pointer items-center justify-between rounded-[16px] border border-white/20 bg-[#ab1076]/95 px-4 text-white shadow-[0_14px_34px_rgba(0,0,0,0.48)] backdrop-blur-md"
           >
             <div className="flex items-center gap-2.5 text-[13.5px] font-bold">
               <ShoppingBag className="h-4.5 w-4.5 shrink-0" />
@@ -52,7 +52,7 @@ export function MobileQuickBar() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
-            className="mfh-btn pointer-events-auto inline-flex h-11 items-center gap-1.5 rounded-full bg-[#0b7a0e] px-3.5 text-[13px] font-semibold text-white shadow-[0_10px_24px_rgba(0,0,0,0.42)]"
+            className="mfh-btn pointer-events-auto inline-flex h-11 items-center gap-1.5 rounded-full border border-white/20 bg-[#0b7a0e]/95 px-4 text-[13px] font-bold text-white shadow-[0_12px_28px_rgba(0,0,0,0.46)] backdrop-blur-md"
           >
             <MessageCircle className="h-4 w-4 shrink-0" />
             <span>{FARM_DATA.nav.whatsapp[lang]}</span>

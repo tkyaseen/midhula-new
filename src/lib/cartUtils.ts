@@ -22,6 +22,18 @@ export function getSortablePrice(price?: string): number {
   return Number.isFinite(num) ? num : Number.POSITIVE_INFINITY;
 }
 
+export type PriceBand = "all" | "under100" | "101-250" | "over250";
+
+/** Filters items by numeric price band using the listed lower bound; unpriced items only match "all". */
+export function matchesPriceBand(price: string | undefined, band: PriceBand): boolean {
+  if (band === "all") return true;
+  const num = getSortablePrice(price);
+  if (!Number.isFinite(num)) return false;
+  if (band === "under100") return num <= 100;
+  if (band === "101-250") return num > 100 && num <= 250;
+  return num > 250;
+}
+
 export function extractUnitLabel(price?: string): string {
   if (!price) return "";
   const slashIdx = price.indexOf("/");

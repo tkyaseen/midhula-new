@@ -39,7 +39,7 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex h-full flex-col overflow-hidden rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-card)]"
+      className="mfh-glass-card group flex h-full flex-col overflow-hidden rounded-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--glass-border-strong)]"
     >
       <div aria-hidden="true" className={`h-[2.5px] w-full ${ACCENT_TOP[accent]}`} />
 
@@ -57,29 +57,31 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
               fill
               sizes={
                 compact
-                  ? "(max-width: 639px) 62vw, 260px"
+                  ? "(max-width: 639px) 66vw, 265px"
                   : "(max-width: 639px) 48vw, (max-width: 1023px) 32vw, (max-width: 1535px) 23vw, 18vw"
               }
               style={{ objectPosition: item.objectPosition ?? "center center" }}
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             />
             {item.inVendorCatalog && (
-              <span className="absolute left-2 top-2 rounded-[4px] bg-black/75 px-1.5 py-0.5 text-[10px] font-semibold text-[#f2f0f1] backdrop-blur-xs">
+              <span className="absolute left-2 top-2 rounded-full border border-white/20 bg-black/65 px-2 py-0.5 text-[10px] font-semibold text-[#f4f2f4] backdrop-blur-md">
                 {FARM_DATA.fishSection.vendorBadge[lang]}
               </span>
             )}
           </div>
         ) : (
-          <div className="mfh-carbon-grid flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-3 text-[var(--text-muted)]">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium">
-              <Fish className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">{cat?.label[lang]}</span>
-            </span>
+          <div className="mfh-carbon-grid relative flex aspect-[16/10] w-full flex-col items-center justify-center gap-1.5 border-b border-[var(--border-subtle)] bg-gradient-to-br from-[var(--bg-surface)] via-[var(--bg-page)] to-[var(--bg-surface)] px-3 text-center">
             {item.inVendorCatalog && (
-              <span className="shrink-0 rounded-[4px] border border-[var(--border-strong)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)]">
+              <span className="absolute left-2 top-2 rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)]">
                 {FARM_DATA.fishSection.vendorBadge[lang]}
               </span>
             )}
+            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-pill)] text-[var(--text-muted)] transition-transform duration-300 group-hover:scale-105 group-hover:text-[var(--accent-magenta-text)]">
+              <Fish className="h-5 w-5" />
+            </div>
+            <span className="text-[11px] font-medium text-[var(--text-muted)]">
+              {cat?.label[lang]} · {lang === "ml" ? "ചിത്രം വാട്സാപ്പിൽ" : "Photo on WhatsApp"}
+            </span>
           </div>
         )}
       </button>
@@ -125,24 +127,27 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
               whileTap={{ scale: 0.94 }}
               type="button"
               onClick={() => addToCart(item.id, 1)}
-              className="mfh-btn inline-flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[7px] bg-[var(--bg-surface)] px-2 text-[12px] font-semibold text-[var(--text-primary)] ring-1 ring-[var(--border-strong)] hover:bg-[var(--accent-magenta)] hover:text-white hover:ring-[var(--accent-magenta)] sm:text-[12.5px]"
+              className="mfh-btn inline-flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] bg-[var(--glass-pill)] px-2 text-[12px] font-semibold text-[var(--text-primary)] ring-1 ring-[var(--glass-border-strong)] hover:bg-[var(--accent-magenta)] hover:text-white hover:ring-[var(--accent-magenta)] sm:text-[12.5px]"
             >
               <ShoppingBag className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">
-                {lang === "ml" ? "ചേർക്കൂ" : "Add to cart"}
+              <span className="whitespace-nowrap sm:hidden">
+                {lang === "ml" ? "ചേർക്കൂ" : "Add"}
+              </span>
+              <span className="hidden whitespace-nowrap sm:inline">
+                {lang === "ml" ? "കാർട്ടിൽ ചേർക്കൂ" : "Add to cart"}
               </span>
             </motion.button>
           ) : (
             <motion.div
               initial={{ scale: 0.92 }}
               animate={{ scale: 1 }}
-              className="inline-flex h-9 flex-1 items-center justify-between rounded-[7px] bg-[var(--accent-magenta)] px-1 text-white"
+              className="inline-flex h-9 flex-1 items-center justify-between rounded-[10px] bg-[var(--accent-magenta)] px-1 text-white"
             >
               <button
                 type="button"
                 onClick={() => setQty(item.id, qty - 1)}
                 aria-label={`Decrease quantity of ${item.name}`}
-                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[5px] hover:bg-black/20"
+                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] hover:bg-black/20"
               >
                 <Minus className="h-3.5 w-3.5" />
               </button>
@@ -151,7 +156,7 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
                 type="button"
                 onClick={() => setQty(item.id, qty + 1)}
                 aria-label={`Increase quantity of ${item.name}`}
-                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[5px] hover:bg-black/20"
+                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] hover:bg-black/20"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
@@ -164,7 +169,7 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
             rel="noopener noreferrer"
             aria-label={`${FARM_DATA.fishSection.askLabel[lang]}: ${item.name}`}
             title={FARM_DATA.fishSection.askLabel[lang]}
-            className="mfh-btn inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[7px] bg-[var(--accent-green-btn)] text-white hover:bg-[var(--accent-green-btn-hover)]"
+            className="mfh-btn inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--accent-green-btn)] text-white hover:bg-[var(--accent-green-btn-hover)]"
           >
             <MessageCircle className="h-4 w-4" />
           </a>

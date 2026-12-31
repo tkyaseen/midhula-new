@@ -205,7 +205,7 @@ export function SiteNavbar() {
                   : "Search guppy, betta, koi, swordtail, plant, moina…"
               }
               aria-label="Search fish, plants and food"
-              className="h-10 w-full rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] pl-10 pr-4 text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-all focus:border-[var(--accent-magenta-bright)]"
+              className="h-10 w-full rounded-[12px] border border-[var(--glass-border)] bg-[var(--glass-pill)] pl-10 pr-4 text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-all focus:border-[var(--accent-magenta-bright)] focus:bg-[var(--bg-elevated)]"
             />
           </form>
 
@@ -433,7 +433,7 @@ export function SiteNavbar() {
             { href: "/catalogue", label: lang === "ml" ? "എല്ലാ വിലകളും" : "Full catalogue" },
             { href: "/gallery", label: lang === "ml" ? "ഗാലറി" : "Gallery" },
             { href: "/journey", label: lang === "ml" ? "കുളത്തിൽ നിന്ന് ടാങ്കിലേക്ക്" : "Pond to tank" },
-            { href: "/about", label: lang === "ml" ? "ഫാമും വിലാസവും" : "About & visit" },
+            { href: "/about", label: lang === "ml" ? "ഓർഡർ & വിലാസം" : "Order & visit" },
           ].map((link) => {
             const active = pathname === link.href;
             return (
@@ -482,7 +482,7 @@ export function SiteNavbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-0 top-full z-40 border-b border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-[var(--shadow-pop)]"
+              className="mfh-glass-strong absolute inset-x-0 top-full z-40 border-b border-[var(--glass-border-strong)] shadow-[var(--shadow-pop)]"
             >
               <div className="mfh-container py-5">
                 <div className="grid grid-cols-3 gap-3 lg:grid-cols-6">
@@ -549,7 +549,7 @@ export function SiteNavbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] md:hidden"
+            className="mfh-glass-strong overflow-hidden border-t border-[var(--glass-border-strong)] md:hidden"
           >
             <div className="space-y-4 px-4 py-4">
               <form onSubmit={submitSearch} className="relative">
@@ -563,7 +563,7 @@ export function SiteNavbar() {
                       ? "ഗപ്പി, ബെറ്റ, ₹150… തിരയൂ"
                       : "Search fish, plants, ₹150…"
                   }
-                  className="h-10 w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] pl-9 pr-3 text-[14px] text-[var(--text-primary)]"
+                  className="h-10.5 w-full rounded-[11px] border border-[var(--glass-border-strong)] bg-[var(--bg-elevated)] pl-9 pr-3 text-[14px] text-[var(--text-primary)]"
                 />
               </form>
 
@@ -572,13 +572,13 @@ export function SiteNavbar() {
                   { href: "/catalogue", icon: LayoutGrid, label: lang === "ml" ? "കാറ്റലോഗ്" : "Full catalogue" },
                   { href: "/gallery", icon: Images, label: lang === "ml" ? "ഗാലറി" : "Gallery" },
                   { href: "/journey", icon: Waves, label: lang === "ml" ? "യാത്ര" : "Pond to tank" },
-                  { href: "/about", icon: MapPin, label: lang === "ml" ? "ഫാമും വിലാസവും" : "About & visit" },
+                  { href: "/about", icon: MapPin, label: lang === "ml" ? "ഓർഡർ & വിലാസം" : "Order & visit" },
                 ].map(({ href, icon: Icon, label }) => (
                   <Link
                     key={href}
                     href={href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-2 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 text-[13px] font-semibold text-[var(--text-primary)]"
+                    className="mfh-glass-pill flex items-center gap-2 rounded-[11px] px-3 py-2.5 text-[13px] font-semibold text-[var(--text-primary)]"
                   >
                     <Icon className="h-4 w-4 text-[var(--accent-magenta-text)]" />
                     <span>{label}</span>

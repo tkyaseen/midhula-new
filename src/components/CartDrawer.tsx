@@ -84,7 +84,7 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 360, damping: 34 }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-pop)]"
+            className="mfh-glass-strong relative z-10 flex h-full w-full max-w-md flex-col border-l border-[var(--glass-border-strong)] text-[var(--text-primary)] shadow-[var(--shadow-pop)]"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-4">
@@ -271,7 +271,7 @@ export function CartDrawer() {
                   href={orderHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mfh-btn mt-3.5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[8px] bg-[var(--accent-green-btn)] px-4 text-[14.5px] font-bold text-white hover:bg-[var(--accent-green-btn-hover)]"
+                  className="mfh-btn mt-3.5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[12px] bg-[var(--accent-green-btn)] px-4 text-[14.5px] font-bold text-white hover:bg-[var(--accent-green-btn-hover)]"
                 >
                   <MessageCircle className="h-5 w-5 shrink-0" />
                   <span>

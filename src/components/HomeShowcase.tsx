@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowRight,
@@ -11,8 +11,12 @@ import {
   ChevronRight,
   Images,
   LayoutGrid,
+  MapPin,
   MessageCircle,
+  Play,
   Sparkles,
+  Tag,
+  Truck,
   Waves,
 } from "lucide-react";
 import { InstagramGlyph as Instagram } from "./BrandGlyphs";
@@ -21,7 +25,10 @@ import {
   type CategoryId,
   buildWhatsAppUrl,
 } from "@/data/farmData";
+import { matchesPriceBand } from "@/lib/cartUtils";
+import { LeadQuoteWidget } from "./LeadQuoteWidget";
 import { ProductCard } from "./ProductCard";
+import { SpotlightCard } from "./SpotlightCard";
 import { useStore } from "./StoreProvider";
 
 const CATEGORY_STRIP: {
@@ -53,18 +60,27 @@ const FEATURED_IDS = [
   "golden-yellow-tuxedo",
 ];
 
-const MARQUEE_WORDS = [
-  "Guppies",
-  "Swordtails",
-  "Platies",
-  "Bettas",
-  "Veiltail zebras",
-  "Cichlids",
-  "Crayfish",
-  "Aquatic plants",
-  "Live moina",
-  "Nooluvally, Thrissur",
-  "Courier across India",
+const HERO_QUICK_CHIPS = [
+  { href: "/catalogue?band=under100", en: "₹100 & under", ml: "₹100 വരെ", accent: "green" },
+  { href: "/catalogue?cat=guppies", en: "Guppies", ml: "ഗപ്പികൾ", accent: "magenta" },
+  { href: "/catalogue?cat=swordtails", en: "Swordtails", ml: "സോഡ്‌ടെയിൽ", accent: "magenta" },
+  { href: "/catalogue?cat=betta", en: "Bettas", ml: "ബെറ്റ", accent: "cobalt" },
+  { href: "/catalogue?cat=plants", en: "Plants", ml: "ജലസസ്യങ്ങൾ", accent: "green" },
+  { href: "/catalogue?catalog=1", en: "Vendor catalogue", ml: "വെണ്ടർ കാറ്റലോഗ്", accent: "cobalt" },
+] as const;
+
+const STARTER_PREVIEW = [
+  { name: "Wild blue zebra", price: "₹10 / piece" },
+  { name: "Red top platy", price: "₹50 / pair" },
+  { name: "Red swordtail", price: "₹60 / pair" },
+  { name: "Guppy grass", price: "₹50 / pack" },
+];
+
+const VENDOR_MOSAIC = [
+  { src: "/images/catalog/afr.webp", alt: "AFR guppy pair" },
+  { src: "/images/catalog/metal-red.webp", alt: "Metal red guppy" },
+  { src: "/images/catalog/vilot-king-kobra.webp", alt: "Violet king cobra guppy" },
+  { src: "/images/catalog/beeta.webp", alt: "Blue fancy betta" },
 ];
 
 export function HomeShowcase() {
@@ -80,29 +96,73 @@ export function HomeShowcase() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  const featuredItems = FEATURED_IDS.map((id) =>
-    FARM_DATA.allItems.find((item) => item.id === id)
-  ).filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const { featuredItems, counts } = useMemo(() => {
+    const featured = FEATURED_IDS.map((id) =>
+      FARM_DATA.allItems.find((item) => item.id === id)
+    ).filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+    const under100 = FARM_DATA.allItems.filter((i) =>
+      matchesPriceBand(i.price, "under100")
+    ).length;
+    const mid = FARM_DATA.allItems.filter((i) =>
+      matchesPriceBand(i.price, "101-250")
+    ).length;
+    const premium = FARM_DATA.allItems.filter((i) =>
+      matchesPriceBand(i.price, "over250")
+    ).length;
+    const photos = FARM_DATA.allItems.filter((i) => Boolean(i.image)).length;
+    const guppies = FARM_DATA.allItems.filter((i) => i.category === "guppies").length;
+
+    return {
+      featuredItems: featured,
+      counts: {
+        total: FARM_DATA.allItems.length,
+        under100,
+        mid,
+        premium,
+        photos,
+        guppies,
+      },
+    };
+  }, []);
 
   const scrollCarousel = (dir: -1 | 1) => {
     const el = carouselRef.current;
     if (!el) return;
-    el.scrollBy({ left: dir * Math.min(el.clientWidth * 0.78, 580), behavior: "smooth" });
+    el.scrollBy({
+      left: dir * Math.min(el.clientWidth * 0.8, 600),
+      behavior: "smooth",
+    });
   };
 
   const waHref = buildWhatsAppUrl(FARM_DATA.hero.defaultWhatsappMessage);
   const catalogHref = buildWhatsAppUrl(FARM_DATA.hero.catalogWhatsappMessage);
+  const addressShort =
+    lang === "ml"
+      ? "നൂലുവള്ളി, ചെമ്പൂച്ചിറ, തൃശ്ശൂർ 680684"
+      : "Nooluvally, Chembuchira, Thrissur 680684";
 
   return (
     <div>
-      {/* 1. Cinema Hero (compact, punchy, seamless black betta video) */}
-      <section className="relative overflow-hidden bg-black text-[#f2f0f1]">
+      {/* 1. Minimalist Cinema Hero — seamless betta video + subtle triad aura + quick CTAs */}
+      <section className="relative overflow-hidden bg-black text-[#f4f2f4]">
+        {/* Ambient low-opacity triad pools behind the text side only */}
         <div
           aria-hidden="true"
-          className="mfh-carbon-grid-dark pointer-events-none absolute inset-x-0 bottom-0 h-24 opacity-60"
+          className="pointer-events-none absolute -left-24 top-8 h-72 w-72 rounded-full bg-[#ab1076]/22 blur-[100px]"
         />
-        <div className="mfh-container relative flex min-h-[72svh] flex-col justify-end lg:min-h-[clamp(520px,68svh,760px)] lg:flex-row lg:items-center lg:justify-between">
-          <div className="relative -mx-[clamp(0.875rem,2.5vw,3.25rem)] h-[38svh] w-[calc(100%+2*clamp(0.875rem,2.5vw,3.25rem))] shrink-0 sm:h-[42svh] lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:h-full lg:w-[64%]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-6 left-1/4 h-64 w-64 rounded-full bg-[#111e9a]/24 blur-[110px]"
+        />
+        <div
+          aria-hidden="true"
+          className="mfh-carbon-grid-dark pointer-events-none absolute inset-x-0 bottom-0 h-28 opacity-55"
+        />
+
+        <div className="mfh-container relative flex min-h-[70svh] flex-col justify-end lg:min-h-[clamp(540px,74svh,780px)] lg:justify-between">
+          {/* Betta hero media (pure #000 blends seamlessly into subtle ambient triad glow) */}
+          <div className="relative -mx-[clamp(0.875rem,2.5vw,3rem)] h-[36svh] w-[calc(100%+2*clamp(0.875rem,2.5vw,3rem))] shrink-0 mix-blend-screen sm:h-[42svh] lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:h-full lg:w-[64%]">
             {reducedMotion ? (
               <Image
                 src={FARM_DATA.business.heroPosterPath}
@@ -128,15 +188,16 @@ export function HomeShowcase() {
             )}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#000000_0%,rgba(0,0,0,0.22)_34%,transparent_70%)] lg:bg-[linear-gradient(to_right,#000000_0%,rgba(0,0,0,0.45)_22%,transparent_54%)]"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#000000_0%,rgba(0,0,0,0.22)_30%,transparent_66%)] lg:bg-[linear-gradient(to_right,#000000_0%,rgba(0,0,0,0.52)_18%,transparent_48%)]"
             />
           </div>
 
+          {/* Copy + primary conversion CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex flex-1 flex-col justify-end pb-9 pt-2 lg:max-w-[min(46vw,640px)] lg:flex-none lg:py-16"
+            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 flex flex-1 flex-col justify-end pb-7 pt-2 lg:max-w-[min(48vw,650px)] lg:justify-center lg:py-16"
           >
             <div
               aria-hidden="true"
@@ -144,56 +205,98 @@ export function HomeShowcase() {
             >
               <span className="h-full w-12 bg-[#e11d9c]" />
               <span className="h-full w-7 bg-[#0f8f11]" />
-              <span className="h-full w-5 bg-[#3b4ff5]" />
+              <span className="h-full w-5 bg-[#4357ff]" />
             </div>
 
             <h1
-              className={`font-[family-name:var(--font-heading)] text-[clamp(2rem,4.7vw,4.5rem)] font-bold tracking-[-0.02em] text-[#f2f0f1] ${
-                lang === "ml" ? "leading-[1.2]" : "leading-[1.06]"
+              className={`font-[family-name:var(--font-heading)] text-[clamp(2rem,4.9vw,4.6rem)] font-bold tracking-[-0.025em] text-[#f4f2f4] ${
+                lang === "ml" ? "leading-[1.2]" : "leading-[1.03]"
               }`}
             >
-              {FARM_DATA.hero.headline[lang]}
+              {lang === "ml"
+                ? "തൃശ്ശൂരിൽ നിന്നുള്ള അലങ്കാര മത്സ്യങ്ങൾ"
+                : "Rare freshwater fish. Direct from Thrissur."}
             </h1>
 
-            <p className="mt-3 text-[clamp(1.02rem,1.3vw,1.25rem)] font-medium text-[#e4e1e2]">
-              {FARM_DATA.business.tagline[lang]}
+            <p className="mt-3 max-w-[46ch] text-[14.5px] leading-relaxed text-[#cfccd1] sm:text-[16px]">
+              {lang === "ml"
+                ? "നൂലുവള്ളിയിലെ ഫാമിൽ നിന്നുള്ള 142 ഇനങ്ങൾ. കാർട്ടിൽ ചേർത്ത് വാട്സാപ്പിൽ നേരിട്ട് ഓർഡർ ചെയ്യൂ."
+                : `${counts.total} ornamental, plant & feed lines starting at ₹10. Build your list and order together on WhatsApp — courier across India.`}
             </p>
 
-            <p className="mt-2 max-w-[44ch] text-[14.5px] leading-relaxed text-[#bdbbbb] sm:text-[15.5px]">
-              {FARM_DATA.hero.subline[lang]}
-            </p>
-
+            {/* Primary conversion buttons */}
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mfh-btn inline-flex min-h-11 items-center gap-2 rounded-[9px] bg-[#0b7a0e] px-5 py-2.5 text-[14.5px] font-bold text-white hover:bg-[#0e9612]"
+                className="mfh-btn inline-flex min-h-11.5 items-center gap-2 rounded-[12px] bg-[#0b7a0e] px-5 py-2.5 text-[14.5px] font-bold text-white shadow-[0_12px_30px_-10px_rgba(11,122,14,0.75)] hover:bg-[#0e9612]"
               >
-                <MessageCircle className="h-4.5 w-4.5" />
+                <MessageCircle className="h-4.5 w-4.5 shrink-0" />
                 <span>{FARM_DATA.hero.primaryCta[lang]}</span>
               </a>
+
               <Link
                 href="/catalogue"
-                className="mfh-btn inline-flex min-h-11 items-center gap-1.5 rounded-[9px] border border-white/25 bg-white/8 px-4 py-2.5 text-[14.5px] font-semibold text-[#f2f0f1] hover:border-[#e11d9c] hover:bg-white/14"
+                className="mfh-btn mfh-glass inline-flex min-h-11.5 items-center gap-1.5 rounded-[12px] border border-white/22 bg-white/10 px-4.5 py-2.5 text-[14.5px] font-semibold text-[#f4f2f4] hover:border-[#f782cf] hover:bg-white/16"
               >
-                <LayoutGrid className="h-4 w-4 text-[#f77bcc]" />
+                <LayoutGrid className="h-4 w-4 text-[#f782cf]" />
                 <span>
-                  {lang === "ml" ? "കാറ്റലോഗ് (142)" : "Browse catalogue (142)"}
+                  {lang === "ml"
+                    ? `കാറ്റലോഗ് (${counts.total})`
+                    : `Shop catalogue (${counts.total})`}
                 </span>
               </Link>
             </div>
+
+            {/* Frosted quick-jump pills for instant Instagram-DM tap navigation */}
+            <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto pb-1">
+              {HERO_QUICK_CHIPS.map((chip) => (
+                <Link
+                  key={chip.href}
+                  href={chip.href}
+                  className="mfh-glass shrink-0 rounded-full border border-white/16 bg-white/7 px-3.5 py-1.5 text-[12px] font-semibold text-[#e6e3e8] transition-all hover:border-white/35 hover:bg-white/14"
+                >
+                  {chip[lang]}
+                </Link>
+              ))}
+            </div>
           </motion.div>
+
+          {/* Compact frosted fact bar (strictly real verified facts only) */}
+          <div className="relative z-10 hidden pb-7 lg:block">
+            <div className="mfh-glass inline-flex flex-wrap items-center gap-x-6 gap-y-2 rounded-[16px] border border-white/14 bg-white/[0.06] px-5 py-3 text-[13px] text-[#dedbe0]">
+              <span className="inline-flex items-center gap-2 font-semibold">
+                <Tag className="h-4 w-4 text-[#f782cf]" />
+                {lang === "ml" ? "വില തുടക്കം ₹10" : "Starting from ₹10 / piece"}
+              </span>
+              <span className="h-3.5 w-px bg-white/18" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 font-semibold">
+                <Images className="h-4 w-4 text-[#6ee672]" />
+                {lang === "ml"
+                  ? `${counts.photos} യഥാർത്ഥ ഫോട്ടോകൾ`
+                  : `${counts.photos} real farm photos`}
+              </span>
+              <span className="h-3.5 w-px bg-white/18" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 font-semibold">
+                <Truck className="h-4 w-4 text-[#a3b2ff]" />
+                {lang === "ml"
+                  ? "ഇന്ത്യയിലുടനീളം കൊറിയർ"
+                  : "Courier across India"}
+              </span>
+            </div>
+          </div>
         </div>
+
         <div aria-hidden="true" className="flex h-[2px] w-full">
           <span className="h-full w-1/3 bg-[#ab1076]" />
           <span className="h-full w-1/3 bg-[#0f8f11]" />
-          <span className="h-full w-1/3 bg-[#111e9a]" />
+          <span className="h-full w-1/3 bg-[#2436cf]" />
         </div>
       </section>
 
-      {/* 2. Flipkart-style Category Thumbnail Quick Rail */}
-      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] py-4 sm:py-5">
+      {/* 2. Flipkart-speed Category Quick Rail */}
+      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 py-4 sm:py-5">
         <div className="mfh-container">
           <div className="no-scrollbar flex gap-3 overflow-x-auto pb-1 sm:gap-5 lg:justify-between">
             {CATEGORY_STRIP.map((entry) => {
@@ -203,9 +306,9 @@ export function HomeShowcase() {
                 <Link
                   key={cat.id}
                   href={`/catalogue?cat=${cat.id}`}
-                  className="group flex w-[74px] shrink-0 flex-col items-center gap-1.5 text-center sm:w-[86px]"
+                  className="group flex w-[74px] shrink-0 flex-col items-center gap-1.5 text-center sm:w-[88px]"
                 >
-                  <div className="relative h-14 w-14 overflow-hidden rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[var(--accent-magenta-bright)] group-hover:shadow-md sm:h-16 sm:w-16">
+                  <div className="relative h-14 w-14 overflow-hidden rounded-[16px] border border-[var(--glass-border-strong)] bg-[var(--bg-elevated)] shadow-sm transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[var(--accent-magenta-bright)] group-hover:shadow-md sm:h-16 sm:w-16">
                     {entry.image ? (
                       <Image
                         src={entry.image}
@@ -215,7 +318,7 @@ export function HomeShowcase() {
                         className="object-cover transition-transform duration-300 group-hover:scale-110"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center text-[var(--accent-magenta-text)]">
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#ab1076]/20 via-transparent to-[#3b4ff5]/20 text-[var(--accent-magenta-text)]">
                         <Sparkles className="h-5 w-5" />
                       </div>
                     )}
@@ -230,41 +333,374 @@ export function HomeShowcase() {
         </div>
       </section>
 
-      {/* 3. Smooth Infinite Marquee Ticker */}
-      <div
-        aria-hidden="true"
-        className="mfh-marquee overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-2.5 text-[12px] font-semibold tracking-wide text-[var(--text-muted)]"
-      >
-        <div className="mfh-marquee-track gap-8 pr-8">
-          {[...MARQUEE_WORDS, ...MARQUEE_WORDS].map((word, idx) => (
-            <span key={`${word}-${idx}`} className="inline-flex items-center gap-3 whitespace-nowrap">
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  idx % 3 === 0
-                    ? "bg-[#e11d9c]"
-                    : idx % 3 === 1
-                    ? "bg-[#0f8f11]"
-                    : "bg-[#3b4ff5]"
-                }`}
-              />
-              {word}
-            </span>
-          ))}
-        </div>
-      </div>
+      {/* 3. Signature Asymmetric Bento Grid (Glassmorphism + Ambient Triad Mesh + Direct Leads) */}
+      <section className="mfh-ambient-canvas py-10 sm:py-14 lg:py-16">
+        <div className="mfh-container">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="font-[family-name:var(--font-heading)] text-[clamp(1.55rem,3vw,2.45rem)] font-bold leading-tight text-[var(--text-primary)]">
+                {lang === "ml" ? "വേഗത്തിൽ തിരഞ്ഞെടുക്കാം" : "Explore & order faster"}
+              </h2>
+              <p className="mt-1 text-[13.5px] text-[var(--text-muted)] sm:text-[15px]">
+                {lang === "ml"
+                  ? "വില നോക്കി കാർട്ടിൽ ചേർക്കൂ, അല്ലെങ്കിൽ നേരിട്ട് വാട്സാപ്പിൽ ചോദിക്കൂ."
+                  : "Jump straight to verified prices, our WhatsApp catalogue, or a custom stock quote."}
+              </p>
+            </div>
+            <Link
+              href="/catalogue"
+              className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--accent-magenta-text)] underline-offset-4 hover:underline"
+            >
+              <span>
+                {lang === "ml" ? `മുഴുവൻ ${counts.total} ഇനങ്ങൾ` : `All ${counts.total} varieties`}
+              </span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
 
-      {/* 4. Featured Horizontal Shelf (Flipkart/Smooothy-style smooth slider + Cart buttons!) */}
-      <section className="mfh-carbon-grid py-12 sm:py-16">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-6 lg:grid-cols-12 lg:gap-5">
+            {/* Tile A: Outdoor Guppy Spotlight (7 cols) */}
+            <motion.div
+              initial={{ opacity: 1, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="md:col-span-6 lg:col-span-7"
+            >
+              <div className="group relative flex min-h-[300px] h-full flex-col justify-end overflow-hidden rounded-[22px] border border-[var(--glass-border-strong)] bg-[#0e0d10] p-6 text-[#f4f2f4] shadow-[var(--shadow-card)] sm:min-h-[340px] sm:p-8">
+                <Image
+                  src="/images/catalog/afr.webp"
+                  alt="AFR guppies swimming in sunlit outdoor jar beside a banana leaf in Thrissur"
+                  fill
+                  sizes="(max-width: 1023px) 95vw, 56vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,9,0.9)_0%,rgba(7,7,9,0.48)_45%,rgba(7,7,9,0.08)_100%)]"
+                />
+                <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                  <div className="max-w-md">
+                    <span className="mfh-glass inline-flex items-center rounded-full border border-white/22 bg-white/10 px-3 py-1 text-[11.5px] font-semibold text-[#f4f2f4]">
+                      {lang === "ml"
+                        ? `${counts.guppies} ഗപ്പി ഇനങ്ങൾ · ₹120 മുതൽ`
+                        : `${counts.guppies} guppy lines · From ₹120 / pair`}
+                    </span>
+                    <h3 className="mt-3 font-[family-name:var(--font-heading)] text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-tight">
+                      {lang === "ml"
+                        ? "ഔട്ട്ഡോർ ഗപ്പി പെയറുകൾ"
+                        : "Show-grade guppy pairs"}
+                    </h3>
+                    <p className="mt-1 text-[13.5px] text-white/85 sm:text-[14.5px]">
+                      {lang === "ml"
+                        ? "AFR, മെറ്റൽ റെഡ്, ഡംബോ, കോയി തുടങ്ങി തൃശ്ശൂരിൽ വളർത്തിയ ഇനങ്ങൾ."
+                        : "AFR, Metal Red, Dumbo Ears, Koi Tuxedo, Dragon & Ribbon lines."}
+                    </p>
+                  </div>
+
+                  <Link
+                    href="/catalogue?cat=guppies"
+                    className="mfh-btn inline-flex h-11 w-fit shrink-0 items-center gap-2 rounded-[12px] bg-[#ab1076] px-4.5 text-[13.5px] font-bold text-white hover:bg-[#c51287]"
+                  >
+                    <span>{lang === "ml" ? "ഗപ്പികൾ കാണൂ" : "Shop guppies"}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Tile B: Official WhatsApp Vendor Catalogue Pass (5 cols — clicks straight to WhatsApp!) */}
+            <motion.div
+              initial={{ opacity: 1, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.35, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+              className="md:col-span-6 lg:col-span-5"
+            >
+              <a
+                href={catalogHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mfh-triad-border group block h-full rounded-[23px] p-[1.5px] shadow-[var(--shadow-card)] transition-transform duration-300 hover:-translate-y-0.5"
+              >
+                <div className="mfh-carbon-grid-dark flex h-full flex-col justify-between rounded-[21.5px] bg-[#121115] p-5 text-[#f4f2f4] sm:p-6">
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <Image
+                          src={FARM_DATA.business.logoPath}
+                          alt="Midhula Farm Hut logo"
+                          width={44}
+                          height={44}
+                          className="h-11 w-11 shrink-0 rounded-full ring-1 ring-white/25"
+                        />
+                        <div>
+                          <p className="text-[11.5px] font-semibold text-[#6ee672]">
+                            {FARM_DATA.vendorCatalog.cardLabel[lang]}
+                          </p>
+                          <p className="text-[12px] text-[#b4b0b8]">
+                            +91 81291 20437
+                          </p>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="h-5 w-5 shrink-0 text-[#d5d2d6] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+                    </div>
+
+                    <h3 className="mt-4 font-[family-name:var(--font-heading)] text-[clamp(1.35rem,2.3vw,1.85rem)] font-bold leading-tight">
+                      {FARM_DATA.vendorCatalog.heading[lang]}
+                    </h3>
+
+                    {/* 4-shot micro mosaic */}
+                    <div className="mt-4 grid grid-cols-4 gap-2">
+                      {VENDOR_MOSAIC.map((shot) => (
+                        <div
+                          key={shot.src}
+                          className="relative aspect-square overflow-hidden rounded-[10px] border border-white/15 bg-black"
+                        >
+                          <Image
+                            src={shot.src}
+                            alt={shot.alt}
+                            fill
+                            sizes="96px"
+                            className="object-cover transition-transform duration-300 group-hover:scale-110"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <span className="mfh-btn mt-5 inline-flex h-11.5 w-full items-center justify-center gap-2 rounded-[12px] bg-[#0b7a0e] px-4 text-[14px] font-bold text-white group-hover:bg-[#0e9612]">
+                    <MessageCircle className="h-4.5 w-4.5 shrink-0" />
+                    <span>{FARM_DATA.vendorCatalog.cta[lang]}</span>
+                  </span>
+                </div>
+              </a>
+            </motion.div>
+
+            {/* Tile C: Under ₹100 Starter Picks (4 cols) */}
+            <SpotlightCard
+              spotColor="rgba(15, 143, 17, 0.16)"
+              className="flex flex-col justify-between p-5 sm:p-6 md:col-span-3 lg:col-span-4"
+            >
+              <div className="relative z-10">
+                <p className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--accent-green-text)]">
+                  <Tag className="h-3.5 w-3.5" />
+                  <span>{lang === "ml" ? "ബജറ്റ് തിരഞ്ഞെടുപ്പ്" : "Starter picks"}</span>
+                </p>
+                <h3 className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight text-[var(--text-primary)]">
+                  {lang === "ml"
+                    ? `${counts.under100} ഇനങ്ങൾ ₹100 വരെ`
+                    : `${counts.under100} picks at ₹100 & under`}
+                </h3>
+
+                <ul className="mt-4 divide-y divide-[var(--border-subtle)] text-[13.5px]">
+                  {STARTER_PREVIEW.map((row) => (
+                    <li
+                      key={row.name}
+                      className="flex items-center justify-between gap-2 py-2"
+                    >
+                      <span className="truncate font-medium text-[var(--text-secondary)]">
+                        {row.name}
+                      </span>
+                      <span className="shrink-0 font-bold tabular-nums text-[var(--text-primary)]">
+                        {row.price}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <Link
+                href="/catalogue?band=under100"
+                className="relative z-10 mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--accent-green-text)] underline-offset-4 hover:underline"
+              >
+                <span>
+                  {lang === "ml" ? "₹100 വരെയുള്ളവ കാണൂ" : "Browse ₹100 & under"}
+                </span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </SpotlightCard>
+
+            {/* Tile D: Real Photo Gallery Stack (4 cols) */}
+            <SpotlightCard
+              spotColor="rgba(225, 29, 156, 0.16)"
+              className="md:col-span-3 lg:col-span-4"
+            >
+              <Link
+                href="/gallery"
+                className="group relative z-10 flex h-full flex-col justify-between p-5 sm:p-6"
+              >
+                <div>
+                  <p className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--accent-magenta-text)]">
+                    <Images className="h-3.5 w-3.5" />
+                    <span>{lang === "ml" ? "യഥാർത്ഥ ഫോട്ടോകൾ" : "Zero stock photos"}</span>
+                  </p>
+                  <h3 className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight text-[var(--text-primary)]">
+                    {lang === "ml"
+                      ? `${counts.photos} ഫാം ചിത്രങ്ങൾ`
+                      : `${counts.photos} real farm shots`}
+                  </h3>
+                  <p className="mt-1 text-[13px] text-[var(--text-muted)]">
+                    {lang === "ml"
+                      ? "ജാറിലും ടബിലും പകർത്തിയ വ്യക്തമായ ഫോട്ടോകൾ."
+                      : "Full lightbox from jars, wet palms & tubs."}
+                  </p>
+                </div>
+
+                {/* Tactile overlapping photo fan */}
+                <div className="relative mt-5 flex h-28 items-center justify-center sm:h-32">
+                  {[
+                    {
+                      src: "/images/catalog/pink-cray-fish.webp",
+                      alt: "Valentine pink crayfish",
+                      cls: "-translate-x-10 -rotate-6 group-hover:-translate-x-14 group-hover:-rotate-10",
+                    },
+                    {
+                      src: "/images/catalog/green-terror.webp",
+                      alt: "Green terror cichlid",
+                      cls: "translate-x-10 rotate-6 group-hover:translate-x-14 group-hover:rotate-10",
+                    },
+                    {
+                      src: "/images/catalog/jet-black.webp",
+                      alt: "Jet black guppy",
+                      cls: "z-10 scale-105 group-hover:-translate-y-1.5",
+                    },
+                  ].map((card) => (
+                    <div
+                      key={card.src}
+                      className={`absolute h-24 w-28 overflow-hidden rounded-[12px] border border-white/25 bg-black shadow-lg transition-transform duration-300 ease-out sm:h-28 sm:w-32 ${card.cls}`}
+                    >
+                      <Image
+                        src={card.src}
+                        alt={card.alt}
+                        fill
+                        sizes="128px"
+                        className="object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--accent-magenta-text)]">
+                  <span>{lang === "ml" ? "ഗാലറി തുറക്കൂ" : "Open gallery"}</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            </SpotlightCard>
+
+            {/* Tile E: Pond to Tank Journey (4 cols) */}
+            <div className="md:col-span-6 lg:col-span-4">
+              <Link
+                href="/journey"
+                className="group relative flex min-h-[250px] h-full flex-col justify-end overflow-hidden rounded-[22px] border border-[var(--glass-border-strong)] bg-[#0f1018] p-5 text-[#f4f2f4] shadow-[var(--shadow-card)] sm:p-6"
+              >
+                <Image
+                  src="/images/catalog/yello-tuxedo-new.webp"
+                  alt="Yellow tuxedo guppy inside clear glass bowl surrounded by green foliage"
+                  fill
+                  sizes="(max-width: 1023px) 95vw, 32vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(17,30,154,0.88)_0%,rgba(12,11,16,0.52)_50%,transparent_100%)]"
+                />
+                <div className="relative z-10">
+                  <p className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#c0cbff]">
+                    <Waves className="h-3.5 w-3.5" />
+                    <span>{lang === "ml" ? "4 ഘട്ടങ്ങൾ" : "4 photographed steps"}</span>
+                  </p>
+                  <h3 className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight">
+                    {lang === "ml"
+                      ? "കുളത്തിൽ നിന്ന് ടാങ്കിലേക്ക്"
+                      : "Pond to tank"}
+                  </h3>
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-[13.5px] font-bold">
+                    <span>{lang === "ml" ? "യാത്ര കാണൂ" : "See how we pack"}</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            </div>
+
+            {/* Tile F: Interactive Quick Quote & PIN Courier Check (7 cols — pure lead gen!) */}
+            <SpotlightCard
+              spotColor="rgba(67, 87, 255, 0.16)"
+              className="p-5 sm:p-7 md:col-span-6 lg:col-span-7"
+            >
+              <LeadQuoteWidget compact />
+            </SpotlightCard>
+
+            {/* Tile G: Direct Line & Visit Hub (5 cols — lean, action-first!) */}
+            <SpotlightCard
+              spotColor="rgba(171, 16, 118, 0.14)"
+              className="flex flex-col justify-between p-5 sm:p-7 md:col-span-6 lg:col-span-5"
+            >
+              <div className="relative z-10">
+                <p className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--accent-cobalt-text)]">
+                  <MapPin className="h-3.5 w-3.5" />
+                  <span>{lang === "ml" ? "നേരിട്ട് ബന്ധപ്പെടാം" : "Direct line & farm visit"}</span>
+                </p>
+                <h3 className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight text-[var(--text-primary)]">
+                  {FARM_DATA.business.whatsappDisplay}
+                </h3>
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+                  {addressShort}
+                </p>
+                <p className="mt-1 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--text-muted)]">
+                  <Truck className="h-3.5 w-3.5 shrink-0 text-[var(--accent-green-text)]" />
+                  <span>{FARM_DATA.visitSection.courierTag[lang]}</span>
+                </p>
+              </div>
+
+              <div className="relative z-10 mt-6 grid grid-cols-2 gap-2.5">
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mfh-btn col-span-2 inline-flex h-11 items-center justify-center gap-2 rounded-[12px] bg-[var(--accent-green-btn)] px-4 text-[14px] font-bold text-white hover:bg-[var(--accent-green-btn-hover)]"
+                >
+                  <MessageCircle className="h-4.5 w-4.5" />
+                  <span>{FARM_DATA.visitSection.whatsappCta[lang]}</span>
+                </a>
+                <a
+                  href={FARM_DATA.business.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mfh-glass-pill inline-flex h-10 items-center justify-center gap-1.5 rounded-[11px] px-3 text-[13px] font-semibold text-[var(--text-primary)]"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-[var(--accent-magenta-text)]" />
+                  <span>{lang === "ml" ? "മാപ്പ്" : "Maps"}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={FARM_DATA.business.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mfh-glass-pill inline-flex h-10 items-center justify-center gap-1.5 rounded-[11px] px-3 text-[13px] font-semibold text-[var(--text-primary)]"
+                >
+                  <Play className="h-3.5 w-3.5 text-[var(--accent-cobalt-text)]" />
+                  <span>YouTube</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </SpotlightCard>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Smooth Horizontal Featured Shelf (Add to cart → bulk WhatsApp checkout) */}
+      <section className="mfh-carbon-grid border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 py-12 sm:py-16">
         <div className="mfh-container">
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
               <h2 className="font-[family-name:var(--font-heading)] text-[clamp(1.5rem,2.9vw,2.35rem)] font-bold leading-tight text-[var(--text-primary)]">
-                {lang === "ml" ? "ഫാമിലെ പ്രധാന ഇനങ്ങൾ" : "Farm jar favourites"}
+                {lang === "ml" ? "കാർട്ടിലേക്ക് ചേർത്ത് ഓർഡർ ചെയ്യൂ" : "Popular varieties to add"}
               </h2>
               <p className="mt-1 text-[13.5px] text-[var(--text-muted)] sm:text-[14.5px]">
                 {lang === "ml"
-                  ? "കാർട്ടിലേക്ക് ചേർത്ത് എല്ലാം ഒന്നിച്ച് വാട്സാപ്പിൽ ഓർഡർ ചെയ്യൂ."
-                  : "Add varieties to your cart and order them all together in one WhatsApp message."}
+                  ? "പല ഇനങ്ങളും ഒന്നിച്ച് കാർട്ടിൽ ചേർത്ത് ഒരു മെസ്സേജിൽ ഓർഡർ ചെയ്യാം."
+                  : "Pick multiple pairs, plants or feed packs and send one combined order."}
               </p>
             </div>
 
@@ -273,7 +709,7 @@ export function HomeShowcase() {
                 type="button"
                 onClick={() => scrollCarousel(-1)}
                 aria-label="Scroll left"
-                className="mfh-btn hidden h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-magenta-bright)] sm:inline-flex"
+                className="mfh-btn mfh-glass-pill hidden h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-full text-[var(--text-primary)] sm:inline-flex"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -281,15 +717,15 @@ export function HomeShowcase() {
                 type="button"
                 onClick={() => scrollCarousel(1)}
                 aria-label="Scroll right"
-                className="mfh-btn hidden h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-magenta-bright)] sm:inline-flex"
+                className="mfh-btn mfh-glass-pill hidden h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-full text-[var(--text-primary)] sm:inline-flex"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
               <Link
                 href="/catalogue"
-                className="inline-flex items-center gap-1 text-[13.5px] font-bold text-[var(--accent-magenta-text)] hover:underline underline-offset-4"
+                className="inline-flex items-center gap-1 text-[13.5px] font-bold text-[var(--accent-magenta-text)] underline-offset-4 hover:underline"
               >
-                <span>{lang === "ml" ? "എല്ലാം കാണൂ" : "See all 142"}</span>
+                <span>{lang === "ml" ? "എല്ലാം കാണൂ" : `All ${counts.total}`}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -302,7 +738,7 @@ export function HomeShowcase() {
             {featuredItems.map((item) => (
               <div
                 key={item.id}
-                className="w-[62vw] max-w-[265px] shrink-0 snap-start sm:w-[245px] lg:w-[258px]"
+                className="w-[66vw] max-w-[268px] shrink-0 snap-start sm:w-[248px] lg:w-[262px]"
               >
                 <ProductCard item={item} compact />
               </div>
@@ -311,148 +747,82 @@ export function HomeShowcase() {
         </div>
       </section>
 
-      {/* 5. Official WhatsApp Vendor Catalogue Banner (animated triad border + perforated carbon!) */}
-      <section className="py-4 sm:py-8">
+      {/* 5. Price-Band Conversion Portals (real counts computed from farmData) */}
+      <section className="py-10 sm:py-12">
         <div className="mfh-container">
-          <div className="mfh-triad-border rounded-[16px] p-[1.5px] shadow-[var(--shadow-card)]">
-            <div className="mfh-carbon-grid-dark overflow-hidden rounded-[14.5px] bg-[#141315] p-5 text-[#f2f0f1] sm:p-8 lg:p-10">
-              <a
-                href={catalogHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between"
-              >
-                <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                  <Image
-                    src={FARM_DATA.business.logoPath}
-                    alt="Midhula Farm Hut official WhatsApp Business logo"
-                    width={64}
-                    height={64}
-                    className="h-14 w-14 shrink-0 rounded-full ring-2 ring-white/20 transition-transform duration-300 group-hover:scale-105 sm:h-16 sm:w-16"
-                  />
-                  <div>
-                    <p className="text-xs font-bold text-[#65e369]">
-                      {FARM_DATA.vendorCatalog.cardLabel[lang]}
-                    </p>
-                    <h2 className="mt-1 font-[family-name:var(--font-heading)] text-[clamp(1.4rem,2.5vw,2.2rem)] font-bold leading-tight">
-                      {FARM_DATA.vendorCatalog.heading[lang]}
-                    </h2>
-                    <p className="mt-1 max-w-[58ch] text-[13.5px] text-[#c7c5c7] sm:text-[14.5px]">
-                      {FARM_DATA.vendorCatalog.subline[lang]}
-                    </p>
-                  </div>
-                </div>
-
-                <span className="mfh-btn inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-[9px] bg-[#0b7a0e] px-5 py-3 text-[14.5px] font-bold text-white group-hover:bg-[#0e9612] sm:w-auto">
-                  <MessageCircle className="h-5 w-5" />
-                  <span>{FARM_DATA.vendorCatalog.cta[lang]}</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Explore Midhula — 3 Dedicated Page Gateways */}
-      <section className="py-12 sm:py-16">
-        <div className="mfh-container">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:gap-4">
             {[
               {
-                href: "/catalogue",
-                icon: LayoutGrid,
-                title: lang === "ml" ? "മുഴുവൻ കാറ്റലോഗും വിലയും" : "Full catalogue & prices",
-                body:
+                href: "/catalogue?band=under100",
+                title: lang === "ml" ? "₹100 & അതിൽ താഴെ" : "₹100 & under",
+                sub:
                   lang === "ml"
-                    ? "142 ഇനങ്ങൾ, മലയാളം/ഇംഗ്ലീഷ് സെർച്ച്, കാർട്ട്."
-                    : "Search all 142 items by colour, name, price or Malayalam keywords.",
-                image: "/images/catalog/dark-knight-red-dragon-curly-dorsal.webp",
-                accent: "from-[#ab1076]/85",
+                    ? `${counts.under100} തുടക്ക ഇനങ്ങൾ`
+                    : `${counts.under100} starter fish, plants & packs`,
+                grad: "from-[#0f8f11]/18 via-transparent to-transparent",
+                accentText: "text-[var(--accent-green-text)]",
               },
               {
-                href: "/gallery",
-                icon: Images,
-                title: lang === "ml" ? "ഫാം ഫോട്ടോ ഗാലറി" : "Farm photo gallery",
-                body:
+                href: "/catalogue?band=101-250",
+                title: "₹101 – ₹250",
+                sub:
                   lang === "ml"
-                    ? "71 യഥാർത്ഥ ചിത്രങ്ങളും ലൈറ്റ്ബോക്സും."
-                    : "71 clean real Midhula photos from jars, wet palms, tubs & nets.",
-                image: "/images/catalog/jet-black.webp",
-                accent: "from-[#0b6e0d]/85",
+                    ? `${counts.mid} പ്രദർശന പെയറുകൾ`
+                    : `${counts.mid} guppy, swordtail & betta lines`,
+                grad: "from-[#ab1076]/20 via-transparent to-transparent",
+                accentText: "text-[var(--accent-magenta-text)]",
               },
               {
-                href: "/journey",
-                icon: Waves,
-                title: lang === "ml" ? "കുളത്തിൽ നിന്ന് ടാങ്കിലേക്ക്" : "Pond to tank journey",
-                body:
+                href: "/catalogue?band=over250",
+                title: lang === "ml" ? "₹250+" : "Collector ₹250+",
+                sub:
                   lang === "ml"
-                    ? "സ്ക്രോൾ ചെയ്ത് കാണാവുന്ന 4 യഥാർത്ഥ ഘട്ടങ്ങൾ."
-                    : "Scroll through the 4 photographed stages at Nooluvally.",
-                image: "/images/catalog/yello-tuxedo-new.webp",
-                accent: "from-[#111e9a]/85",
+                    ? `${counts.premium} അപൂർവ്വ ഇനങ്ങൾ`
+                    : `${counts.premium} rare pairs, cichlids & crayfish`,
+                grad: "from-[#3b4ff5]/20 via-transparent to-transparent",
+                accentText: "text-[var(--accent-cobalt-text)]",
               },
-            ].map(({ href, icon: Icon, title, body, image, accent }) => (
+            ].map((band) => (
               <Link
-                key={href}
-                href={href}
-                className="group relative flex min-h-[210px] flex-col justify-end overflow-hidden rounded-[14px] border border-[var(--border-subtle)] bg-[#141315] p-5 text-[#f2f0f1] transition-all hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-card)] sm:min-h-[240px] sm:p-6"
+                key={band.href}
+                href={band.href}
+                className={`mfh-glass-card group flex items-center justify-between gap-4 rounded-[18px] bg-gradient-to-br ${band.grad} px-5 py-4.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--glass-border-strong)]`}
               >
-                <Image
-                  src={image}
-                  alt={title}
-                  fill
-                  sizes="(max-width: 767px) 94vw, 32vw"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                />
-                <div
-                  aria-hidden="true"
-                  className={`absolute inset-0 bg-gradient-to-t ${accent} via-black/55 to-black/15`}
-                />
-                <div className="relative z-10">
-                  <Icon className="mb-2 h-5 w-5 text-white/90" />
-                  <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold leading-tight">
-                    {title}
+                <div>
+                  <h3 className={`font-[family-name:var(--font-heading)] text-xl font-bold tabular-nums ${band.accentText}`}>
+                    {band.title}
                   </h3>
-                  <p className="mt-1 text-[13px] text-white/85">{body}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold">
-                    {lang === "ml" ? "തുറക്കൂ" : "Open page"}
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                  </span>
+                  <p className="mt-0.5 text-[13px] text-[var(--text-muted)]">
+                    {band.sub}
+                  </p>
                 </div>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-pill)] text-[var(--text-primary)] transition-transform group-hover:translate-x-0.5">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 7. Compact Instagram Strip + Family Story Teaser */}
-      <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-12 sm:py-14">
+      {/* 6. Compact Minimalist Instagram 6-Shot Strip */}
+      <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 py-10 sm:py-12">
         <div className="mfh-container">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="font-[family-name:var(--font-heading)] text-[clamp(1.4rem,2.6vw,2.1rem)] font-bold text-[var(--text-primary)]">
-                {FARM_DATA.instagramSection.heading[lang]}
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <Instagram className="h-4.5 w-4.5 text-[var(--accent-magenta-text)]" />
+              <h2 className="font-[family-name:var(--font-heading)] text-[clamp(1.25rem,2.3vw,1.75rem)] font-bold text-[var(--text-primary)]">
+                {FARM_DATA.business.instagramHandle}
               </h2>
-              <p className="mt-1 text-[13.5px] text-[var(--text-muted)]">
-                {FARM_DATA.business.instagramHandle} ·{" "}
-                <Link
-                  href="/about"
-                  className="font-semibold text-[var(--accent-magenta-text)] underline underline-offset-4"
-                >
-                  {lang === "ml" ? "ഫാമിന്റെ കഥ വായിക്കൂ" : "Read our family story"}
-                </Link>
-              </p>
             </div>
 
             <a
               href={FARM_DATA.business.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[var(--text-primary)] hover:text-[var(--accent-magenta-text)]"
+              className="inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-magenta-text)]"
             >
-              <Instagram className="h-4 w-4" />
-              <span>{lang === "ml" ? "ഇൻസ്റ്റാഗ്രാം തുറക്കൂ" : "Follow on Instagram"}</span>
+              <span>{lang === "ml" ? "ഇൻസ്റ്റാഗ്രാം തുറക്കൂ" : "Open Instagram"}</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
@@ -465,7 +835,7 @@ export function HomeShowcase() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={post.caption[lang]}
-                className="mfh-img-bg group relative aspect-square overflow-hidden rounded-[8px] border border-[var(--border-subtle)] hover:border-[var(--accent-magenta-bright)]"
+                className="mfh-img-bg group relative aspect-square overflow-hidden rounded-[12px] border border-[var(--glass-border)] transition-all hover:border-[var(--accent-magenta-bright)]"
               >
                 <Image
                   src={post.image}

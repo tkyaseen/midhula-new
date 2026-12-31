@@ -5,9 +5,11 @@ import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowUpDown,
+  ArrowUpRight,
   LayoutGrid,
   MessageCircle,
   Search,
+  Tag,
   X,
 } from "lucide-react";
 import {
@@ -15,11 +17,23 @@ import {
   type CategoryId,
   buildWhatsAppUrl,
 } from "@/data/farmData";
-import { getSortablePrice } from "@/lib/cartUtils";
+import {
+  type PriceBand,
+  getSortablePrice,
+  matchesPriceBand,
+} from "@/lib/cartUtils";
 import { ProductCard } from "./ProductCard";
+import { SpotlightCard } from "./SpotlightCard";
 import { useStore } from "./StoreProvider";
 
 type SortMode = "featured" | "price-asc" | "price-desc" | "name-asc";
+
+const PRICE_BANDS: { id: PriceBand; en: string; ml: string }[] = [
+  { id: "all", en: "All prices", ml: "എല്ലാ വിലകളും" },
+  { id: "under100", en: "₹100 & under", ml: "₹100 വരെ" },
+  { id: "101-250", en: "₹101–₹250", ml: "₹101–₹250" },
+  { id: "over250", en: "₹250+", ml: "₹250+" },
+];
 
 export function CatalogueClient() {
   const { lang } = useStore();
@@ -31,9 +45,14 @@ export function CatalogueClient() {
       ? initialCat
       : "all";
 
+  const rawBand = params.get("band") as PriceBand | null;
+  const validInitialBand: PriceBand =
+    rawBand && PRICE_BANDS.some((b) => b.id === rawBand) ? rawBand : "all";
+
   const [selectedCat, setSelectedCat] = useState<CategoryId | "all">(
     validInitialCat
   );
+  const [priceBand, setPriceBand] = useState<PriceBand>(validInitialBand);
   const [query, setQuery] = useState(params.get("q") ?? "");
   const [photosOnly, setPhotosOnly] = useState(false);
   const [catalogOnly, setCatalogOnly] = useState(params.get("catalog") === "1");
@@ -55,6 +74,7 @@ export function CatalogueClient() {
       if (photosOnly && !item.image) return false;
       if (catalogOnly && !item.inVendorCatalog) return false;
       if (pricedOnly && !item.price) return false;
+      if (!matchesPriceBand(item.price, priceBand)) return false;
 
       if (tokens.length === 0) return true;
       const cat = categoryMap.get(item.category);
@@ -92,10 +112,20 @@ export function CatalogueClient() {
       return [...matches].sort((a, b) => a.name.localeCompare(b.name));
     }
     return matches;
-  }, [categoryMap, catalogOnly, photosOnly, pricedOnly, query, selectedCat, sortMode]);
+  }, [
+    categoryMap,
+    catalogOnly,
+    photosOnly,
+    priceBand,
+    pricedOnly,
+    query,
+    selectedCat,
+    sortMode,
+  ]);
 
   const hasFilters =
     selectedCat !== "all" ||
+    priceBand !== "all" ||
     query.trim().length > 0 ||
     photosOnly ||
     catalogOnly ||
@@ -103,6 +133,7 @@ export function CatalogueClient() {
 
   const clearAll = () => {
     setSelectedCat("all");
+    setPriceBand("all");
     setQuery("");
     setPhotosOnly(false);
     setCatalogOnly(false);
@@ -110,8 +141,12 @@ export function CatalogueClient() {
     setSortMode("featured");
   };
 
+  const bulkQuoteUrl = buildWhatsAppUrl(
+    "Hi Midhula Farm Hut, I am looking for a bulk / wholesale or custom fish order. Please share current availability and rates."
+  );
+
   return (
-    <div className="mfh-carbon-grid min-h-[75vh] bg-[var(--bg-page)] py-8 sm:py-12">
+    <div className="mfh-ambient-canvas min-h-[75vh] py-8 sm:py-12">
       <div className="mfh-container">
         {/* Page Header + Direct Vendor Catalogue Link */}
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -120,7 +155,9 @@ export function CatalogueClient() {
               {FARM_DATA.fishSection.heading[lang]}
             </h1>
             <p className="mt-1.5 max-w-2xl text-[14.5px] text-[var(--text-muted)]">
-              {FARM_DATA.fishSection.intro[lang]}
+              {lang === "ml"
+                ? "വിലയോ നിറമോ മലയാളം/ഇംഗ്ലീഷ് പേരോ ഉപയോഗിച്ച് തിരയൂ. കാർട്ടിൽ ചേർത്ത് എല്ലാം ഒന്നിച്ച് ഓർഡർ ചെയ്യാം."
+                : "Search by variety, colour, price or Malayalam keywords. Add multiple items and checkout together on WhatsApp."}
             </p>
           </div>
 
@@ -128,98 +165,126 @@ export function CatalogueClient() {
             href={buildWhatsAppUrl(FARM_DATA.hero.catalogWhatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mfh-btn inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[var(--accent-green-btn)] px-4 text-[13.5px] font-semibold text-white hover:bg-[var(--accent-green-btn-hover)]"
+            className="mfh-btn inline-flex h-10.5 shrink-0 items-center justify-center gap-2 rounded-[12px] bg-[var(--accent-green-btn)] px-4.5 text-[13.5px] font-bold text-white hover:bg-[var(--accent-green-btn-hover)]"
           >
             <MessageCircle className="h-4 w-4" />
             <span>{FARM_DATA.vendorCatalog.cta[lang]}</span>
           </a>
         </div>
 
-        {/* Search + Sort + Filter Controls */}
-        <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={FARM_DATA.fishSection.searchPlaceholder[lang]}
-              aria-label="Search full catalogue"
-              className="h-11 w-full rounded-[9px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] pl-10 pr-10 text-[14.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-magenta-bright)]"
-            />
-            {query && (
+        {/* Frosted glass filter dock */}
+        <div className="mfh-glass-card mt-6 rounded-[20px] p-3.5 sm:p-4">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={FARM_DATA.fishSection.searchPlaceholder[lang]}
+                aria-label="Search full catalogue"
+                className="h-11 w-full rounded-[12px] border border-[var(--glass-border-strong)] bg-[var(--bg-elevated)] pl-10 pr-10 text-[14.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-magenta-bright)]"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-elevated-2)]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="relative inline-flex h-10 items-center">
+                <ArrowUpDown className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-[var(--text-muted)]" />
+                <select
+                  value={sortMode}
+                  onChange={(e) => setSortMode(e.target.value as SortMode)}
+                  aria-label="Sort products"
+                  className="h-10 cursor-pointer rounded-[11px] border border-[var(--glass-border-strong)] bg-[var(--bg-elevated)] pl-8 pr-3 text-[13px] font-semibold text-[var(--text-primary)]"
+                >
+                  <option value="featured">{lang === "ml" ? "പ്രധാനപ്പെട്ടവ" : "Sort: Featured"}</option>
+                  <option value="price-asc">{lang === "ml" ? "വില: കുറഞ്ഞത്" : "Price: Low → High"}</option>
+                  <option value="price-desc">{lang === "ml" ? "വില: കൂടിയത്" : "Price: High → Low"}</option>
+                  <option value="name-asc">{lang === "ml" ? "പേര്: A–Z" : "Name: A–Z"}</option>
+                </select>
+              </label>
+
               <button
                 type="button"
-                onClick={() => setQuery("")}
-                aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-elevated-2)]"
+                onClick={() => setPhotosOnly((v) => !v)}
+                aria-pressed={photosOnly}
+                className={`mfh-btn h-10 cursor-pointer rounded-[11px] border px-3 text-[12.5px] font-semibold ${
+                  photosOnly
+                    ? "border-[#0f8f11] bg-[#0b7a0e] text-white"
+                    : "border-[var(--glass-border)] bg-[var(--glass-pill)] text-[var(--text-secondary)] hover:border-[var(--glass-border-strong)]"
+                }`}
               >
-                <X className="h-4 w-4" />
+                {FARM_DATA.fishSection.photosOnlyLabel[lang]}
               </button>
-            )}
+
+              <button
+                type="button"
+                onClick={() => setCatalogOnly((v) => !v)}
+                aria-pressed={catalogOnly}
+                className={`mfh-btn inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[11px] border px-3 text-[12.5px] font-semibold ${
+                  catalogOnly
+                    ? "border-[var(--accent-magenta)] bg-[var(--accent-magenta)] text-white"
+                    : "border-[var(--glass-border)] bg-[var(--glass-pill)] text-[var(--text-secondary)] hover:border-[var(--glass-border-strong)]"
+                }`}
+              >
+                <LayoutGrid className="h-3.5 w-3.5" />
+                <span>{FARM_DATA.fishSection.catalogOnlyLabel[lang]}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setPricedOnly((v) => !v)}
+                aria-pressed={pricedOnly}
+                className={`mfh-btn h-10 cursor-pointer rounded-[11px] border px-3 text-[12.5px] font-semibold ${
+                  pricedOnly
+                    ? "border-[#4357ff] bg-[#111e9a] text-white"
+                    : "border-[var(--glass-border)] bg-[var(--glass-pill)] text-[var(--text-secondary)] hover:border-[var(--glass-border-strong)]"
+                }`}
+              >
+                {lang === "ml" ? "വിലയുള്ളവ" : "Priced only"}
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="relative inline-flex h-10 items-center">
-              <ArrowUpDown className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-[var(--text-muted)]" />
-              <select
-                value={sortMode}
-                onChange={(e) => setSortMode(e.target.value as SortMode)}
-                aria-label="Sort products"
-                className="h-10 cursor-pointer rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] pl-8 pr-3 text-[13px] font-semibold text-[var(--text-primary)]"
-              >
-                <option value="featured">{lang === "ml" ? "പ്രധാനപ്പെട്ടവ" : "Sort: Featured"}</option>
-                <option value="price-asc">{lang === "ml" ? "വില: കുറഞ്ഞത്" : "Price: Low → High"}</option>
-                <option value="price-desc">{lang === "ml" ? "വില: കൂടിയത്" : "Price: High → Low"}</option>
-                <option value="name-asc">{lang === "ml" ? "പേര്: A–Z" : "Name: A–Z"}</option>
-              </select>
-            </label>
-
-            <button
-              type="button"
-              onClick={() => setPhotosOnly((v) => !v)}
-              aria-pressed={photosOnly}
-              className={`mfh-btn h-10 cursor-pointer rounded-[8px] border px-3 text-[12.5px] font-semibold ${
-                photosOnly
-                  ? "border-[#0f8f11] bg-[#0b7a0e] text-white"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]"
-              }`}
-            >
-              {FARM_DATA.fishSection.photosOnlyLabel[lang]}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCatalogOnly((v) => !v)}
-              aria-pressed={catalogOnly}
-              className={`mfh-btn inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 text-[12.5px] font-semibold ${
-                catalogOnly
-                  ? "border-[var(--accent-magenta)] bg-[var(--accent-magenta)] text-white"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]"
-              }`}
-            >
-              <LayoutGrid className="h-3.5 w-3.5" />
-              <span>{FARM_DATA.fishSection.catalogOnlyLabel[lang]}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setPricedOnly((v) => !v)}
-              aria-pressed={pricedOnly}
-              className={`mfh-btn h-10 cursor-pointer rounded-[8px] border px-3 text-[12.5px] font-semibold ${
-                pricedOnly
-                  ? "border-[#3b4ff5] bg-[#111e9a] text-white"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]"
-              }`}
-            >
-              {lang === "ml" ? "വിലയുള്ളവ" : "Priced only"}
-            </button>
+          {/* Price-band pills row */}
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-3">
+            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--text-muted)]">
+              <Tag className="h-3.5 w-3.5" />
+              {lang === "ml" ? "വില:" : "Price:"}
+            </span>
+            {PRICE_BANDS.map((band) => {
+              const active = priceBand === band.id;
+              return (
+                <button
+                  key={band.id}
+                  type="button"
+                  onClick={() => setPriceBand(band.id)}
+                  aria-pressed={active}
+                  className={`cursor-pointer rounded-full border px-3 py-1 text-[12px] font-semibold transition-all ${
+                    active
+                      ? "border-[var(--accent-green)] bg-[var(--accent-green-btn)] text-white"
+                      : "border-[var(--glass-border)] bg-[var(--glass-pill)] text-[var(--text-secondary)] hover:border-[var(--glass-border-strong)]"
+                  }`}
+                >
+                  {band[lang]}
+                </button>
+              );
+            })}
 
             {hasFilters && (
               <button
                 type="button"
                 onClick={clearAll}
-                className="cursor-pointer px-2 text-[13px] font-semibold text-[var(--accent-magenta-text)] underline underline-offset-4"
+                className="ml-auto cursor-pointer px-2 text-[12.5px] font-semibold text-[var(--accent-magenta-text)] underline underline-offset-4"
               >
                 {FARM_DATA.fishSection.clearSearch[lang]}
               </button>
@@ -228,7 +293,7 @@ export function CatalogueClient() {
         </div>
 
         {/* Category Tabs with animated layoutId underline */}
-        <div className="mt-5 border-b border-[var(--border-subtle)]">
+        <div className="mt-6 border-b border-[var(--border-subtle)]">
           <div className="no-scrollbar flex gap-4 overflow-x-auto pb-0 sm:gap-6">
             {[
               { id: "all" as const, label: FARM_DATA.fishSection.allLabel[lang], count: FARM_DATA.allItems.length },
@@ -251,7 +316,7 @@ export function CatalogueClient() {
                   }`}
                 >
                   <span>{tab.label}</span>{" "}
-                  <span className="tabular-nums text-[11.5px] opacity-65">
+                  <span className="text-[11.5px] tabular-nums opacity-65">
                     {tab.count}
                   </span>
                   {active && (
@@ -276,7 +341,7 @@ export function CatalogueClient() {
 
         {/* Fluid grid: 2 -> 3 -> 4 -> 5 -> 6 across phone to TV */}
         {filtered.length === 0 ? (
-          <div className="mt-8 rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-14 text-center">
+          <div className="mfh-glass-card mt-8 rounded-[20px] px-5 py-14 text-center">
             <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold">
               {FARM_DATA.fishSection.noResultsTitle[lang]}
             </h2>
@@ -286,7 +351,7 @@ export function CatalogueClient() {
             <button
               type="button"
               onClick={clearAll}
-              className="mfh-btn mt-5 h-10 cursor-pointer rounded-[8px] bg-[var(--accent-magenta)] px-5 text-[13.5px] font-semibold text-white"
+              className="mfh-btn mt-5 h-10 cursor-pointer rounded-[10px] bg-[var(--accent-magenta)] px-5 text-[13.5px] font-semibold text-white"
             >
               {FARM_DATA.fishSection.clearSearch[lang]}
             </button>
@@ -299,9 +364,33 @@ export function CatalogueClient() {
           </div>
         )}
 
-        <p className="mt-8 max-w-3xl text-[13px] text-[var(--text-muted)]">
-          {FARM_DATA.fishSection.priceDisclaimer[lang]}
-        </p>
+        {/* Bottom Lead Capture Strip */}
+        <SpotlightCard
+          spotColor="rgba(15, 143, 17, 0.16)"
+          className="mt-10 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8"
+        >
+          <div className="relative z-10 max-w-xl">
+            <h2 className="font-[family-name:var(--font-heading)] text-[clamp(1.3rem,2.4vw,1.85rem)] font-bold leading-tight text-[var(--text-primary)]">
+              {lang === "ml"
+                ? "ബൾക്ക് ഓർഡർ, കുഞ്ഞുങ്ങൾ, ഭക്ഷ്യ മത്സ്യം വേണോ?"
+                : "Need bulk pairs, fry or edible fish?"}
+            </h2>
+            <p className="mt-1.5 text-[14px] text-[var(--text-muted)]">
+              {FARM_DATA.fishSection.priceDisclaimer[lang]}
+            </p>
+          </div>
+
+          <a
+            href={bulkQuoteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mfh-btn relative z-10 mt-4 inline-flex h-11.5 shrink-0 items-center justify-center gap-2 rounded-[12px] bg-[var(--accent-green-btn)] px-5 text-[14px] font-bold text-white hover:bg-[var(--accent-green-btn-hover)] sm:mt-0"
+          >
+            <MessageCircle className="h-4.5 w-4.5" />
+            <span>{lang === "ml" ? "ക്വോട്ട് ചോദിക്കൂ" : "Request custom quote"}</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </SpotlightCard>
       </div>
     </div>
   );

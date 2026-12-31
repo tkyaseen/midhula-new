@@ -62,7 +62,7 @@ export function QuickViewModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 8 }}
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
-            className="relative z-10 w-full max-w-2xl overflow-hidden rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-[var(--shadow-pop)]"
+            className="mfh-glass-strong relative z-10 w-full max-w-2xl overflow-hidden rounded-[22px] shadow-[var(--shadow-pop)]"
           >
             <button
               type="button"

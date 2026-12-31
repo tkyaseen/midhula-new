@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { AboutClient } from "@/components/AboutClient";
 
 export const metadata: Metadata = {
-  title: "About & Visit",
+  title: "Order, Courier & Visit",
   description:
-    "The family story behind Midhula Farm Hut in Nooluvally, Mupliyam-Chembuchira Road, Chembuchira, Thrissur, Kerala 680684. WhatsApp, Instagram and Google Maps directions.",
+    "Request live fish stock, check courier charges to your PIN code, or get directions to Midhula Farm Hut in Nooluvally, Chembuchira, Thrissur, Kerala 680684.",
 };
 
 export default function AboutPage() {

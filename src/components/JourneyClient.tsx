@@ -29,7 +29,7 @@ export function JourneyClient() {
   const lineScale = useTransform(scrollYProgress, [0, 1], [0.05, 1]);
 
   return (
-    <div ref={sectionRef} className="bg-[var(--bg-page)] py-10 sm:py-16">
+    <div ref={sectionRef} className="mfh-ambient-canvas py-10 sm:py-16">
       <div className="mfh-container">
         <div className="max-w-3xl">
           <h1 className="font-[family-name:var(--font-heading)] text-[clamp(1.9rem,4vw,3.4rem)] font-bold leading-tight text-[var(--text-primary)]">
@@ -96,7 +96,7 @@ export function JourneyClient() {
         </div>
 
         {/* Honest courier note & CTA */}
-        <div className="mt-16 rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-8">
+        <div className="mfh-glass-card mt-16 rounded-[20px] p-6 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-8">
           <div className="max-w-2xl">
             <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold text-[var(--text-primary)]">
               {FARM_DATA.journey.courierNoteTitle[lang]}

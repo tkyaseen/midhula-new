@@ -61,7 +61,7 @@ export function GalleryClient() {
     activeIndex !== null ? photoItems[activeIndex] ?? null : null;
 
   return (
-    <div className="mfh-carbon-grid min-h-[75vh] bg-[var(--bg-page)] py-10 sm:py-14">
+    <div className="mfh-ambient-canvas min-h-[75vh] py-10 sm:py-14">
       <div className="mfh-container">
         <h1 className="font-[family-name:var(--font-heading)] text-[clamp(1.85rem,3.8vw,3.1rem)] font-bold leading-tight text-[var(--text-primary)]">
           {lang === "ml" ? "ഫാം ഫോട്ടോ ഗാലറി" : "Farm photo gallery"}
