@@ -1,133 +1,137 @@
 @import "tailwindcss";
 
-/* ── MFH Liquid Glass & Aquatic Brand Tokens (anchored to logo-transparent.png) ── */
+/* ── Modern Editorial Matte-Minimal System (inspired by midula-one + Best4Pets + MFH Logo) ── */
 :root,
 [data-theme="dark"] {
-  --bg-page: #06070a;            /* Obsidian pond depth */
-  --bg-surface: #0f1116;         /* Subtle slate carbon band */
-  --bg-elevated: #15171e;        /* Elevated card */
-  --bg-disc: #1f1e22;            /* Logo perforated disc */
-  --bg-elevated-2: #20232d;      /* Hover elevation */
-  /* High-opacity frosted navbar so underlying text never bleeds or confuses! */
-  --bg-header: rgba(8, 9, 13, 0.94);
+  --bg-page: #080909;            /* Calm obsidian matte canvas */
+  --bg-surface: #0e1010;         /* Subtle band separation */
+  --bg-elevated: #111314;        /* Flat crisp matte card */
+  --bg-disc: #17191a;
+  --bg-elevated-2: #191c1e;      /* Gentle hover lift */
+  --bg-header: rgba(8, 9, 9, 0.94);
   --bg-hero: #000000;
 
-  /* Liquid Glass / Plasmorphism surfaces */
-  --glass-bg: linear-gradient(155deg, rgba(28, 30, 39, 0.68) 0%, rgba(16, 17, 23, 0.62) 100%);
-  --glass-bg-strong: rgba(14, 15, 21, 0.96);
-  --glass-pill: rgba(255, 255, 255, 0.065);
-  --glass-pill-hover: rgba(255, 255, 255, 0.13);
-  --glass-border: rgba(237, 235, 240, 0.13);
-  --glass-border-strong: rgba(237, 235, 240, 0.24);
-  --glass-highlight: rgba(255, 255, 255, 0.16);
-  --glass-inner-glow: rgba(14, 165, 233, 0.08);
-  --spot-color: rgba(225, 29, 156, 0.18);
+  /* Crisp hairline cards — zero heavy glow or noisy rainbow soup */
+  --glass-bg: #111314;
+  --glass-bg-strong: rgba(12, 14, 15, 0.97);
+  --glass-pill: rgba(255, 255, 255, 0.045);
+  --glass-pill-hover: rgba(255, 255, 255, 0.095);
+  --glass-border: rgba(255, 255, 255, 0.095);
+  --glass-border-strong: rgba(255, 255, 255, 0.18);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
+  --glass-inner-glow: transparent;
+  --spot-color: rgba(132, 204, 22, 0.075);
 
-  /* Waterline scroll bar tokens */
-  --waterline-bg: rgba(7, 17, 28, 0.96);
-  --waterline-border: rgba(56, 189, 248, 0.18);
-  --water-a: rgba(14, 165, 233, 0.34);
-  --water-b: rgba(15, 143, 17, 0.28);
-  --water-c: rgba(171, 16, 118, 0.34);
+  /* Calm waterline scroll bar */
+  --waterline-bg: rgba(9, 12, 11, 0.98);
+  --waterline-border: rgba(255, 255, 255, 0.09);
+  --water-a: rgba(132, 204, 22, 0.24);
+  --water-b: rgba(16, 185, 129, 0.28);
+  --water-c: rgba(214, 31, 145, 0.22);
 
-  --border-subtle: rgba(237, 235, 236, 0.1);
-  --border-strong: rgba(237, 235, 236, 0.22);
-  --text-primary: #f5f3f6;
-  --text-secondary: #d7d5dc;
-  --text-muted: #a19ea9;
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #efefe9;       /* Warm editorial off-white */
+  --text-secondary: #cfcfc7;
+  --text-muted: #8b8f8b;
 
+  /* Restrained single-lead accent palette rooted in MFH leaf green + sparing magenta */
+  --accent-primary: #9be15d;     /* Clean botanical volt-leaf accent */
+  --accent-primary-ink: #091107; /* AA+ dark ink on primary pill */
+  --accent-primary-hover: #aee878;
   --accent-magenta: #ab1076;
-  --accent-magenta-bright: #e11d9c;
-  --accent-magenta-text: #f782cf;
-  --accent-green: #0f8f11;
-  --accent-green-btn: #0b7a0e;
-  --accent-green-btn-hover: #0e9612;
-  --accent-green-text: #6ee672;
+  --accent-magenta-bright: #d92694;
+  --accent-magenta-text: #f082c4;
+  --accent-green: #16a34a;
+  --accent-green-btn: #16a34a;
+  --accent-green-btn-hover: #15803d;
+  --accent-green-text: #9be15d;
   --accent-cobalt: #111e9a;
-  --accent-cobalt-bright: #4357ff;
+  --accent-cobalt-bright: #4f64ff;
   --accent-cobalt-text: #a3b2ff;
-  --accent-aqua-text: #56ccf2;
+  --accent-aqua-text: #9be15d;
 
-  --carbon-dot: rgba(255, 255, 255, 0.036);
-  --mesh-magenta: rgba(171, 16, 118, 0.24);
-  --mesh-aqua: rgba(14, 165, 233, 0.16);
-  --mesh-green: rgba(15, 143, 17, 0.17);
-  --mesh-cobalt: rgba(31, 49, 198, 0.22);
-  --shimmer-a: #16171d;
-  --shimmer-b: #242630;
-  --focus-ring: #56ccf2;
-  --shadow-card: 0 24px 64px -26px rgba(0, 0, 0, 0.94);
-  --shadow-pop: 0 34px 90px -22px rgba(0, 0, 0, 0.92);
+  --carbon-dot: rgba(255, 255, 255, 0.025);
+  --shimmer-a: #121415;
+  --shimmer-b: #1c1f21;
+  --focus-ring: #9be15d;
+  --shadow-card: 0 18px 44px -26px rgba(0, 0, 0, 0.85);
+  --shadow-pop: 0 28px 72px -18px rgba(0, 0, 0, 0.9);
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg-page: #f2f5f9;            /* Clear morning pond mist */
-  --bg-surface: #e8edf4;         /* Cool frosted band */
+  --bg-page: #f7f7f4;            /* Warm architectural alabaster */
+  --bg-surface: #efefe9;         /* Quiet stone section break */
   --bg-elevated: #ffffff;
-  --bg-disc: #1f1e22;
-  --bg-elevated-2: #e3e8f0;
-  /* Crisp near-opaque header for crystal-clear reading while scrolling */
-  --bg-header: rgba(255, 255, 255, 0.96);
+  --bg-disc: #141617;
+  --bg-elevated-2: #e9e9e2;
+  --bg-header: rgba(247, 247, 244, 0.96);
   --bg-hero: #000000;
 
-  /* Daylight Plasmorphism / Aquarium Glass */
-  --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(246, 249, 253, 0.72) 100%);
-  --glass-bg-strong: rgba(255, 255, 255, 0.97);
-  --glass-pill: rgba(15, 23, 42, 0.048);
-  --glass-pill-hover: rgba(15, 23, 42, 0.09);
-  --glass-border: rgba(15, 23, 42, 0.09);
-  --glass-border-strong: rgba(15, 23, 42, 0.18);
-  --glass-highlight: rgba(255, 255, 255, 0.96);
-  --glass-inner-glow: rgba(14, 165, 233, 0.06);
-  --spot-color: rgba(14, 165, 233, 0.095);
+  --glass-bg: #ffffff;
+  --glass-bg-strong: rgba(255, 255, 255, 0.98);
+  --glass-pill: rgba(17, 19, 18, 0.045);
+  --glass-pill-hover: rgba(17, 19, 18, 0.09);
+  --glass-border: #e4e4dc;
+  --glass-border-strong: #cfcfc5;
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-inner-glow: transparent;
+  --spot-color: rgba(22, 163, 74, 0.06);
 
-  /* Waterline scroll bar tokens */
-  --waterline-bg: rgba(235, 246, 253, 0.97);
-  --waterline-border: rgba(14, 165, 233, 0.24);
-  --water-a: rgba(14, 165, 233, 0.34);
-  --water-b: rgba(15, 143, 17, 0.24);
-  --water-c: rgba(197, 18, 135, 0.28);
+  --waterline-bg: rgba(240, 244, 238, 0.98);
+  --waterline-border: #deded5;
+  --water-a: rgba(22, 163, 74, 0.24);
+  --water-b: rgba(14, 165, 233, 0.2);
+  --water-c: rgba(171, 16, 118, 0.18);
 
-  --border-subtle: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.18);
-  --text-primary: #0f1219;
-  --text-secondary: #2a2f3a;
-  --text-muted: #565d6d;
+  --border-subtle: #e4e4dc;
+  --border-strong: #cfcfc5;
+  --text-primary: #111312;
+  --text-secondary: #2e3230;
+  --text-muted: #5d6360;
 
+  --accent-primary: #166534;     /* Crisp botanical emerald in daylight */
+  --accent-primary-ink: #ffffff;
+  --accent-primary-hover: #14532d;
   --accent-magenta: #ab1076;
-  --accent-magenta-bright: #c51287;
-  --accent-magenta-text: #9a0d6a;
-  --accent-green: #0f8f11;
-  --accent-green-btn: #0b6e0d;
-  --accent-green-btn-hover: #08590a;
-  --accent-green-text: #0a630c;
+  --accent-magenta-bright: #b8147e;
+  --accent-magenta-text: #940d66;
+  --accent-green: #15803d;
+  --accent-green-btn: #166534;
+  --accent-green-btn-hover: #14532d;
+  --accent-green-text: #166534;
   --accent-cobalt: #111e9a;
   --accent-cobalt-bright: #2436cf;
   --accent-cobalt-text: #111e9a;
-  --accent-aqua-text: #0369a1;
+  --accent-aqua-text: #166534;
 
-  --carbon-dot: rgba(15, 23, 42, 0.032);
-  --mesh-magenta: rgba(225, 29, 156, 0.095);
-  --mesh-aqua: rgba(14, 165, 233, 0.12);
-  --mesh-green: rgba(15, 143, 17, 0.085);
-  --mesh-cobalt: rgba(59, 79, 245, 0.08);
-  --shimmer-a: #e6ebf2;
-  --shimmer-b: #f4f7fb;
-  --focus-ring: #0369a1;
-  --shadow-card: 0 22px 54px -26px rgba(15, 23, 42, 0.16);
-  --shadow-pop: 0 30px 76px -20px rgba(15, 23, 42, 0.24);
+  --carbon-dot: rgba(17, 19, 18, 0.024);
+  --shimmer-a: #e8e8e1;
+  --shimmer-b: #f4f4ef;
+  --focus-ring: #166534;
+  --shadow-card: 0 12px 32px -24px rgba(17, 19, 18, 0.14);
+  --shadow-pop: 0 24px 60px -20px rgba(17, 19, 18, 0.2);
   color-scheme: light;
 }
 
 @theme inline {
-  --font-heading: var(--font-baloo-chettan-2), "Baloo Chettan 2", system-ui, sans-serif;
-  --font-body: var(--font-jakarta), var(--font-noto-sans-malayalam), system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), var(--font-baloo-chettan-2), system-ui, sans-serif;
+  --font-body: var(--font-inter), var(--font-noto-sans-malayalam), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-/* Fluid scale across phone -> tablet -> 13"/15"/17" laptop -> TV */
+/* Switch display font seamlessly to Baloo Chettan 2 when Malayalam is active */
+html[lang="ml"] h1,
+html[lang="ml"] h2,
+html[lang="ml"] h3,
+html[lang="ml"] h4 {
+  font-family: var(--font-baloo-chettan-2), var(--font-noto-sans-malayalam), system-ui, sans-serif;
+}
+
+/* Clean fluid type scale */
 html {
-  font-size: clamp(14.5px, 0.14vw + 14.2px, 18px);
+  font-size: clamp(14.5px, 0.12vw + 14.2px, 17px);
   scroll-behavior: smooth;
   overflow-x: clip;
   background-color: var(--bg-page);
@@ -139,78 +143,62 @@ body {
   color: var(--text-primary);
   overflow-x: clip;
   text-rendering: optimizeLegibility;
-  transition: background-color 240ms ease, color 240ms ease;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
 }
 
-/* Fluid container from 360px phones up to 4K TVs */
+/* Spacious editorial container */
 .mfh-container {
   width: 100%;
-  max-width: min(94vw, 1840px);
+  max-width: min(92vw, 1460px);
   margin-inline: auto;
-  padding-inline: clamp(0.875rem, 2.5vw, 3rem);
+  padding-inline: clamp(1rem, 2.8vw, 3rem);
 }
 
-/* Perforated carbon disc texture sampled directly from MFH's circular logo */
-.mfh-carbon-grid {
-  background-image: radial-gradient(circle, var(--carbon-dot) 1.35px, transparent 1.5px);
-  background-size: 18px 18px;
-}
-
-.mfh-carbon-grid-dark {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1.35px, transparent 1.5px);
-  background-size: 16px 16px;
-}
-
-/* Rich MFH + pond-water ambient refraction backdrop behind glass cards */
+/* Calm surface canvas — replaces loud rainbow gradients */
 .mfh-ambient-canvas {
   position: relative;
   background-color: var(--bg-page);
-  background-image:
-    radial-gradient(60% 44% at 6% 10%, var(--mesh-magenta) 0%, transparent 66%),
-    radial-gradient(56% 42% at 94% 16%, var(--mesh-aqua) 0%, transparent 66%),
-    radial-gradient(54% 46% at 86% 84%, var(--mesh-cobalt) 0%, transparent 68%),
-    radial-gradient(60% 48% at 18% 88%, var(--mesh-green) 0%, transparent 70%);
 }
 
-/* Soft glass utility for badges & overlays */
+.mfh-carbon-grid {
+  background-image: radial-gradient(circle, var(--carbon-dot) 1.2px, transparent 1.35px);
+  background-size: 20px 20px;
+}
+
+.mfh-carbon-grid-dark {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.032) 1.2px, transparent 1.35px);
+  background-size: 18px 18px;
+}
+
 .mfh-glass {
-  backdrop-filter: blur(20px) saturate(165%);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
 }
 
-/* Elevated plasmorphic / liquid aquarium glass card */
+/* Crisp flat editorial card */
 .mfh-glass-card {
   background: var(--glass-bg);
-  backdrop-filter: blur(26px) saturate(175%);
-  -webkit-backdrop-filter: blur(26px) saturate(175%);
   border: 1px solid var(--glass-border);
-  box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
-    inset 0 -1px 0 var(--glass-inner-glow),
-    var(--shadow-card);
+  box-shadow: var(--shadow-card);
 }
 
-/* Solid high-readability frosted panel for navbar mega-menus, modals & drawers */
+/* High-opacity solid surface for header dropdowns, drawers & modals */
 .mfh-glass-strong {
   background: var(--glass-bg-strong);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
   border: 1px solid var(--glass-border-strong);
-  box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
-    var(--shadow-pop);
+  box-shadow: var(--shadow-pop);
 }
 
 .mfh-glass-pill {
   background: var(--glass-pill);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  transition: background-color 180ms ease, border-color 180ms ease, transform 140ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms ease;
 }
 
 .mfh-glass-pill:hover {
@@ -218,7 +206,32 @@ h1, h2, h3, h4 {
   border-color: var(--glass-border-strong);
 }
 
-/* Pointer-tracking spotlight layer (updated via CSS vars, zero React re-renders) */
+/* Quiet editorial primary pill button */
+.mfh-pill-primary {
+  background-color: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  transition: background-color 160ms ease, transform 140ms ease;
+}
+
+.mfh-pill-primary:hover {
+  background-color: var(--accent-primary-hover);
+}
+
+.mfh-pill-primary:active {
+  transform: scale(0.97);
+}
+
+/* Editorial mono index eyebrow */
+.mfh-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Pointer-tracking spotlight (whisper-subtle, zero re-renders) */
 .mfh-spotlight {
   position: relative;
   overflow: hidden;
@@ -236,7 +249,7 @@ h1, h2, h3, h4 {
   opacity: var(--spot-opacity);
   transition: opacity 260ms ease;
   background: radial-gradient(
-    420px circle at var(--spot-x) var(--spot-y),
+    380px circle at var(--spot-x) var(--spot-y),
     var(--spot-color),
     transparent 62%
   );
@@ -246,14 +259,14 @@ h1, h2, h3, h4 {
   --spot-opacity: 1;
 }
 
-/* ── Aquatic & Fish Swimming Animations ── */
+/* ── Delicate Swimming Fish Scroll Bar Animations ── */
 @keyframes mfh-tail-wag {
-  0%, 100% { transform: rotate(-10deg) scaleX(0.95); }
-  50% { transform: rotate(10deg) scaleX(1.04); }
+  0%, 100% { transform: rotate(-9deg) scaleX(0.95); }
+  50% { transform: rotate(9deg) scaleX(1.04); }
 }
 
 .mfh-swim-tail {
-  animation: mfh-tail-wag 0.52s ease-in-out infinite;
+  animation: mfh-tail-wag 0.56s ease-in-out infinite;
 }
 
 @keyframes mfh-water-shift {
@@ -265,53 +278,51 @@ h1, h2, h3, h4 {
   background: linear-gradient(
     90deg,
     var(--water-a) 0%,
-    var(--water-b) 34%,
-    var(--water-c) 68%,
+    var(--water-b) 45%,
+    var(--water-c) 80%,
     var(--water-a) 100%
   );
   background-size: 200% 100%;
-  animation: mfh-water-shift 7s linear infinite;
+  animation: mfh-water-shift 9s linear infinite;
 }
 
 .mfh-water-ripple {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(56, 189, 248, 0.55) 25%,
-    rgba(255, 255, 255, 0.55) 50%,
-    rgba(225, 29, 156, 0.4) 75%,
+    rgba(155, 225, 93, 0.45) 35%,
+    rgba(255, 255, 255, 0.35) 55%,
+    rgba(217, 38, 148, 0.3) 80%,
     transparent 100%
   );
   background-size: 200% 100%;
-  animation: mfh-water-shift 5.5s linear infinite;
+  animation: mfh-water-shift 7s linear infinite;
 }
 
 @keyframes mfh-trail-bob {
-  0%, 100% { transform: translateY(1px) scale(0.85); opacity: 0.4; }
-  50% { transform: translateY(-2.5px) scale(1.1); opacity: 0.95; }
+  0%, 100% { transform: translateY(1px) scale(0.85); opacity: 0.35; }
+  50% { transform: translateY(-2px) scale(1.05); opacity: 0.9; }
 }
 
 .mfh-trail-bubble {
-  animation: mfh-trail-bob 1.2s ease-in-out infinite;
+  animation: mfh-trail-bob 1.3s ease-in-out infinite;
 }
 
-/* Delicate rising aquarium bubbles behind hero water */
-@keyframes mfh-bubble-rise {
-  0% { transform: translateY(0) translateX(0) scale(0.85); opacity: 0; }
-  15% { opacity: 0.65; }
-  50% { transform: translateY(-48vh) translateX(10px) scale(1); opacity: 0.5; }
-  85% { opacity: 0.25; }
-  100% { transform: translateY(-92vh) translateX(-8px) scale(1.1); opacity: 0; }
+/* Tactile button transition */
+.mfh-btn {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 160ms ease,
+              border-color 160ms ease,
+              color 160ms ease;
 }
 
-.mfh-hero-bubble {
-  position: absolute;
-  bottom: -24px;
-  border-radius: 9999px;
-  border: 1px solid rgba(186, 230, 253, 0.45);
-  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), rgba(56, 189, 248, 0.1) 70%);
-  animation: mfh-bubble-rise linear infinite;
-  pointer-events: none;
+.mfh-btn:active {
+  transform: scale(0.97);
+}
+
+/* Clean quiet card frame for Vendor Catalogue pass */
+.mfh-triad-border {
+  background: linear-gradient(120deg, rgba(155, 225, 93, 0.45), rgba(217, 38, 148, 0.4), rgba(79, 100, 255, 0.35));
 }
 
 /* Accessible focus outlines */
@@ -320,11 +331,10 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2.5px solid var(--focus-ring);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
-/* Hide scrollbars cleanly */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -333,7 +343,6 @@ textarea:focus-visible {
   display: none;
 }
 
-/* Shimmer loading surface for decoded WebPs */
 @keyframes mfh-shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -345,53 +354,6 @@ textarea:focus-visible {
   animation: mfh-shimmer 1.8s ease-in-out infinite;
 }
 
-/* Crisp sheen on primary conversion buttons */
-.mfh-btn {
-  position: relative;
-  overflow: hidden;
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 180ms ease,
-              border-color 180ms ease,
-              box-shadow 180ms ease;
-}
-
-.mfh-btn:active {
-  transform: scale(0.965);
-}
-
-.mfh-btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.24) 50%,
-    transparent 80%
-  );
-  transform: translateX(-115%);
-  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-.mfh-btn:hover::after {
-  transform: translateX(115%);
-}
-
-/* Animated triad border on signature Vendor Catalogue pass */
-@keyframes mfh-border-flow {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.mfh-triad-border {
-  background: linear-gradient(120deg, #ab1076, #0ea5e9, #0f8f11, #4357ff, #e11d9c);
-  background-size: 280% 280%;
-  animation: mfh-border-flow 10s ease infinite;
-}
-
-/* Respect reduced motion strictly */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -401,8 +363,7 @@ textarea:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .mfh-spotlight::before,
-  .mfh-hero-bubble {
+  .mfh-spotlight::before {
     display: none;
   }
   .mfh-img-bg {

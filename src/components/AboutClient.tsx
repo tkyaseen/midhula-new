@@ -176,7 +176,7 @@ export function AboutClient() {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mfh-btn col-span-2 inline-flex h-11 items-center justify-center gap-2 rounded-[12px] bg-[var(--accent-green-btn)] px-4 text-[14px] font-bold text-white hover:bg-[var(--accent-green-btn-hover)]"
+                className="mfh-pill-primary col-span-2 inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-[14px] font-semibold"
               >
                 <MessageCircle className="h-4.5 w-4.5" />
                 <span>{FARM_DATA.business.whatsappDisplay}</span>

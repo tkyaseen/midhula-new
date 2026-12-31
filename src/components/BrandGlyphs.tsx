@@ -100,18 +100,18 @@ export function SwimFishGlyph({ className = "" }: { className?: string }) {
     >
       <defs>
         <linearGradient id="mfh-swim-body" x1="12" y1="12" x2="38" y2="12" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#0ea5e9" />
-          <stop offset="48%" stopColor="#e11d9c" />
-          <stop offset="100%" stopColor="#f782cf" />
+          <stop offset="0%" stopColor="#16a34a" />
+          <stop offset="55%" stopColor="#9be15d" />
+          <stop offset="100%" stopColor="#f082c4" />
         </linearGradient>
         <linearGradient id="mfh-swim-tail" x1="1" y1="12" x2="18" y2="12" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#4357ff" stopOpacity="0.92" />
-          <stop offset="55%" stopColor="#ab1076" />
-          <stop offset="100%" stopColor="#e11d9c" />
+          <stop offset="0%" stopColor="#ab1076" stopOpacity="0.9" />
+          <stop offset="55%" stopColor="#16a34a" />
+          <stop offset="100%" stopColor="#9be15d" />
         </linearGradient>
         <linearGradient id="mfh-swim-fin" x1="16" y1="4" x2="30" y2="12" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#0f8f11" stopOpacity="0.85" />
+          <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.75" />
+          <stop offset="100%" stopColor="#9be15d" stopOpacity="0.9" />
         </linearGradient>
       </defs>
 

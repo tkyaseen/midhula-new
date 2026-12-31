@@ -270,7 +270,7 @@ export function CartDrawer() {
                   href={orderHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mfh-btn mt-3.5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[12px] bg-[var(--accent-green-btn)] px-4 text-[14.5px] font-bold text-white hover:bg-[var(--accent-green-btn-hover)]"
+                  className="mfh-pill-primary mt-3.5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-4 text-[14px] font-semibold"
                 >
                   <MessageCircle className="h-5 w-5 shrink-0" />
                   <span>

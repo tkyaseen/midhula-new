@@ -1,24 +1,40 @@
 import type { Metadata, Viewport } from "next";
 import {
   Baloo_Chettan_2,
+  Inter,
+  JetBrains_Mono,
   Noto_Sans_Malayalam,
-  Plus_Jakarta_Sans,
+  Space_Grotesk,
 } from "next/font/google";
 import { AppShell } from "@/components/AppShell";
 import { FARM_DATA } from "@/data/farmData";
 import "./globals.css";
 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
 const balooChettan2 = Baloo_Chettan_2({
   subsets: ["latin", "malayalam"],
   weight: ["500", "600", "700", "800"],
   variable: "--font-baloo-chettan-2",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -34,7 +50,7 @@ const siteUrl =
   FARM_DATA.business.siteUrl;
 
 export const viewport: Viewport = {
-  themeColor: "#0a090a",
+  themeColor: "#080909",
   width: "device-width",
   initialScale: 1,
 };
@@ -46,7 +62,7 @@ export const metadata: Metadata = {
     template: "%s | Midhula Farm Hut",
   },
   description:
-    "Family-run fish farm in Nooluvally, Chembuchira, Thrissur. Browse 142 guppies, swordtails, platies, bettas, cichlids, crayfish, aquatic plants, live food & prices, add to cart and order all at once on WhatsApp.",
+    "Family-run fish farm in Nooluvally, Chembuchira, Thrissur. Browse 142 guppies, swordtails, platies, bettas, cichlids, crayfish, aquatic plants & live food with verified prices and WhatsApp ordering.",
   openGraph: {
     type: "website",
     url: "/",
@@ -111,7 +127,11 @@ export default function RootLayout({
     },
     areaServed: { "@type": "Country", name: "India" },
     hasMap: FARM_DATA.business.mapsUrl,
-    sameAs: [FARM_DATA.business.instagramUrl, FARM_DATA.business.youtubeUrl],
+    sameAs: [
+      FARM_DATA.business.instagramUrl,
+      FARM_DATA.business.youtubeUrl,
+      FARM_DATA.business.facebookUrl,
+    ],
   };
 
   return (
@@ -119,7 +139,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${balooChettan2.variable} ${plusJakartaSans.variable} ${notoSansMalayalam.variable} antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${balooChettan2.variable} ${notoSansMalayalam.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

@@ -26,22 +26,22 @@ export function MobileQuickBar() {
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
             onClick={() => setCartOpen(true)}
-            className="mfh-btn pointer-events-auto flex h-12 w-full cursor-pointer items-center justify-between rounded-[16px] border border-white/25 bg-[#ab1076]/95 px-4 text-white shadow-[0_14px_34px_rgba(0,0,0,0.48)] backdrop-blur-md"
+            className="mfh-btn pointer-events-auto flex h-12.5 w-full cursor-pointer items-center justify-between rounded-full border border-[var(--border-strong)] bg-[#0f1112]/95 px-2 pl-4 text-[#efefe9] shadow-[0_14px_34px_rgba(0,0,0,0.5)] backdrop-blur-md"
           >
-            <div className="flex items-center gap-2.5 text-[13.5px] font-bold">
-              <FishBagIcon className="h-5 w-5 shrink-0" />
-              <span className="tabular-nums">
-                {totalUnits} {lang === "ml" ? "ബാഗിൽ" : totalUnits === 1 ? "in bag" : "in bag"}
+            <div className="flex items-center gap-2 text-[13px] font-medium">
+              <FishBagIcon className="h-4.5 w-4.5 shrink-0 text-[#9be15d]" />
+              <span className="font-mono tabular-nums">
+                {totalUnits} {lang === "ml" ? "ബാഗിൽ" : "in bag"}
               </span>
               {subtotal > 0 && (
-                <span className="font-semibold tabular-nums text-white/90">
+                <span className="font-mono text-[#a6aba5] tabular-nums">
                   · {formatRupees(subtotal)}
                 </span>
               )}
             </div>
-            <span className="inline-flex items-center gap-1 text-[13px] font-bold">
-              {lang === "ml" ? "ഓർഡർ ചെയ്യൂ" : "Open bag"}
-              <ArrowRight className="h-4 w-4" />
+            <span className="inline-flex h-9 items-center gap-1 rounded-full bg-[#9be15d] px-3.5 text-[12.5px] font-semibold text-[#091107]">
+              {lang === "ml" ? "ഓർഡർ" : "Send bag"}
+              <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </motion.button>
         ) : (
@@ -50,10 +50,10 @@ export function MobileQuickBar() {
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            className="mfh-btn pointer-events-auto inline-flex h-11 items-center gap-1.5 rounded-full border border-white/20 bg-[#0b7a0e]/95 px-4 text-[13px] font-bold text-white shadow-[0_12px_28px_rgba(0,0,0,0.46)] backdrop-blur-md"
+            exit={{ opacity: 0, scale: 0.85 }}
+            className="mfh-pill-primary pointer-events-auto inline-flex h-11 items-center gap-1.5 rounded-full px-4.5 text-[13px] font-semibold shadow-[0_12px_28px_rgba(0,0,0,0.42)]"
           >
             <MessageCircle className="h-4 w-4 shrink-0" />
             <span>{FARM_DATA.nav.whatsapp[lang]}</span>

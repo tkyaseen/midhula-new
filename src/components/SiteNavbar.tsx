@@ -281,7 +281,7 @@ export function SiteNavbar() {
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.4, opacity: 0 }}
                     transition={{ type: "spring", stiffness: 520, damping: 24 }}
-                    className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent-magenta-bright)] px-1 text-[11px] font-bold tabular-nums text-white"
+                    className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent-primary)] px-1 font-mono text-[10.5px] font-bold tabular-nums text-[var(--accent-primary-ink)]"
                   >
                     {totalUnits}
                   </motion.span>
@@ -289,13 +289,13 @@ export function SiteNavbar() {
               </AnimatePresence>
             </button>
 
-            {/* WhatsApp CTA */}
+            {/* WhatsApp pill CTA */}
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp Midhula Farm Hut"
-              className="mfh-btn hidden h-9.5 items-center gap-1.5 rounded-[11px] bg-[var(--accent-green-btn)] px-3 text-[13px] font-bold text-white hover:bg-[var(--accent-green-btn-hover)] md:inline-flex"
+              className="mfh-pill-primary hidden h-9.5 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold md:inline-flex"
             >
               <MessageCircle className="h-4 w-4 shrink-0" />
               <span className="hidden xl:inline">{FARM_DATA.nav.whatsapp[lang]}</span>

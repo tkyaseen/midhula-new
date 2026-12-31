@@ -91,10 +91,10 @@ export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setInterest(opt.id)}
                 aria-pressed={active}
-                className={`cursor-pointer rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-all sm:text-[12.5px] ${
+                className={`cursor-pointer rounded-full border px-3 py-1.5 text-[12px] font-medium transition-colors sm:text-[12.5px] ${
                   active
-                    ? "border-[var(--accent-magenta-bright)] bg-[var(--accent-magenta)] text-white shadow-sm"
-                    : "border-[var(--glass-border)] bg-[var(--glass-pill)] text-[var(--text-secondary)] hover:border-[var(--glass-border-strong)] hover:text-[var(--text-primary)]"
+                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-ink)]"
+                    : "border-[var(--border-subtle)] bg-[var(--glass-pill)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {opt[lang]}
@@ -117,7 +117,7 @@ export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
             id={compact ? "home-lead-budget" : "about-lead-budget"}
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
-            className="h-10.5 w-full cursor-pointer rounded-[11px] border border-[var(--glass-border-strong)] bg-[var(--bg-elevated)] px-3 text-[13.5px] font-semibold text-[var(--text-primary)]"
+            className="h-10.5 w-full cursor-pointer rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-[13.5px] font-medium text-[var(--text-primary)]"
           >
             {BUDGET_OPTIONS.map((b) => (
               <option key={b.id} value={b.id}>
@@ -142,7 +142,7 @@ export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
               value={pinOrCity}
               onChange={(e) => setPinOrCity(e.target.value)}
               placeholder={lang === "ml" ? "ഉദാ. 680684, കൊച്ചി" : "e.g. 680684, Kochi"}
-              className="h-10.5 w-full rounded-[11px] border border-[var(--glass-border-strong)] bg-[var(--bg-elevated)] pl-9 pr-3 text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="h-10.5 w-full rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] pl-9 pr-3 text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
         </div>
@@ -166,25 +166,25 @@ export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
                 ? "ഉദാ. 3 പെയർ AFR ഗപ്പിയും കുറച്ച് ഫോക്സ്റ്റെയിലും"
                 : "e.g. 3 pairs AFR guppy + foxtail pack"
             }
-            className="h-10.5 w-full rounded-[11px] border border-[var(--glass-border-strong)] bg-[var(--bg-elevated)] px-3 text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+            className="h-10.5 w-full rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
           />
         </div>
       )}
 
       <div className="mt-5 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[12.5px] font-medium text-[var(--text-muted)]">
+        <p className="font-mono text-[11.5px] text-[var(--text-muted)]">
           {lang === "ml"
             ? `${activeInterest.ml} · ${activeBudget.ml}${pinOrCity.trim() ? ` · ${pinOrCity.trim()}` : ""}`
-            : `Ready: ${activeInterest.en} · ${activeBudget.en}${pinOrCity.trim() ? ` · ${pinOrCity.trim()}` : ""}`}
+            : `${activeInterest.en} · ${activeBudget.en}${pinOrCity.trim() ? ` · ${pinOrCity.trim()}` : ""}`}
         </p>
 
         <a
           href={leadUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mfh-btn inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-[12px] bg-[var(--accent-green-btn)] px-5 text-[14px] font-bold text-white hover:bg-[var(--accent-green-btn-hover)] sm:w-auto"
+          className="mfh-pill-primary inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full px-5.5 text-[14px] font-semibold sm:w-auto"
         >
-          <MessageCircle className="h-4.5 w-4.5 shrink-0" />
+          <MessageCircle className="h-4 w-4 shrink-0" />
           <span>{lang === "ml" ? "വാട്സാപ്പിൽ അയക്കൂ" : "Send on WhatsApp"}</span>
           <ArrowUpRight className="h-4 w-4 shrink-0" />
         </a>

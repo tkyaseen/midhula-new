@@ -84,9 +84,9 @@ export function GalleryClient() {
                   setGroup(g.id);
                   setActiveIndex(null);
                 }}
-                className={`mfh-btn shrink-0 cursor-pointer rounded-full border px-4 py-2 text-[13px] font-semibold ${
+                className={`mfh-btn shrink-0 cursor-pointer rounded-full border px-4 py-2 text-[13px] font-medium ${
                   selected
-                    ? "border-[var(--accent-magenta)] bg-[var(--accent-magenta)] text-white"
+                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-ink)]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
                 }`}
               >

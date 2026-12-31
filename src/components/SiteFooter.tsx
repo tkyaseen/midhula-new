@@ -44,7 +44,7 @@ export function SiteFooter() {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="mfh-btn mt-5 inline-flex h-10.5 items-center gap-2 rounded-[11px] bg-[#0b7a0e] px-4.5 text-[13.5px] font-bold text-white hover:bg-[#0e9612]"
+              className="mfh-btn mt-5 inline-flex h-10.5 items-center gap-2 rounded-full bg-[#9be15d] px-5 text-[13.5px] font-semibold text-[#091107] hover:bg-[#aee878]"
             >
               <MessageCircle className="h-4 w-4" />
               <span>{FARM_DATA.visitSection.whatsappCta[lang]}</span>
@@ -52,36 +52,36 @@ export function SiteFooter() {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-[13px] font-bold text-[#a9a5ad]">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8b8f8b]">
               {lang === "ml" ? "പേജുകൾ" : "Explore"}
             </h3>
-            <ul className="mt-3 space-y-2.5 text-[14px] text-[#d5d2d6]">
-              <li><Link href="/" className="hover:text-white">{lang === "ml" ? "ഹോം" : "Home"}</Link></li>
-              <li><Link href="/catalogue" className="hover:text-white">{lang === "ml" ? "മുഴുവൻ കാറ്റലോഗ്" : "Full catalogue"}</Link></li>
-              <li><Link href="/gallery" className="hover:text-white">{lang === "ml" ? "ഫോട്ടോ ഗാലറി" : "Photo gallery"}</Link></li>
-              <li><Link href="/journey" className="hover:text-white">{lang === "ml" ? "കുളത്തിൽ നിന്ന് ടാങ്കിലേക്ക്" : "Pond to tank"}</Link></li>
-              <li><Link href="/about" className="hover:text-white">{lang === "ml" ? "ഓർഡർ & വിലാസം" : "Order & visit"}</Link></li>
+            <ul className="mt-3 space-y-2.5 text-[14px] text-[#cfcfc7]">
+              <li><Link href="/" className="hover:text-[#9be15d]">{lang === "ml" ? "ഹോം" : "Home"}</Link></li>
+              <li><Link href="/catalogue" className="hover:text-[#9be15d]">{lang === "ml" ? "മുഴുവൻ കാറ്റലോഗ്" : "Full catalogue"}</Link></li>
+              <li><Link href="/gallery" className="hover:text-[#9be15d]">{lang === "ml" ? "ഫോട്ടോ ഗാലറി" : "Photo gallery"}</Link></li>
+              <li><Link href="/journey" className="hover:text-[#9be15d]">{lang === "ml" ? "കുളത്തിൽ നിന്ന് ടാങ്കിലേക്ക്" : "Pond to tank"}</Link></li>
+              <li><Link href="/about" className="hover:text-[#9be15d]">{lang === "ml" ? "ഓർഡർ & വിലാസം" : "Order & visit"}</Link></li>
             </ul>
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-[13px] font-bold text-[#a9a5ad]">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8b8f8b]">
               {lang === "ml" ? "വിഭാഗങ്ങൾ" : "Categories"}
             </h3>
-            <ul className="mt-3 space-y-2.5 text-[14px] text-[#d5d2d6]">
-              <li><Link href="/catalogue?band=under100" className="hover:text-white">{lang === "ml" ? "₹100 & അതിൽ താഴെ" : "₹100 & under"}</Link></li>
-              <li><Link href="/catalogue?cat=guppies" className="hover:text-white">Guppies</Link></li>
-              <li><Link href="/catalogue?cat=swordtails" className="hover:text-white">Swordtails</Link></li>
-              <li><Link href="/catalogue?cat=betta" className="hover:text-white">Bettas &amp; zebras</Link></li>
-              <li><Link href="/catalogue?cat=plants" className="hover:text-white">Plants &amp; food</Link></li>
+            <ul className="mt-3 space-y-2.5 text-[14px] text-[#cfcfc7]">
+              <li><Link href="/catalogue?band=under100" className="hover:text-[#9be15d]">{lang === "ml" ? "₹100 & അതിൽ താഴെ" : "₹100 & under"}</Link></li>
+              <li><Link href="/catalogue?cat=guppies" className="hover:text-[#9be15d]">Guppies</Link></li>
+              <li><Link href="/catalogue?cat=swordtails" className="hover:text-[#9be15d]">Swordtails</Link></li>
+              <li><Link href="/catalogue?cat=betta" className="hover:text-[#9be15d]">Bettas &amp; zebras</Link></li>
+              <li><Link href="/catalogue?cat=plants" className="hover:text-[#9be15d]">Plants &amp; food</Link></li>
             </ul>
           </div>
 
           <div className="lg:col-span-4">
-            <h3 className="text-[13px] font-bold text-[#a9a5ad]">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8b8f8b]">
               {lang === "ml" ? "ബന്ധപ്പെടൂ" : "Visit & connect"}
             </h3>
-            <address className="mt-3 not-italic text-[14px] leading-relaxed text-[#d5d2d6]">
+            <address className="mt-3 not-italic text-[14px] leading-relaxed text-[#cfcfc7]">
               {addressLines.map((line) => (
                 <span key={line} className="block">{line}</span>
               ))}
@@ -91,7 +91,7 @@ export function SiteFooter() {
                 href={FARM_DATA.business.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-[#f4f2f4] underline decoration-[#e11d9c] underline-offset-4 hover:opacity-80"
+                className="inline-flex items-center gap-1 font-medium text-[#efefe9] underline decoration-[#9be15d]/60 underline-offset-4 hover:text-[#9be15d]"
               >
                 <MapPin className="h-3.5 w-3.5" />
                 <span>Google Maps</span>
@@ -101,7 +101,7 @@ export function SiteFooter() {
                 href={FARM_DATA.business.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-[#f4f2f4] underline decoration-white/30 underline-offset-4 hover:decoration-[#e11d9c]"
+                className="inline-flex items-center gap-1 font-medium text-[#efefe9] underline decoration-white/25 underline-offset-4 hover:decoration-[#9be15d]"
               >
                 <Instagram className="h-3.5 w-3.5" />
                 <span>{FARM_DATA.business.instagramHandle}</span>
@@ -110,18 +110,27 @@ export function SiteFooter() {
                 href={FARM_DATA.business.youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-[#f4f2f4] underline decoration-white/30 underline-offset-4 hover:decoration-[#4357ff]"
+                className="inline-flex items-center gap-1 font-medium text-[#efefe9] underline decoration-white/25 underline-offset-4 hover:decoration-[#9be15d]"
               >
                 <span>YouTube</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href={FARM_DATA.business.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-[#efefe9] underline decoration-white/25 underline-offset-4 hover:decoration-[#9be15d]"
+              >
+                <span>Facebook</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-white/10 py-5 text-xs text-[#9e9b9d] sm:flex-row sm:items-center sm:justify-between">
-          <p>{FARM_DATA.business.whatsappDisplay} · {FARM_DATA.visitSection.courierTag[lang]}</p>
-          <p>© 2026 {FARM_DATA.business.name}</p>
+        <div className="flex flex-col gap-2 border-t border-white/10 py-5 font-mono text-[11px] text-[#8b8f8b] sm:flex-row sm:items-center sm:justify-between">
+          <p>{FARM_DATA.business.whatsappDisplay} · {FARM_DATA.business.secondaryPhone}</p>
+          <p>© 2026 {FARM_DATA.business.name} · Thrissur, Kerala</p>
         </div>
       </div>
     </footer>
