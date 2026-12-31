@@ -82,7 +82,6 @@ export const FARM_DATA = {
     googleReviewsUrl: "https://g.page/midhula-farm-hut",
     justdialUrl: "https://www.justdial.com/Thrissur/Midhula-Farm-Hut-Chembuchira/9999PX487-X487-230225083927-R6F7_BZDET",
     mapsUrl: "https://maps.app.goo.gl/p2U7QPN2D6KcnkoA9",
-    vendorCatalogCount: 81,
     verifiedStats: [
       {
         id: "google",
@@ -223,20 +222,20 @@ export const FARM_DATA = {
       ml: "ഔദ്യോഗിക വാട്സാപ്പ് വെണ്ടർ കാറ്റലോഗ്",
     },
     subline: {
-      en: "Fetched directly from Midhula Farm Hut’s WhatsApp Business profile. Tap anywhere on the catalogue card to open WhatsApp directly.",
-      ml: "മിഥുല ഫാം ഹട്ടിന്റെ ഔദ്യോഗിക വാട്സാപ്പ് ബിസിനസ് പ്രൊഫൈലിൽ നിന്നുള്ള കാറ്റലോഗ്. നേരിട്ട് വാട്സാപ്പിൽ തുറക്കാൻ ക്ലിക്ക് ചെയ്യൂ.",
+      en: "From Midhula Farm Hut’s WhatsApp Business selection. Tap to ask about current availability directly on WhatsApp.",
+      ml: "മിഥുല ഫാം ഹട്ടിന്റെ വാട്സാപ്പ് ബിസിനസ് ശേഖരത്തിൽ നിന്നുള്ള ഇനങ്ങൾ. ഇന്നത്തെ ലഭ്യത അറിയാൻ വാട്സാപ്പിൽ ചോദിക്കൂ.",
     },
     cardLabel: {
       en: "WhatsApp Business Catalogue",
       ml: "വാട്സാപ്പ് ബിസിനസ് കാറ്റലോഗ്",
     },
     cta: {
-      en: "Open catalogue in WhatsApp",
-      ml: "വാട്സാപ്പിൽ കാറ്റലോഗ് തുറക്കൂ",
+      en: "Ask about the catalogue",
+      ml: "കാറ്റലോഗിനെക്കുറിച്ച് ചോദിക്കൂ",
     },
     metaEntries: {
-      en: "81 catalogue entries exported · Tap to enquire live availability",
-      ml: "81 കാറ്റലോഗ് ഇനങ്ങൾ · ഇന്നത്തെ ലഭ്യത വാട്സാപ്പിൽ ചോദിക്കൂ",
+      en: "Tap to check current availability on WhatsApp",
+      ml: "ഇന്നത്തെ ലഭ്യത വാട്സാപ്പിൽ ചോദിക്കൂ",
     },
     previewItems: [
       { id: "p-afr", name: "AFR guppy", image: "/images/catalog/afr.webp" },
@@ -1612,8 +1611,17 @@ export function buildWhatsAppUrl(message: string): string {
 }
 
 export function buildFishWhatsAppUrl(fishName: string, price?: string): string {
-  const priceBit = price ? ` (${price})` : "";
+  const priceBit = price ? ` (${price})` : " (Ask price)";
   return buildWhatsAppUrl(
     `Hi Midhula Farm Hut, I would like to ask about ${fishName}${priceBit}. Is it available now?`
   );
 }
+
+/** Single-source-of-truth counts calculated directly from FARM_DATA.allItems */
+export const TOTAL_ITEM_COUNT = FARM_DATA.allItems.length;
+export const PHOTO_ITEM_COUNT = FARM_DATA.allItems.filter((i) => Boolean(i.image)).length;
+export const VENDOR_CATALOG_COUNT = FARM_DATA.allItems.filter((i) => Boolean(i.inVendorCatalog)).length;
+export function getCategoryCount(id: CategoryId): number {
+  return FARM_DATA.allItems.filter((i) => i.category === id).length;
+}
+

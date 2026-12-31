@@ -18,8 +18,12 @@ import {
 } from "lucide-react";
 import {
   FARM_DATA,
+  PHOTO_ITEM_COUNT,
+  TOTAL_ITEM_COUNT,
+  VENDOR_CATALOG_COUNT,
   type CategoryId,
   buildWhatsAppUrl,
+  getCategoryCount,
 } from "@/data/farmData";
 import { FishBagIcon, PondRippleIcon, WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
 import { ScrollFishPondBar } from "./ScrollFishPondBar";
@@ -62,6 +66,8 @@ export function SiteNavbar() {
   const [scrolled, setScrolled] = useState(false);
 
   const navWrapRef = useRef<HTMLDivElement | null>(null);
+  const fishBtnRef = useRef<HTMLButtonElement | null>(null);
+  const mobileBtnRef = useRef<HTMLButtonElement | null>(null);
   const hoverOpenedAtRef = useRef<number>(0);
 
   useEffect(() => {
@@ -74,8 +80,14 @@ export function SiteNavbar() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setMenuOpen(false);
-        setMobileOpen(false);
+        setMenuOpen((wasOpen) => {
+          if (wasOpen) fishBtnRef.current?.focus();
+          return false;
+        });
+        setMobileOpen((wasOpen) => {
+          if (wasOpen) mobileBtnRef.current?.focus();
+          return false;
+        });
       }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -97,9 +109,6 @@ export function SiteNavbar() {
       document.removeEventListener("mousedown", onClickOutside);
     };
   }, []);
-
-  const categoryCount = (id: CategoryId) =>
-    FARM_DATA.allItems.filter((i) => i.category === id).length;
 
   const waHref = buildWhatsAppUrl(FARM_DATA.hero.defaultWhatsappMessage);
 
@@ -142,6 +151,7 @@ export function SiteNavbar() {
             className="mx-auto hidden items-center gap-0.5 lg:flex xl:gap-1"
           >
             <button
+              ref={fishBtnRef}
               type="button"
               onMouseEnter={() => {
                 hoverOpenedAtRef.current = Date.now();
@@ -155,6 +165,7 @@ export function SiteNavbar() {
                 setMenuOpen((m) => !m);
               }}
               aria-expanded={menuOpen}
+              aria-controls="mfh-mega-menu"
               className={`inline-flex h-10 cursor-pointer items-center gap-1 rounded-[10px] px-3 text-[13.5px] font-semibold transition-colors ${
                 menuOpen
                   ? "bg-[var(--glass-pill-hover)] text-[var(--accent-green-text)]"
@@ -294,7 +305,7 @@ export function SiteNavbar() {
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.4, opacity: 0 }}
                     transition={{ type: "spring", stiffness: 520, damping: 24 }}
-                    className="mfh-clay-active inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 font-mono text-[10.5px] font-bold tabular-nums"
+                    className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent-primary)] px-1 font-mono text-[10.5px] font-bold tabular-nums text-[var(--accent-primary-ink)]"
                   >
                     {totalUnits}
                   </motion.span>
@@ -316,9 +327,11 @@ export function SiteNavbar() {
 
             {/* Mobile/tablet menu toggle */}
             <button
+              ref={mobileBtnRef}
               type="button"
               onClick={() => setMobileOpen((p) => !p)}
               aria-expanded={mobileOpen}
+              aria-controls="mfh-mobile-menu"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               className="mfh-btn-icon mfh-glass-pill inline-flex h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-[11px] text-[var(--text-primary)] lg:hidden"
             >
@@ -331,15 +344,15 @@ export function SiteNavbar() {
           </div>
         </div>
 
-        {/* High-opacity frosted Mega-Dropdown with smooth vertical motion */}
+        {/* High-opacity frosted Mega-Dropdown: fade + 6px slide, 180ms open / 120ms close */}
         <AnimatePresence>
           {menuOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -10, scaleY: 0.98 }}
-              animate={{ opacity: 1, y: 0, scaleY: 1 }}
-              exit={{ opacity: 0, y: -8, scaleY: 0.98 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="mfh-glass-strong absolute inset-x-0 top-[66px] z-50 origin-top border-y border-[var(--glass-border-strong)]"
+              id="mfh-mega-menu"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] } }}
+              exit={{ opacity: 0, y: -6, transition: { duration: 0.12, ease: [0.22, 1, 0.36, 1] } }}
+              className="mfh-glass-strong absolute inset-x-0 top-[66px] z-50 border-y border-[var(--glass-border-strong)]"
             >
               <div className="mfh-container py-5">
                 <div className="mb-3 flex items-center justify-between">
@@ -356,55 +369,49 @@ export function SiteNavbar() {
                     <LayoutGrid className="h-3.5 w-3.5" />
                     <span>
                       {lang === "ml"
-                        ? `വെണ്ടർ കാറ്റലോഗ് (${FARM_DATA.business.vendorCatalogCount})`
-                        : `Vendor catalogue (${FARM_DATA.business.vendorCatalogCount})`}
+                        ? `വെണ്ടർ കാറ്റലോഗ് (${VENDOR_CATALOG_COUNT})`
+                        : `Vendor catalogue (${VENDOR_CATALOG_COUNT})`}
                     </span>
                   </Link>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-5">
-                  {ALL_CAT_IDS.map((catId, i) => {
+                  {ALL_CAT_IDS.map((catId) => {
                     const cat = FARM_DATA.categories.find((c) => c.id === catId);
                     if (!cat) return null;
                     const thumb = CATEGORY_THUMBS[catId];
                     return (
-                      <motion.div
+                      <Link
                         key={cat.id}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: i * 0.022, duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                        href={`/catalogue?cat=${cat.id}`}
+                        onClick={() => setMenuOpen(false)}
+                        className="mfh-tile-lift mfh-clay-tile group flex items-center gap-3 rounded-[13px] border border-[var(--glass-border)] bg-[var(--bg-elevated)] p-2.5"
                       >
-                        <Link
-                          href={`/catalogue?cat=${cat.id}`}
-                          onClick={() => setMenuOpen(false)}
-                          className="mfh-tile-lift group flex items-center gap-3 rounded-[13px] border border-[var(--glass-border)] bg-[var(--bg-elevated)] p-2.5"
-                        >
-                          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-[9px] bg-[var(--bg-surface)]">
-                            {thumb ? (
-                              <Image
-                                src={thumb}
-                                alt={cat.label[lang]}
-                                fill
-                                sizes="44px"
-                                className="mfh-card-media object-cover"
-                              />
-                            ) : (
-                              <div className="flex h-full w-full items-center justify-center text-[var(--accent-aqua-text)]">
-                                <PondRippleIcon className="h-5 w-5" />
-                              </div>
-                            )}
-                          </div>
-                          <div className="min-w-0">
-                            <p className="mfh-card-title truncate text-[13px] font-semibold text-[var(--text-primary)]">
-                              {cat.label[lang]}
-                            </p>
-                            <p className="mfh-tile-count font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
-                              {categoryCount(cat.id)}{" "}
-                              {lang === "ml" ? "ഇനങ്ങൾ" : "items"}
-                            </p>
-                          </div>
-                        </Link>
-                      </motion.div>
+                        <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-[9px] bg-[var(--bg-surface)]">
+                          {thumb ? (
+                            <Image
+                              src={thumb}
+                              alt=""
+                              fill
+                              sizes="44px"
+                              className="mfh-card-media object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center text-[var(--accent-aqua-text)]">
+                              <PondRippleIcon className="h-5 w-5" />
+                            </div>
+                          )}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="mfh-card-title truncate text-[13px] font-semibold text-[var(--text-primary)]">
+                            {cat.label[lang]}
+                          </p>
+                          <p className="mfh-tile-count font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
+                            {getCategoryCount(cat.id)}{" "}
+                            {lang === "ml" ? "ഇനങ്ങൾ" : "items"}
+                          </p>
+                        </div>
+                      </Link>
                     );
                   })}
                 </div>
@@ -413,20 +420,20 @@ export function SiteNavbar() {
           )}
         </AnimatePresence>
 
-        {/* Mobile / tablet clean opaque slide-down drawer */}
+        {/* Mobile / tablet clean opaque slide-down drawer: fade + 6px slide, 180ms / 120ms */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              id="mfh-mobile-menu"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] } }}
+              exit={{ opacity: 0, y: -6, transition: { duration: 0.12, ease: [0.22, 1, 0.36, 1] } }}
               className="mfh-glass-strong overflow-hidden border-t border-[var(--glass-border-strong)] lg:hidden"
             >
               <div className="grid grid-cols-2 gap-2.5 px-4 py-4">
                 {[
-                  { href: "/catalogue", icon: LayoutGrid, label: lang === "ml" ? "കാറ്റലോഗ് (142)" : "Catalogue (142)" },
-                  { href: "/gallery", icon: Images, label: lang === "ml" ? "ഗാലറി (71)" : "Gallery (71)" },
+                  { href: "/catalogue", icon: LayoutGrid, label: lang === "ml" ? `കാറ്റലോഗ് (${TOTAL_ITEM_COUNT})` : `Catalogue (${TOTAL_ITEM_COUNT})` },
+                  { href: "/gallery", icon: Images, label: lang === "ml" ? `ഗാലറി (${PHOTO_ITEM_COUNT})` : `Gallery (${PHOTO_ITEM_COUNT})` },
                   { href: "/journey", icon: PondRippleIcon, label: lang === "ml" ? "കുളത്തിൽ നിന്ന് ടാങ്കിലേക്ക്" : "Pond to tank" },
                   { href: "/about", icon: MapPin, label: lang === "ml" ? "ഓർഡർ & വിലാസം" : "Order & visit" },
                 ].map(({ href, icon: Icon, label }) => (
@@ -434,7 +441,7 @@ export function SiteNavbar() {
                     key={href}
                     href={href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-2 rounded-[12px] border border-[var(--glass-border)] bg-[var(--bg-elevated)] px-3 py-3 text-[13px] font-semibold text-[var(--text-primary)]"
+                    className="mfh-chip flex items-center gap-2 rounded-[12px] border border-[var(--glass-border)] bg-[var(--bg-elevated)] px-3 py-3 text-[13px] font-semibold text-[var(--text-primary)]"
                   >
                     <Icon className="h-4 w-4 shrink-0 text-[var(--accent-aqua-text)]" />
                     <span className="truncate">{label}</span>
@@ -443,7 +450,7 @@ export function SiteNavbar() {
                 <Link
                   href="/catalogue?band=under100"
                   onClick={() => setMobileOpen(false)}
-                  className="col-span-2 flex items-center justify-center gap-2 rounded-[12px] border border-[var(--accent-green)]/40 bg-[var(--accent-green)]/12 px-3 py-2.5 text-[13px] font-bold text-[var(--accent-green-text)]"
+                  className="mfh-chip col-span-2 flex items-center justify-center gap-2 rounded-[12px] border border-[var(--accent-green)]/40 bg-[var(--accent-green)]/12 px-3 py-2.5 text-[13px] font-bold text-[var(--accent-green-text)]"
                 >
                   <span>{lang === "ml" ? "₹100 വരെയുള്ള ഇനങ്ങൾ കാണൂ" : "Browse starter picks — ₹100 & under"}</span>
                 </Link>

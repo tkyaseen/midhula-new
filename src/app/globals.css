@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
-/* ── Modern Editorial Matte-Minimal + Layered Tactile Interaction System ── */
+/* ── Modern Editorial Matte-Minimal + Disciplined Motion System ── */
 :root,
 [data-theme="dark"] {
-  --bg-page: #080909;            /* Calm obsidian matte canvas */
-  --bg-surface: #0e1010;         /* Subtle band separation */
-  --bg-elevated: #121415;        /* Crisp matte card surface */
+  --bg-page: #080909;
+  --bg-surface: #0e1010;
+  --bg-elevated: #121415;
   --bg-disc: #17191a;
-  --bg-elevated-2: #191d1f;      /* Gentle hover surface */
+  --bg-elevated-2: #191d1f;
   --bg-header: rgba(8, 9, 9, 0.95);
   --bg-hero: #000000;
 
-  /* ── Selective Glassmorphism (floating chrome only — never dense grids) ── */
+  /* Glass ONLY on header, menus, and overlays */
   --glass-bg: #121415;
   --glass-bg-strong: rgba(13, 16, 17, 0.97);
   --glass-pill: rgba(255, 255, 255, 0.05);
@@ -19,50 +19,39 @@
   --glass-border: rgba(255, 255, 255, 0.1);
   --glass-border-strong: rgba(255, 255, 255, 0.19);
   --glass-highlight: rgba(255, 255, 255, 0.12);
-  --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --spot-color: rgba(155, 225, 93, 0.07);
 
-  /* ── Selective Claymorphism / Subtle Neumorphic Depth (active controls & FABs) ── */
-  --clay-active-bg: linear-gradient(180deg, #b0eb78 0%, #8fd650 100%);
+  /* Soft clay ONLY on primary buttons, category tiles, and steppers */
+  --clay-active-bg: linear-gradient(180deg, #aef072 0%, #8cd44d 100%);
   --clay-active-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -2px 3px rgba(9, 28, 4, 0.25),
-    0 6px 18px -6px rgba(155, 225, 93, 0.42),
-    0 2px 6px rgba(0, 0, 0, 0.4);
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -2px 3px rgba(9, 28, 4, 0.24),
+    0 6px 16px -6px rgba(155, 225, 93, 0.36),
+    0 2px 5px rgba(0, 0, 0, 0.38);
   --clay-active-press:
     inset 0 2px 4px rgba(9, 28, 4, 0.35),
-    0 2px 6px -2px rgba(0, 0, 0, 0.45);
-  --clay-chip-rest:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
-    0 2px 6px -2px rgba(0, 0, 0, 0.4);
-  --clay-fab-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 -2px 4px rgba(9, 28, 4, 0.26),
-    0 14px 30px -10px rgba(0, 0, 0, 0.65),
-    0 6px 18px -6px rgba(155, 225, 93, 0.36);
+    0 2px 6px -2px rgba(0, 0, 0, 0.42);
+  --clay-tile-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.42),
+    0 8px 22px -14px rgba(0, 0, 0, 0.78);
 
-  /* ── Motion Design System Tokens ── */
-  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring-soft: cubic-bezier(0.34, 1.36, 0.64, 1);
-  --ease-press: cubic-bezier(0.2, 0, 0, 1);
-  --dur-micro: 150ms;
-  --dur-btn: 185ms;
-  --dur-card: 270ms;
-  --dur-dropdown: 220ms;
-  --dur-surface: 380ms;
+  /* Standardized Motion Tokens */
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-press: 100ms;
+  --dur-hover: 220ms;
+  --dur-menu-open: 180ms;
+  --dur-menu-close: 120ms;
 
-  /* ── Calm waterline scroll bar ── */
-  --waterline-bg: rgba(9, 12, 11, 0.96);
+  /* Calm static waterline track (no endless idle loops) */
+  --waterline-bg: rgba(9, 12, 11, 0.97);
   --waterline-border: rgba(255, 255, 255, 0.09);
-  --water-a: rgba(132, 204, 22, 0.24);
-  --water-b: rgba(16, 185, 129, 0.28);
-  --water-c: rgba(214, 31, 145, 0.22);
+  --water-a: rgba(132, 204, 22, 0.26);
+  --water-b: rgba(16, 185, 129, 0.3);
+  --water-c: rgba(214, 31, 145, 0.24);
 
-  /* ── Hairlines, Elevation & Typography ── */
   --border-subtle: rgba(255, 255, 255, 0.085);
   --border-strong: rgba(255, 255, 255, 0.17);
-  --border-hover: rgba(155, 225, 93, 0.42);
+  --border-hover: rgba(155, 225, 93, 0.5);
   --text-primary: #efefe9;
   --text-secondary: #cfcfc7;
   --text-muted: #8b8f8b;
@@ -85,12 +74,10 @@
 
   --carbon-dot: rgba(255, 255, 255, 0.025);
   --shimmer-a: #121415;
-  --shimmer-b: #1c1f21;
   --focus-ring: #9be15d;
-  --focus-halo: 0 0 0 3px rgba(155, 225, 93, 0.24);
-  --shadow-card: 0 8px 24px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.045);
-  --shadow-card-hover: 0 22px 46px -20px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(155, 225, 93, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  --shadow-pop: 0 28px 72px -18px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-card: 0 6px 18px -14px rgba(0, 0, 0, 0.72);
+  --shadow-card-hover: 0 22px 44px -18px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(155, 225, 93, 0.5);
+  --shadow-pop: 0 28px 72px -18px rgba(0, 0, 0, 0.92);
   color-scheme: dark;
 }
 
@@ -110,38 +97,30 @@
   --glass-border: #e1e1d8;
   --glass-border-strong: #c9c9be;
   --glass-highlight: rgba(255, 255, 255, 0.95);
-  --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --spot-color: rgba(22, 101, 52, 0.055);
 
-  /* Tactile raised claymorphism adapted for warm daylight */
   --clay-active-bg: linear-gradient(180deg, #1d7a40 0%, #14532d 100%);
   --clay-active-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     inset 0 -2px 3px rgba(6, 28, 15, 0.35),
-    0 6px 16px -6px rgba(22, 101, 52, 0.42),
+    0 6px 14px -6px rgba(22, 101, 52, 0.38),
     0 2px 5px rgba(17, 19, 18, 0.14);
   --clay-active-press:
     inset 0 2px 4px rgba(6, 28, 15, 0.4),
     0 1px 3px rgba(17, 19, 18, 0.12);
-  --clay-chip-rest:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(17, 19, 18, 0.06),
-    0 2px 5px -2px rgba(17, 19, 18, 0.08);
-  --clay-fab-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 -2px 4px rgba(6, 28, 15, 0.32),
-    0 14px 28px -10px rgba(17, 19, 18, 0.26),
-    0 6px 16px -6px rgba(22, 101, 52, 0.32);
+  --clay-tile-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 4px rgba(17, 19, 18, 0.1),
+    0 8px 20px -14px rgba(17, 19, 18, 0.22);
 
-  --waterline-bg: rgba(236, 242, 234, 0.96);
+  --waterline-bg: rgba(236, 242, 234, 0.97);
   --waterline-border: #dadad0;
-  --water-a: rgba(22, 163, 74, 0.24);
-  --water-b: rgba(14, 165, 233, 0.2);
-  --water-c: rgba(171, 16, 118, 0.18);
+  --water-a: rgba(22, 163, 74, 0.28);
+  --water-b: rgba(14, 165, 233, 0.24);
+  --water-c: rgba(171, 16, 118, 0.22);
 
   --border-subtle: #e0e0d7;
   --border-strong: #c8c8bc;
-  --border-hover: rgba(22, 101, 52, 0.42);
+  --border-hover: rgba(22, 101, 52, 0.55);
   --text-primary: #111312;
   --text-secondary: #2e3230;
   --text-muted: #5d6360;
@@ -164,12 +143,10 @@
 
   --carbon-dot: rgba(17, 19, 18, 0.024);
   --shimmer-a: #e8e8e1;
-  --shimmer-b: #f4f4ef;
   --focus-ring: #166534;
-  --focus-halo: 0 0 0 3px rgba(22, 101, 52, 0.18);
-  --shadow-card: 0 6px 20px -14px rgba(17, 19, 18, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --shadow-card-hover: 0 20px 40px -20px rgba(17, 19, 18, 0.2), 0 0 0 1px rgba(22, 101, 52, 0.25), inset 0 1px 0 rgba(255, 255, 255, 1);
-  --shadow-pop: 0 24px 60px -18px rgba(17, 19, 18, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-card: 0 5px 16px -12px rgba(17, 19, 18, 0.14);
+  --shadow-card-hover: 0 20px 38px -18px rgba(17, 19, 18, 0.24), 0 0 0 1px rgba(22, 101, 52, 0.45);
+  --shadow-pop: 0 24px 60px -18px rgba(17, 19, 18, 0.22);
   color-scheme: light;
 }
 
@@ -179,7 +156,6 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-/* Switch display font seamlessly to Baloo Chettan 2 when Malayalam is active */
 html[lang="ml"] h1,
 html[lang="ml"] h2,
 html[lang="ml"] h3,
@@ -200,14 +176,12 @@ body {
   color: var(--text-primary);
   overflow-x: clip;
   text-rendering: optimizeLegibility;
-  transition: background-color 220ms ease, color 220ms ease;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
 }
 
-/* Balanced edge-to-edge fluid container */
 .mfh-container {
   width: 100%;
   max-width: 1920px;
@@ -236,10 +210,10 @@ h1, h2, h3, h4 {
   background-size: 18px 18px;
 }
 
-/* ── Glass Surfaces (restrained, floating chrome only) ── */
+/* ── Glass Surfaces (header, menus, and overlays only) ── */
 .mfh-glass {
-  backdrop-filter: blur(16px) saturate(135%);
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
 }
 
 .mfh-glass-card {
@@ -250,163 +224,150 @@ h1, h2, h3, h4 {
 
 .mfh-glass-strong {
   background: var(--glass-bg-strong);
-  backdrop-filter: blur(20px) saturate(145%);
-  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(138%);
+  -webkit-backdrop-filter: blur(18px) saturate(138%);
   border: 1px solid var(--glass-border-strong);
   box-shadow: var(--shadow-pop);
 }
 
-/* ── Selective Claymorphic Pill / Control Surfaces ── */
+/* Crisp flat pill control (no clay/blur bloat on dense filter chips) */
 .mfh-glass-pill {
   background: var(--glass-pill);
   border: 1px solid var(--glass-border);
-  box-shadow: var(--clay-chip-rest);
   transition:
-    transform var(--dur-btn) var(--ease-out-quint),
-    background-color var(--dur-btn) var(--ease-out-quint),
-    border-color var(--dur-btn) var(--ease-out-quint),
-    color var(--dur-btn) var(--ease-out-quint),
-    box-shadow var(--dur-btn) var(--ease-out-quint);
+    transform var(--dur-hover) var(--ease-ui),
+    background-color var(--dur-hover) var(--ease-ui),
+    border-color var(--dur-hover) var(--ease-ui),
+    color var(--dur-hover) var(--ease-ui);
 }
 
+.mfh-chip {
+  transition:
+    transform var(--dur-hover) var(--ease-ui),
+    background-color var(--dur-hover) var(--ease-ui),
+    border-color var(--dur-hover) var(--ease-ui),
+    color var(--dur-hover) var(--ease-ui);
+}
+
+/* Soft clay ONLY for primary buttons, category tiles, and steppers */
 .mfh-clay-active {
   background: var(--clay-active-bg);
   color: var(--accent-primary-ink);
   border-color: transparent;
   box-shadow: var(--clay-active-shadow);
-  transition:
-    transform var(--dur-btn) var(--ease-out-quint),
-    box-shadow var(--dur-btn) var(--ease-out-quint),
-    filter var(--dur-btn) var(--ease-out-quint);
+  transition: transform var(--dur-hover) var(--ease-ui), opacity var(--dur-hover) var(--ease-ui);
 }
 
-.mfh-clay-active:active {
-  transform: translateY(1px) scale(0.965);
-  box-shadow: var(--clay-active-press);
+.mfh-clay-tile {
+  box-shadow: var(--clay-tile-shadow);
 }
 
-/* ── Layered Product & Interactive Card Elevation System ── */
-/* Uses ::after opacity fade for zero box-shadow repaint jank on mobile GPUs */
+/* ── Product Cards: transform + opacity only, zero permanent will-change ── */
+/* Deeper shadow & 1px highlight border live on ::after and fade via opacity */
 .mfh-card-lift {
   position: relative;
   box-shadow: var(--shadow-card);
   transition:
-    transform var(--dur-card) var(--ease-out-quint),
-    border-color var(--dur-card) var(--ease-out-quint),
-    background-color var(--dur-card) var(--ease-out-quint);
-  will-change: transform;
+    transform var(--dur-hover) var(--ease-ui),
+    background-color var(--dur-hover) var(--ease-ui),
+    border-color var(--dur-hover) var(--ease-ui);
 }
 
 .mfh-card-lift::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -1px;
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
   box-shadow: var(--shadow-card-hover);
-  transition: opacity var(--dur-card) var(--ease-out-quint);
+  transition: opacity var(--dur-hover) var(--ease-ui);
   z-index: 2;
 }
 
-/* Coordinated independent inner layers */
+/* Off-screen rendering optimization for long catalogue grids */
+.mfh-card-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 330px;
+}
+
+/* Coordinated independent inner layers (transform + opacity ONLY) */
 .mfh-card-media {
-  transition:
-    transform 420ms var(--ease-out-quint),
-    filter 320ms var(--ease-out-quint);
+  transition: transform var(--dur-hover) var(--ease-ui);
 }
 
 .mfh-card-badge {
-  transition:
-    transform var(--dur-card) var(--ease-out-quint),
-    background-color var(--dur-micro) var(--ease-out-quint),
-    border-color var(--dur-micro) var(--ease-out-quint);
+  transition: transform var(--dur-hover) var(--ease-ui), opacity var(--dur-hover) var(--ease-ui);
 }
 
 .mfh-card-title {
   transition:
-    transform var(--dur-card) var(--ease-out-quint),
-    color var(--dur-micro) var(--ease-out-quint);
+    transform var(--dur-hover) var(--ease-ui) 0ms,
+    color var(--dur-hover) var(--ease-ui) 0ms;
 }
 
 .mfh-card-price {
   transition:
-    transform var(--dur-card) var(--ease-out-quint),
-    color var(--dur-micro) var(--ease-out-quint);
+    transform var(--dur-hover) var(--ease-ui) 30ms,
+    color var(--dur-hover) var(--ease-ui) 30ms;
 }
 
 .mfh-card-hint {
   opacity: 0;
   transform: translateY(4px);
   transition:
-    opacity var(--dur-micro) var(--ease-out-quint),
-    transform var(--dur-card) var(--ease-out-quint);
+    opacity var(--dur-hover) var(--ease-ui),
+    transform var(--dur-hover) var(--ease-ui);
 }
 
 .mfh-card-cta {
   transition:
-    transform var(--dur-btn) var(--ease-out-quint),
-    background-color var(--dur-btn) var(--ease-out-quint),
-    border-color var(--dur-btn) var(--ease-out-quint),
-    color var(--dur-btn) var(--ease-out-quint),
-    box-shadow var(--dur-btn) var(--ease-out-quint);
+    transform var(--dur-hover) var(--ease-ui),
+    background-color var(--dur-hover) var(--ease-ui),
+    border-color var(--dur-hover) var(--ease-ui),
+    color var(--dur-hover) var(--ease-ui);
 }
 
-.mfh-card-sheen {
-  opacity: 0;
-  transform: translateX(-60%);
-  transition:
-    opacity 280ms var(--ease-out-quint),
-    transform 520ms var(--ease-out-quint);
-}
-
-/* Subtle category / info tile elevation */
+/* Category / guide / rating tile elevation */
 .mfh-tile-lift {
   position: relative;
   box-shadow: var(--shadow-card);
   transition:
-    transform var(--dur-card) var(--ease-out-quint),
-    border-color var(--dur-card) var(--ease-out-quint);
+    transform var(--dur-hover) var(--ease-ui),
+    border-color var(--dur-hover) var(--ease-ui);
 }
 
 .mfh-tile-lift::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -1px;
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
   box-shadow: var(--shadow-card-hover);
-  transition: opacity var(--dur-card) var(--ease-out-quint);
+  transition: opacity var(--dur-hover) var(--ease-ui);
 }
 
 .mfh-tile-count {
   transition:
-    transform var(--dur-card) var(--ease-out-quint),
-    color var(--dur-micro) var(--ease-out-quint);
+    transform var(--dur-hover) var(--ease-ui),
+    color var(--dur-hover) var(--ease-ui);
 }
 
 .mfh-tile-icon {
   transition:
-    transform var(--dur-card) var(--ease-spring-soft),
-    border-color var(--dur-micro) var(--ease-out-quint),
-    background-color var(--dur-micro) var(--ease-out-quint);
+    transform var(--dur-hover) var(--ease-ui),
+    border-color var(--dur-hover) var(--ease-ui),
+    background-color var(--dur-hover) var(--ease-ui);
 }
 
-/* ── Unified Tactile Button Interaction System ── */
+/* ── Unified Button Interaction System (2px lift, scale .97 press 100ms, 3px icon shift) ── */
 .mfh-btn {
   transition:
-    transform var(--dur-btn) var(--ease-out-quint),
-    background-color var(--dur-btn) var(--ease-out-quint),
-    border-color var(--dur-btn) var(--ease-out-quint),
-    color var(--dur-btn) var(--ease-out-quint),
-    box-shadow var(--dur-btn) var(--ease-out-quint);
-}
-
-.mfh-btn:active {
-  transform: translateY(1px) scale(0.968);
-  transition-duration: 90ms;
-  transition-timing-function: var(--ease-press);
+    transform var(--dur-hover) var(--ease-ui),
+    background-color var(--dur-hover) var(--ease-ui),
+    border-color var(--dur-hover) var(--ease-ui),
+    color var(--dur-hover) var(--ease-ui);
 }
 
 .mfh-btn:disabled,
@@ -416,21 +377,13 @@ h1, h2, h3, h4 {
   transform: none;
 }
 
-/* Primary tactile clay-kissed pill */
 .mfh-pill-primary {
   background: var(--clay-active-bg);
   color: var(--accent-primary-ink);
   box-shadow: var(--clay-active-shadow);
   transition:
-    transform var(--dur-btn) var(--ease-out-quint),
-    filter var(--dur-btn) var(--ease-out-quint),
-    box-shadow var(--dur-btn) var(--ease-out-quint);
-}
-
-.mfh-pill-primary:active {
-  transform: translateY(1.5px) scale(0.972);
-  box-shadow: var(--clay-active-press);
-  transition-duration: 85ms;
+    transform var(--dur-hover) var(--ease-ui),
+    opacity var(--dur-hover) var(--ease-ui);
 }
 
 .mfh-pill-primary:disabled,
@@ -440,133 +393,130 @@ h1, h2, h3, h4 {
   box-shadow: none;
 }
 
-/* Secondary frosted tactile outline pill */
 .mfh-btn-outline {
   border: 1px solid var(--border-strong);
   background: transparent;
   color: var(--text-primary);
   transition:
-    transform var(--dur-btn) var(--ease-out-quint),
-    background-color var(--dur-btn) var(--ease-out-quint),
-    border-color var(--dur-btn) var(--ease-out-quint),
-    color var(--dur-btn) var(--ease-out-quint);
+    transform var(--dur-hover) var(--ease-ui),
+    background-color var(--dur-hover) var(--ease-ui),
+    border-color var(--dur-hover) var(--ease-ui),
+    color var(--dur-hover) var(--ease-ui);
 }
 
-.mfh-btn-outline:active {
-  transform: translateY(1px) scale(0.97);
-  transition-duration: 85ms;
-}
-
-/* Icon circle button */
 .mfh-btn-icon {
   transition:
-    transform var(--dur-micro) var(--ease-spring-soft),
-    background-color var(--dur-micro) var(--ease-out-quint),
-    border-color var(--dur-micro) var(--ease-out-quint),
-    color var(--dur-micro) var(--ease-out-quint);
+    transform var(--dur-hover) var(--ease-ui),
+    background-color var(--dur-hover) var(--ease-ui),
+    border-color var(--dur-hover) var(--ease-ui),
+    color var(--dur-hover) var(--ease-ui);
 }
 
-.mfh-btn-icon:active {
-  transform: scale(0.91);
-  transition-duration: 75ms;
-}
-
-/* Floating action pill (mobile WhatsApp & Bag bar) */
 .mfh-btn-fab {
-  box-shadow: var(--clay-fab-shadow);
-  transition:
-    transform var(--dur-btn) var(--ease-out-quint),
-    filter var(--dur-btn) var(--ease-out-quint);
+  box-shadow: var(--clay-active-shadow);
+  transition: transform var(--dur-hover) var(--ease-ui), opacity var(--dur-hover) var(--ease-ui);
 }
 
-.mfh-btn-fab:active {
-  transform: translateY(1.5px) scale(0.96);
-  transition-duration: 85ms;
-}
-
-/* Meaningful icon micro-motion classes */
 .mfh-icon-arrow,
 .mfh-icon-wa,
 .mfh-icon-bag {
-  transition: transform var(--dur-btn) var(--ease-spring-soft);
+  transition: transform var(--dur-hover) var(--ease-ui);
 }
 
-/* Tactile form field transitions */
 .mfh-field {
-  transition:
-    border-color var(--dur-micro) var(--ease-out-quint),
-    background-color var(--dur-micro) var(--ease-out-quint),
-    box-shadow var(--dur-micro) var(--ease-out-quint);
+  transition: border-color var(--dur-hover) var(--ease-ui), background-color var(--dur-hover) var(--ease-ui);
 }
 
 .mfh-field:focus {
   border-color: var(--accent-primary);
-  box-shadow: var(--focus-halo);
-  outline: none;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
 }
 
-/* Fine-pointer hover states ONLY (zero stuck hover states on touchscreens!) */
+/* Keyboard focus activates full layered card state too */
+.mfh-card-lift:focus-within {
+  transform: translateY(-6px);
+  border-color: var(--border-hover);
+  background-color: var(--bg-elevated-2);
+}
+
+.mfh-card-lift:focus-within::after {
+  opacity: 1;
+}
+
+.mfh-card-lift:focus-within .mfh-card-media {
+  transform: scale(1.04);
+}
+
+.mfh-card-lift:focus-within .mfh-card-title {
+  transform: translateY(-2px);
+  color: var(--accent-green-text);
+}
+
+.mfh-card-lift:focus-within .mfh-card-price {
+  transform: translateY(-2px);
+  color: var(--accent-green-text);
+}
+
+.mfh-card-lift:focus-within .mfh-card-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Pointer hover gated strictly to hover-capable fine pointers (zero stuck touch hover) */
 @media (hover: hover) and (pointer: fine) {
-  .mfh-glass-pill:hover {
-    background: var(--glass-pill-hover);
-    border-color: var(--glass-border-strong);
-    transform: translateY(-1px);
+  .mfh-glass-pill:hover,
+  .mfh-chip:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
   }
 
   .mfh-pill-primary:hover {
-    transform: translateY(-1.5px);
-    filter: brightness(1.06);
+    transform: translateY(-2px);
+    opacity: 0.94;
   }
 
   .mfh-pill-primary:hover .mfh-icon-arrow {
-    transform: translate(2px, -2px);
+    transform: translateX(3px);
   }
 
   .mfh-pill-primary:hover .mfh-icon-wa {
-    transform: rotate(-8deg) scale(1.08);
+    transform: translateX(3px);
   }
 
   .mfh-btn-outline:hover {
     border-color: var(--accent-primary);
     background: var(--accent-primary-soft);
     color: var(--accent-green-text);
-    transform: translateY(-1.5px);
+    transform: translateY(-2px);
   }
 
-  .mfh-btn-outline:hover .mfh-icon-arrow {
-    transform: translate(2px, -2px);
-  }
-
+  .mfh-btn-outline:hover .mfh-icon-arrow,
   .mfh-btn-outline:hover .mfh-icon-wa {
-    transform: rotate(-8deg) scale(1.08);
+    transform: translateX(3px);
   }
 
   .mfh-btn-icon:hover {
-    transform: scale(1.07);
+    transform: translateY(-2px);
     border-color: var(--accent-primary);
   }
 
-  .mfh-btn-bag:hover .mfh-icon-bag {
-    transform: rotate(-6deg) translateY(-1px);
-  }
-
+  .mfh-btn-bag:hover .mfh-icon-bag,
   .mfh-btn-wa:hover .mfh-icon-wa {
-    transform: rotate(-10deg) scale(1.1);
+    transform: translateX(3px);
   }
 
   .mfh-btn-fab:hover {
     transform: translateY(-2px);
-    filter: brightness(1.05);
   }
 
   .mfh-clay-active:hover {
-    filter: brightness(1.05);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
   }
 
-  /* Layered Product Card Hover */
+  /* Product Card Hover: 6px lift, ::after shadow opacity, 1.04 scale, title+price +2px 30ms apart */
   .mfh-card-lift:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
     border-color: var(--border-hover);
     background-color: var(--bg-elevated-2);
   }
@@ -576,21 +526,20 @@ h1, h2, h3, h4 {
   }
 
   .mfh-card-lift:hover .mfh-card-media {
-    transform: scale(1.055);
-    filter: saturate(1.06) brightness(1.03);
+    transform: scale(1.04);
   }
 
   .mfh-card-lift:hover .mfh-card-badge {
     transform: translateY(-1px);
-    border-color: rgba(255, 255, 255, 0.34);
   }
 
   .mfh-card-lift:hover .mfh-card-title {
-    transform: translateX(2px);
+    transform: translateY(-2px);
     color: var(--accent-green-text);
   }
 
   .mfh-card-lift:hover .mfh-card-price {
+    transform: translateY(-2px);
     color: var(--accent-green-text);
   }
 
@@ -599,25 +548,24 @@ h1, h2, h3, h4 {
     transform: translateY(0);
   }
 
-  .mfh-card-lift:hover .mfh-card-sheen {
-    opacity: 1;
-    transform: translateX(120%);
-  }
-
   .mfh-card-lift:hover .mfh-card-cta {
+    transform: translateY(-2px);
     border-color: var(--accent-primary);
     background-color: var(--accent-primary-soft);
     color: var(--accent-green-text);
+  }
+
+  .mfh-card-lift:hover .mfh-icon-bag {
+    transform: translateX(3px);
   }
 
   .mfh-card-cta:hover {
     background-color: var(--accent-primary) !important;
     color: var(--accent-primary-ink) !important;
     border-color: var(--accent-primary) !important;
-    transform: translateY(-1px);
   }
 
-  /* Category / Guide / Rating Tile Lift */
+  /* Category / Guide / Rating / Gallery Tile Lift */
   .mfh-tile-lift:hover {
     transform: translateY(-4px);
     border-color: var(--border-hover);
@@ -628,27 +576,42 @@ h1, h2, h3, h4 {
   }
 
   .mfh-tile-lift:hover .mfh-card-media {
-    transform: scale(1.06);
+    transform: scale(1.04);
   }
 
   .mfh-tile-lift:hover .mfh-card-title {
-    transform: translateX(2px);
-    color: #ffffff;
+    transform: translateY(-2px);
   }
 
   .mfh-tile-lift:hover .mfh-tile-count {
-    transform: translateX(-2px);
+    transform: translateY(-2px);
     color: var(--accent-primary);
   }
 
   .mfh-tile-lift:hover .mfh-tile-icon {
-    transform: scale(1.08) rotate(-4deg);
+    transform: translateY(-2px);
     border-color: var(--accent-primary);
     background-color: var(--accent-primary-soft);
   }
 }
 
-/* Editorial mono index eyebrow */
+/* Active press rules follow :hover (LVHA order) so press scale(.97) always wins on fine pointers and touch */
+.mfh-glass-pill:active,
+.mfh-chip:active,
+.mfh-btn:active,
+.mfh-pill-primary:active,
+.mfh-btn-outline:active,
+.mfh-btn-icon:active,
+.mfh-btn-fab:active,
+.mfh-clay-active:active {
+  transform: scale(0.97);
+  transition-duration: var(--dur-press);
+}
+
+.mfh-clay-active:active {
+  box-shadow: var(--clay-active-press);
+}
+
 .mfh-eyebrow {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -658,65 +621,40 @@ h1, h2, h3, h4 {
   color: var(--text-muted);
 }
 
-/* Subtle pulsing ring for newly updated bag count */
+/* One-shot subtle confirmation pulse when item count changes (not endless!) */
 @keyframes mfh-bag-pop {
   0% { transform: scale(1); }
-  35% { transform: scale(1.14) rotate(-4deg); }
-  70% { transform: scale(0.96) rotate(2deg); }
-  100% { transform: scale(1) rotate(0); }
+  40% { transform: scale(1.08); }
+  100% { transform: scale(1); }
 }
 
 .mfh-bag-pulse {
-  animation: mfh-bag-pop 420ms var(--ease-spring-soft);
+  animation: mfh-bag-pop 220ms var(--ease-ui) 1;
 }
 
-/* ── Delicate Swimming Fish Scroll Bar Animations ── */
-@keyframes mfh-tail-wag {
-  0%, 100% { transform: rotate(-9deg) scaleX(0.95); }
-  50% { transform: rotate(9deg) scaleX(1.04); }
-}
-
-.mfh-swim-tail {
-  animation: mfh-tail-wag 0.56s ease-in-out infinite;
-}
-
-@keyframes mfh-water-shift {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
-}
-
+/* Calm static waterline gradient (zero idle infinite CPU animation) */
 .mfh-water-track {
-  background: linear-gradient(
-    90deg,
-    var(--water-a) 0%,
-    var(--water-b) 45%,
-    var(--water-c) 80%,
-    var(--water-a) 100%
-  );
-  background-size: 200% 100%;
-  animation: mfh-water-shift 9s linear infinite;
+  background: linear-gradient(90deg, var(--water-a) 0%, var(--water-b) 50%, var(--water-c) 100%);
 }
 
 .mfh-water-ripple {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(155, 225, 93, 0.45) 35%,
-    rgba(255, 255, 255, 0.35) 55%,
-    rgba(217, 38, 148, 0.3) 80%,
-    transparent 100%
-  );
-  background-size: 200% 100%;
-  animation: mfh-water-shift 7s linear infinite;
+  background: linear-gradient(90deg, transparent 0%, rgba(155, 225, 93, 0.35) 50%, transparent 100%);
 }
 
-@keyframes mfh-trail-bob {
-  0%, 100% { transform: translateY(1px) scale(0.85); opacity: 0.35; }
-  50% { transform: translateY(-2px) scale(1.05); opacity: 0.9; }
+/* Static image frame placeholder (no endless shimmer) */
+.mfh-img-bg {
+  background-color: var(--shimmer-a);
 }
 
-.mfh-trail-bubble {
-  animation: mfh-trail-bob 1.3s ease-in-out infinite;
+/* Reveal helper driven by IntersectionObserver */
+.mfh-reveal {
+  opacity: 1;
+  transform: translateY(12px);
+  transition: transform 320ms var(--ease-ui), opacity 320ms var(--ease-ui);
+}
+
+.mfh-reveal[data-visible="true"] {
+  transform: translateY(0);
 }
 
 /* Accessible focus outlines */
@@ -737,18 +675,7 @@ textarea:focus-visible {
   display: none;
 }
 
-@keyframes mfh-shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.mfh-img-bg {
-  background: linear-gradient(90deg, var(--shimmer-a) 25%, var(--shimmer-b) 50%, var(--shimmer-a) 75%);
-  background-size: 200% 100%;
-  animation: mfh-shimmer 1.8s ease-in-out infinite;
-}
-
-/* Respect Reduced Motion strictly */
+/* Respect Reduced Motion strictly: zero movement, zero stagger, zero animation */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -757,22 +684,49 @@ textarea:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
+  .mfh-reveal,
   .mfh-card-lift:hover,
+  .mfh-card-lift:focus-within,
   .mfh-tile-lift:hover,
   .mfh-pill-primary:hover,
+  .mfh-pill-primary:active,
+  .mfh-btn:active,
   .mfh-btn-outline:hover,
+  .mfh-btn-outline:active,
   .mfh-glass-pill:hover,
+  .mfh-glass-pill:active,
+  .mfh-chip:hover,
+  .mfh-chip:active,
   .mfh-btn-icon:hover,
-  .mfh-btn-fab:hover {
+  .mfh-btn-icon:active,
+  .mfh-btn-fab:hover,
+  .mfh-btn-fab:active,
+  .mfh-clay-active:hover,
+  .mfh-clay-active:active,
+  .mfh-card-hint,
+  .mfh-card-lift:hover .mfh-card-media,
+  .mfh-card-lift:hover .mfh-card-badge,
+  .mfh-card-lift:hover .mfh-card-title,
+  .mfh-card-lift:hover .mfh-card-price,
+  .mfh-card-lift:hover .mfh-card-cta,
+  .mfh-card-lift:hover .mfh-icon-bag,
+  .mfh-card-lift:focus-within .mfh-card-media,
+  .mfh-card-lift:focus-within .mfh-card-title,
+  .mfh-card-lift:focus-within .mfh-card-price,
+  .mfh-card-lift:focus-within .mfh-card-hint,
+  .mfh-tile-lift:hover .mfh-card-media,
+  .mfh-tile-lift:hover .mfh-card-title,
+  .mfh-tile-lift:hover .mfh-tile-count,
+  .mfh-tile-lift:hover .mfh-tile-icon,
+  .mfh-pill-primary:hover .mfh-icon-arrow,
+  .mfh-pill-primary:hover .mfh-icon-wa,
+  .mfh-btn-outline:hover .mfh-icon-arrow,
+  .mfh-btn-outline:hover .mfh-icon-wa,
+  .mfh-btn-wa:hover .mfh-icon-wa,
+  .mfh-btn-bag:hover .mfh-icon-bag {
     transform: none !important;
-  }
-  .mfh-card-sheen {
-    display: none !important;
-  }
-  .mfh-img-bg {
-    animation: none;
-    background: var(--shimmer-a);
   }
 }
 

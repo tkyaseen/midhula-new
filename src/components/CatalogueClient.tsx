@@ -13,8 +13,10 @@ import {
 import { WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
 import {
   FARM_DATA,
+  TOTAL_ITEM_COUNT,
   type CategoryId,
   buildWhatsAppUrl,
+  getCategoryCount,
 } from "@/data/farmData";
 import {
   type PriceBand,
@@ -22,7 +24,7 @@ import {
   matchesPriceBand,
 } from "@/lib/cartUtils";
 import { ProductCard } from "./ProductCard";
-import { useStore } from "./StoreProvider";
+import { useStoreActions } from "./StoreProvider";
 
 type SortMode = "featured" | "price-asc" | "price-desc" | "name-asc";
 
@@ -46,7 +48,7 @@ export function CatalogueClient({
   initialQuery = "",
   initialCatalogOnly = false,
 }: CatalogueClientProps) {
-  const { lang } = useStore();
+  const { lang } = useStoreActions();
 
   const [selectedCat, setSelectedCat] = useState<CategoryId | "all">(
     initialCat
@@ -164,7 +166,7 @@ export function CatalogueClient({
             rel="noopener noreferrer"
             className="mfh-pill-primary inline-flex h-10.5 shrink-0 items-center justify-center gap-2 rounded-full px-5 text-[13.5px] font-semibold"
           >
-            <MessageCircle className="h-4 w-4" />
+            <MessageCircle className="mfh-icon-wa h-4 w-4" />
             <span>{FARM_DATA.vendorCatalog.cta[lang]}</span>
           </a>
         </div>
@@ -216,10 +218,10 @@ export function CatalogueClient({
                 type="button"
                 onClick={() => setPhotosOnly((v) => !v)}
                 aria-pressed={photosOnly}
-                className={`h-10 cursor-pointer rounded-full border px-3.5 text-[12.5px] ${
+                className={`mfh-chip h-10 cursor-pointer rounded-full border px-3.5 text-[12.5px] ${
                   photosOnly
-                    ? "mfh-clay-active font-semibold"
-                    : "mfh-glass-pill font-medium text-[var(--text-secondary)]"
+                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-ink)]"
+                    : "border-[var(--glass-border)] bg-[var(--glass-pill)] font-medium text-[var(--text-secondary)]"
                 }`}
               >
                 {FARM_DATA.fishSection.photosOnlyLabel[lang]}
@@ -229,10 +231,10 @@ export function CatalogueClient({
                 type="button"
                 onClick={() => setCatalogOnly((v) => !v)}
                 aria-pressed={catalogOnly}
-                className={`inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-[12.5px] ${
+                className={`mfh-chip inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-[12.5px] ${
                   catalogOnly
-                    ? "mfh-clay-active font-semibold"
-                    : "mfh-glass-pill font-medium text-[var(--text-secondary)]"
+                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-ink)]"
+                    : "border-[var(--glass-border)] bg-[var(--glass-pill)] font-medium text-[var(--text-secondary)]"
                 }`}
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
@@ -243,10 +245,10 @@ export function CatalogueClient({
                 type="button"
                 onClick={() => setPricedOnly((v) => !v)}
                 aria-pressed={pricedOnly}
-                className={`h-10 cursor-pointer rounded-full border px-3.5 text-[12.5px] ${
+                className={`mfh-chip h-10 cursor-pointer rounded-full border px-3.5 text-[12.5px] ${
                   pricedOnly
-                    ? "mfh-clay-active font-semibold"
-                    : "mfh-glass-pill font-medium text-[var(--text-secondary)]"
+                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-ink)]"
+                    : "border-[var(--glass-border)] bg-[var(--glass-pill)] font-medium text-[var(--text-secondary)]"
                 }`}
               >
                 {lang === "ml" ? "വിലയുള്ളവ" : "Priced only"}
@@ -268,10 +270,10 @@ export function CatalogueClient({
                   type="button"
                   onClick={() => setPriceBand(band.id)}
                   aria-pressed={active}
-                  className={`cursor-pointer rounded-full border px-3 py-1 text-[12px] ${
+                  className={`mfh-chip cursor-pointer rounded-full border px-3 py-1 text-[12px] ${
                     active
-                      ? "mfh-clay-active font-semibold"
-                      : "mfh-glass-pill font-medium text-[var(--text-secondary)]"
+                      ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-ink)]"
+                      : "border-[var(--glass-border)] bg-[var(--glass-pill)] font-medium text-[var(--text-secondary)]"
                   }`}
                 >
                   {band[lang]}
@@ -295,11 +297,11 @@ export function CatalogueClient({
         <div className="mt-6 border-b border-[var(--border-subtle)]">
           <div className="no-scrollbar flex gap-4 overflow-x-auto pb-0 sm:gap-6">
             {[
-              { id: "all" as const, label: FARM_DATA.fishSection.allLabel[lang], count: FARM_DATA.allItems.length },
+              { id: "all" as const, label: FARM_DATA.fishSection.allLabel[lang], count: TOTAL_ITEM_COUNT },
               ...FARM_DATA.categories.map((c) => ({
                 id: c.id,
                 label: c.label[lang],
-                count: FARM_DATA.allItems.filter((i) => i.category === c.id).length,
+                count: getCategoryCount(c.id),
               })),
             ].map((tab) => {
               const active = selectedCat === tab.id;
@@ -335,7 +337,7 @@ export function CatalogueClient({
         <p className="mt-4 font-mono text-[12.5px] font-medium tabular-nums text-[var(--text-muted)]">
           {FARM_DATA.fishSection.showingLabel[lang]}{" "}
           <strong className="text-[var(--text-primary)]">{filtered.length}</strong>{" "}
-          / {FARM_DATA.allItems.length} {FARM_DATA.fishSection.itemsLabel[lang]}
+          / {TOTAL_ITEM_COUNT} {FARM_DATA.fishSection.itemsLabel[lang]}
         </p>
 
         {/* Fluid grid: 2 -> 3 -> 4 -> 5 -> 6 across phone to TV */}
@@ -357,8 +359,8 @@ export function CatalogueClient({
           </div>
         ) : (
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:gap-5 2xl:grid-cols-5 min-[2100px]:grid-cols-6">
-            {filtered.map((item) => (
-              <ProductCard key={item.id} item={item} />
+            {filtered.map((item, idx) => (
+              <ProductCard key={item.id} item={item} eager={idx < 8} />
             ))}
           </div>
         )}

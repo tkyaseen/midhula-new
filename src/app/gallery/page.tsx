@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { GalleryClient } from "@/components/GalleryClient";
-import { FARM_DATA } from "@/data/farmData";
+import { FARM_DATA, PHOTO_ITEM_COUNT } from "@/data/farmData";
 
 export const metadata: Metadata = {
   title: "Photo Gallery",
-  description:
-    "Explore 71 real farm photos of guppies, swordtails, platies, bettas, cichlids, crayfish, aquatic plants and live moina from Midhula Farm Hut, Thrissur.",
+  description: `Explore ${PHOTO_ITEM_COUNT} real farm photos of guppies, swordtails, platies, bettas, cichlids, crayfish, aquatic plants and live moina from Midhula Farm Hut, Thrissur.`,
   alternates: { canonical: "/gallery" },
   openGraph: {
     title: "Photo Gallery | Midhula Farm Hut",

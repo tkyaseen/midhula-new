@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Fish, Minus, Plus } from "lucide-react";
 import {
@@ -9,27 +10,36 @@ import {
 } from "@/data/farmData";
 import { hasMissingPriceUnit } from "@/lib/cartUtils";
 import { FishBagIcon, WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
-import { useStore } from "./StoreProvider";
+import { useCartQty, useStoreActions } from "./StoreProvider";
 
 interface ProductCardProps {
   item: FishItem;
   compact?: boolean;
+  /** Skip content-visibility on above-the-fold cards for instant paint */
+  eager?: boolean;
 }
 
 /**
- * Tactile layered product card:
- * Pure CSS GPU-composited elevation on a semantic <article> (no conflicting Motion
- * inline transform style). Outer card lifts smoothly while inner media, badge,
- * specular sheen, title, price, quick-view hint, and buttons react independently.
+ * Memoized, zero-blur layered product card.
+ * Subscribes only to its own cart quantity so updating one card leaves the other
+ * 141 catalogue cards untouched.
  */
-export function ProductCard({ item, compact = false }: ProductCardProps) {
-  const { lang, getQty, addToCart, setQty, setQuickViewItem } = useStore();
-  const qty = getQty(item.id);
+export const ProductCard = memo(function ProductCard({
+  item,
+  compact = false,
+  eager = false,
+}: ProductCardProps) {
+  const { lang, addToCart, setQty, setQuickViewItem } = useStoreActions();
+  const qty = useCartQty(item.id);
   const cat = FARM_DATA.categories.find((c) => c.id === item.category);
   const unitPending = hasMissingPriceUnit(item.price);
 
   return (
-    <article className="mfh-card-lift group flex h-full flex-col overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+    <article
+      className={`mfh-card-lift group flex h-full flex-col overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] ${
+        !compact && !eager ? "mfh-card-cv" : ""
+      }`}
+    >
       <button
         type="button"
         onClick={() => setQuickViewItem(item)}
@@ -42,26 +52,23 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
               src={item.image}
               alt={item.alt?.[lang] ?? item.name}
               fill
+              loading={eager ? "eager" : "lazy"}
               sizes={
                 compact
                   ? "(max-width: 639px) 72vw, 290px"
-                  : "(max-width: 639px) 48vw, (max-width: 1023px) 32vw, (max-width: 1535px) 23vw, 18vw"
+                  : "(max-width: 639px) 46vw, (max-width: 1023px) 31vw, (max-width: 1535px) 23vw, 18vw"
               }
               style={{ objectPosition: item.objectPosition ?? "center center" }}
               className="mfh-card-media object-cover"
             />
-            <span
-              aria-hidden="true"
-              className="mfh-card-sheen pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-transparent via-white/14 to-transparent"
-            />
             {item.inVendorCatalog && (
-              <span className="mfh-card-badge absolute left-2.5 top-2.5 rounded-full border border-white/18 bg-black/72 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-[#efefe9] backdrop-blur-xs">
+              <span className="mfh-card-badge absolute left-2.5 top-2.5 rounded-full border border-white/18 bg-black/82 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-[#efefe9]">
                 {FARM_DATA.fishSection.vendorBadge[lang]}
               </span>
             )}
             <span
               aria-hidden="true"
-              className="mfh-card-hint absolute bottom-2 right-2 inline-flex items-center gap-0.5 rounded-full border border-white/22 bg-black/75 px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-[#efefe9] backdrop-blur-xs"
+              className="mfh-card-hint absolute bottom-2 right-2 inline-flex items-center gap-0.5 rounded-full border border-white/22 bg-black/84 px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-[#efefe9]"
             >
               <span>{lang === "ml" ? "കാണൂ" : "Quick view"}</span>
               <ArrowUpRight className="h-2.5 w-2.5" />
@@ -74,7 +81,7 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
                 {FARM_DATA.fishSection.vendorBadge[lang]}
               </span>
             )}
-            <Fish className="mfh-card-media h-5 w-5 text-[var(--text-muted)]" />
+            <Fish className="mfh-card-media h-6 w-6 text-[var(--text-muted)]" />
             <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
               {lang === "ml" ? "ചിത്രം വാട്സാപ്പിൽ" : "Photo on WhatsApp"}
             </span>
@@ -116,7 +123,6 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
           )}
         </div>
 
-        {/* Coordinated tactile action row: Bag button + WhatsApp quick-ask */}
         <div className="mt-auto flex items-center gap-2 pt-3.5">
           {qty === 0 ? (
             <button
@@ -170,4 +176,4 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
       </div>
     </article>
   );
-}
+});

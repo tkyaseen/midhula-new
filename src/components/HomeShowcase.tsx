@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import {
   FARM_DATA,
+  VENDOR_CATALOG_COUNT,
   type CategoryId,
   buildWhatsAppUrl,
 } from "@/data/farmData";
@@ -34,7 +35,7 @@ import { LeadQuoteWidget } from "./LeadQuoteWidget";
 import { RevealBlock } from "./MotionPrimitives";
 import { ProductCard } from "./ProductCard";
 import { SectionRail } from "./SectionRail";
-import { useStore } from "./StoreProvider";
+import { useStoreActions } from "./StoreProvider";
 
 const VARIETY_TILES: { id: CategoryId; image: string }[] = [
   { id: "guppies", image: "/images/catalog/afr.webp" },
@@ -71,9 +72,10 @@ const VENDOR_MOSAIC = [
 ];
 
 export function HomeShowcase() {
-  const { lang } = useStore();
+  const { lang } = useStoreActions();
   const [reducedMotion, setReducedMotion] = useState(false);
   const shelfRef = useRef<HTMLDivElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -82,6 +84,29 @@ export function HomeShowcase() {
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
   }, []);
+
+  // Pause hero video whenever scrolled off-screen to save mobile CPU & battery
+  useEffect(() => {
+    if (reducedMotion) return;
+    const video = videoRef.current;
+    if (!video) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    obs.observe(video);
+    return () => {
+      obs.disconnect();
+      video.pause();
+    };
+  }, [reducedMotion]);
 
   const { featuredItems, catCounts, totalCount, photoCount } = useMemo(() => {
     const map = new Map<CategoryId, number>();
@@ -138,7 +163,7 @@ export function HomeShowcase() {
               />
             ) : (
               <video
-                autoPlay
+                ref={videoRef}
                 muted
                 loop
                 playsInline
@@ -273,18 +298,14 @@ export function HomeShowcase() {
                 <Link
                   key={tile.id}
                   href={`/catalogue?cat=${tile.id}`}
-                  className="mfh-tile-lift group relative aspect-[4/3] overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[#0c0d0e]"
+                  className="mfh-tile-lift mfh-clay-tile group relative aspect-[4/3] overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[#0c0d0e]"
                 >
                   <Image
                     src={tile.image}
-                    alt={cat.label[lang]}
+                    alt=""
                     fill
-                    sizes="(max-width: 639px) 47vw, (max-width: 1023px) 31vw, 19vw"
+                    sizes="(max-width: 639px) 46vw, (max-width: 1023px) 31vw, 19vw"
                     className="mfh-card-media object-cover"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="mfh-card-sheen pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-transparent via-white/14 to-transparent"
                   />
                   <div
                     aria-hidden="true"
@@ -372,7 +393,7 @@ export function HomeShowcase() {
               { href: "/catalogue?band=under100", label: lang === "ml" ? "₹100 & താഴെ" : "₹100 & under" },
               { href: "/catalogue?band=101-250", label: "₹101–₹250" },
               { href: "/catalogue?band=over250", label: "₹250+" },
-              { href: "/catalogue?catalog=1", label: lang === "ml" ? `വെണ്ടർ കാറ്റലോഗ് (${FARM_DATA.business.vendorCatalogCount})` : `Vendor catalogue (${FARM_DATA.business.vendorCatalogCount})` },
+              { href: "/catalogue?catalog=1", label: lang === "ml" ? `വെണ്ടർ കാറ്റലോഗ് (${VENDOR_CATALOG_COUNT})` : `Vendor catalogue (${VENDOR_CATALOG_COUNT})` },
             ].map((chip) => (
               <Link
                 key={chip.href}
@@ -408,8 +429,8 @@ export function HomeShowcase() {
               </h2>
               <p className="mt-2.5 max-w-[44ch] text-[14.5px] leading-relaxed text-[#a8aea8]">
                 {lang === "ml"
-                  ? `ഔദ്യോഗിക വാട്സാപ്പ് കാറ്റലോഗ് (${FARM_DATA.business.vendorCatalogCount} ഇനങ്ങൾ). ക്ലിക്ക് ചെയ്താൽ നേരിട്ട് വാട്സാപ്പിൽ തുറക്കും.`
-                  : `Exported from Midhula’s official business profile (${FARM_DATA.business.vendorCatalogCount} catalogue entries). Click anywhere to open directly in WhatsApp.`}
+                  ? `മിഥുലയുടെ വാട്സാപ്പ് ബിസിനസ് ശേഖരം (${VENDOR_CATALOG_COUNT} ഇനങ്ങൾ). ഇന്നത്തെ ലഭ്യത ചോദിക്കാൻ ടാപ്പ് ചെയ്യൂ.`
+                  : `Browse Midhula’s WhatsApp Business selection (${VENDOR_CATALOG_COUNT} listed lines). Tap anywhere to ask about current availability on WhatsApp.`}
               </p>
 
               <span className="mfh-pill-primary mt-6 inline-flex h-11.5 items-center gap-2 rounded-full px-5.5 text-[14px] font-semibold">
@@ -639,10 +660,6 @@ export function HomeShowcase() {
                   sizes="(max-width: 639px) 46vw, (max-width: 1023px) 31vw, 16vw"
                   className="mfh-card-media object-cover"
                 />
-                <span
-                  aria-hidden="true"
-                  className="mfh-card-sheen pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-transparent via-white/14 to-transparent"
-                />
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/82 via-transparent to-transparent"
@@ -705,7 +722,7 @@ export function HomeShowcase() {
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-black/68 via-black/15 to-transparent"
                   />
-                  <span className="mfh-card-badge absolute left-3 top-3 rounded-full border border-white/20 bg-black/68 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#efefe9] backdrop-blur-xs">
+                  <span className="mfh-card-badge absolute left-3 top-3 rounded-full border border-white/20 bg-black/82 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#efefe9]">
                     {guide.views}
                   </span>
                   <span className="mfh-tile-icon absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#9be15d] text-[#091107] shadow-[0_6px_16px_-4px_rgba(155,225,93,0.45)]">

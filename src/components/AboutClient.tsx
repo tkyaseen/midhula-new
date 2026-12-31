@@ -14,7 +14,7 @@ import {
   Play,
   Truck,
 } from "lucide-react";
-import { FARM_DATA, buildWhatsAppUrl } from "@/data/farmData";
+import { FARM_DATA, TOTAL_ITEM_COUNT, buildWhatsAppUrl } from "@/data/farmData";
 import {
   FishBagIcon,
   InstagramGlyph as Instagram,
@@ -22,7 +22,7 @@ import {
   WhatsAppGlyph as MessageCircle,
 } from "./BrandGlyphs";
 import { LeadQuoteWidget } from "./LeadQuoteWidget";
-import { useStore } from "./StoreProvider";
+import { useStoreActions } from "./StoreProvider";
 
 const FARM_OFFERINGS = [
   { en: "Guppies & show pairs", ml: "ഗപ്പികളും പെയറുകളും" },
@@ -92,7 +92,7 @@ const FARM_WINDOWS = [
 ];
 
 export function AboutClient() {
-  const { lang } = useStore();
+  const { lang } = useStoreActions();
   const waHref = buildWhatsAppUrl(FARM_DATA.hero.defaultWhatsappMessage);
   const addressLines =
     lang === "ml"
@@ -130,8 +130,8 @@ export function AboutClient() {
               className="mfh-glass-pill inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium text-[var(--text-primary)]"
             >
               <FishBagIcon className="h-4 w-4 text-[var(--accent-green-text)]" />
-              <span>{lang === "ml" ? "കാറ്റലോഗ് (142)" : "Browse catalogue (142)"}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <span>{lang === "ml" ? `കാറ്റലോഗ് (${TOTAL_ITEM_COUNT})` : `Browse catalogue (${TOTAL_ITEM_COUNT})`}</span>
+              <ArrowRight className="mfh-icon-arrow h-3.5 w-3.5" />
             </Link>
             <Link
               href="/journey"

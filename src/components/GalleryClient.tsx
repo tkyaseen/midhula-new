@@ -84,10 +84,10 @@ export function GalleryClient() {
                   setGroup(g.id);
                   setActiveIndex(null);
                 }}
-                className={`shrink-0 cursor-pointer rounded-full border px-4 py-2 text-[13px] ${
+                className={`mfh-chip shrink-0 cursor-pointer rounded-full border px-4 py-2 text-[13px] ${
                   selected
-                    ? "mfh-clay-active font-semibold"
-                    : "mfh-glass-pill font-medium text-[var(--text-secondary)]"
+                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-ink)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-medium text-[var(--text-secondary)]"
                 }`}
               >
                 {g.label[lang]}
@@ -110,23 +110,21 @@ export function GalleryClient() {
                 src={item.image!}
                 alt={item.alt?.[lang] ?? item.name}
                 fill
-                sizes="(max-width: 639px) 48vw, (max-width: 1023px) 32vw, 24vw"
+                loading={idx < 8 ? "eager" : "lazy"}
+                sizes="(max-width: 639px) 46vw, (max-width: 1023px) 31vw, 23vw"
                 style={{ objectPosition: item.objectPosition ?? "center center" }}
                 className="mfh-card-media object-cover"
               />
-              <span
-                aria-hidden="true"
-                className="mfh-card-sheen pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-transparent via-white/14 to-transparent"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/88 via-black/35 to-transparent px-3 pb-2.5 pt-9 text-[#f2f0f1] opacity-100 transition-all duration-200 sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
+              <div
+                style={{ transition: "opacity 220ms cubic-bezier(0.22,1,0.36,1), transform 220ms cubic-bezier(0.22,1,0.36,1)" }}
+                className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/88 via-black/38 to-transparent px-3 pb-2.5 pt-9 text-[#f2f0f1] opacity-100 sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-visible:translate-y-0 sm:group-focus-visible:opacity-100"
+              >
                 <p className="mfh-card-title truncate text-[12.5px] font-semibold">
                   {item.name}
                 </p>
-                {item.price && (
-                  <p className="font-mono text-[11px] font-medium tabular-nums text-white/82">
-                    {item.price}
-                  </p>
-                )}
+                <p className="font-mono text-[11px] font-medium tabular-nums text-white/84">
+                  {item.price ?? FARM_DATA.fishSection.askPriceText[lang]}
+                </p>
               </div>
             </button>
           ))}
@@ -163,7 +161,7 @@ export function GalleryClient() {
                 type="button"
                 onClick={() => setActiveIndex(null)}
                 aria-label="Close lightbox"
-                className="mfh-btn-icon absolute right-3 top-3 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/72 text-white backdrop-blur-xs hover:bg-black"
+                className="mfh-btn-icon absolute right-3 top-3 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/82 text-white hover:bg-black"
               >
                 <X className="h-4.5 w-4.5" />
               </button>
@@ -185,7 +183,7 @@ export function GalleryClient() {
                     )
                   }
                   aria-label="Previous photo"
-                  className="mfh-btn-icon absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/70 text-white backdrop-blur-xs hover:bg-black"
+                  className="mfh-btn-icon absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/80 text-white hover:bg-black"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -195,7 +193,7 @@ export function GalleryClient() {
                     setActiveIndex((activeIndex + 1) % photoItems.length)
                   }
                   aria-label="Next photo"
-                  className="mfh-btn-icon absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/70 text-white backdrop-blur-xs hover:bg-black"
+                  className="mfh-btn-icon absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/80 text-white hover:bg-black"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>

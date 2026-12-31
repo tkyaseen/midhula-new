@@ -1,34 +1,47 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
 interface RevealBlockProps {
   children: ReactNode;
   className?: string;
-  delay?: number;
-  y?: number;
 }
 
 /**
- * Lightweight section/card reveal that keeps content readable at opacity 1
- * while applying a restrained vertical glide when entering the viewport.
+ * Lightweight IntersectionObserver reveal wrapper (opacity always starts 1 so
+ * content is never trapped invisible, with zero scroll listeners or Motion overhead).
  */
-export function RevealBlock({
-  children,
-  className = "",
-  delay = 0,
-  y = 14,
-}: RevealBlockProps) {
+export function RevealBlock({ children, className = "" }: RevealBlockProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <motion.div
-      initial={{ opacity: 1, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.42, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
+    <div
+      ref={ref}
+      data-visible={visible ? "true" : "false"}
+      className={`mfh-reveal ${className}`}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

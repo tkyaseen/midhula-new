@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "motion/react";
 import { ArrowUpRight, MapPin, Sparkles } from "lucide-react";
 import { buildWhatsAppUrl } from "@/data/farmData";
 import { WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
@@ -23,7 +22,8 @@ const INTEREST_OPTIONS = [
 const BUDGET_OPTIONS = [
   { id: "under300", en: "Under ₹300", ml: "₹300 വരെ" },
   { id: "300-800", en: "₹300–₹800", ml: "₹300–₹800" },
-  { id: "800-1500", en: "₹800–₹1,500", ml: "₹800–₹1,500" },
+  { id: "800-1000", en: "₹800–₹1,000", ml: "₹800–₹1,000" },
+  { id: "1000-1500", en: "₹1,000–₹1,500", ml: "₹1,000–₹1,500" },
   { id: "1500+", en: "₹1,500+", ml: "₹1,500+" },
   { id: "ask", en: "Bulk / Quote me", ml: "വില ചോദിക്കണം" },
 ] as const;
@@ -91,7 +91,7 @@ export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
         </div>
       </div>
 
-      {/* Interest chips with selective claymorphic active state */}
+      {/* Interest chips */}
       <div className="mt-4">
         <p className="mb-2 text-[12px] font-medium text-[var(--text-muted)]">
           {lang === "ml" ? "ആവശ്യമുള്ള ഇനം" : "What are you looking for?"}
@@ -100,20 +100,19 @@ export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
           {INTEREST_OPTIONS.map((opt) => {
             const active = interest === opt.id;
             return (
-              <motion.button
+              <button
                 key={opt.id}
                 type="button"
-                whileTap={{ scale: 0.95 }}
                 onClick={() => setInterest(opt.id)}
                 aria-pressed={active}
-                className={`cursor-pointer rounded-full border px-3 py-1.5 text-[12px] sm:text-[12.5px] ${
+                className={`mfh-chip cursor-pointer rounded-full border px-3 py-1.5 text-[12px] sm:text-[12.5px] ${
                   active
-                    ? "mfh-clay-active font-semibold"
-                    : "mfh-glass-pill font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-ink)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] font-medium text-[var(--text-secondary)]"
                 }`}
               >
                 {opt[lang]}
-              </motion.button>
+              </button>
             );
           })}
         </div>

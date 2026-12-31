@@ -76,16 +76,16 @@ export function SectionRail() {
               className="group flex cursor-pointer items-center gap-2"
             >
               <span
-                className={`rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest transition-opacity ${
+                className={`rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest transition-opacity duration-[220ms] ${
                   active
-                    ? "border border-[var(--border-subtle)] bg-[var(--bg-header)] text-[var(--accent-green-text)] opacity-100 backdrop-blur-xs"
-                    : "text-[var(--text-muted)] opacity-0 group-hover:bg-[var(--bg-header)] group-hover:opacity-100"
+                    ? "border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--accent-green-text)] opacity-100"
+                    : "text-[var(--text-muted)] opacity-0 group-hover:bg-[var(--bg-elevated)] group-hover:opacity-100"
                 }`}
               >
                 {active ? current.label : sec.label}
               </span>
               <span
-                className={`block rounded-full transition-all duration-200 ${
+                className={`block rounded-full transition-transform duration-[220ms] ${
                   active
                     ? "h-2 w-2 bg-[var(--accent-primary)] ring-4 ring-[var(--accent-primary)]/20"
                     : "h-1.5 w-1.5 bg-[var(--border-strong)] group-hover:bg-[var(--text-secondary)]"

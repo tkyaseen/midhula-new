@@ -7,7 +7,7 @@ import {
   Space_Grotesk,
 } from "next/font/google";
 import { AppShell } from "@/components/AppShell";
-import { FARM_DATA } from "@/data/farmData";
+import { FARM_DATA, TOTAL_ITEM_COUNT } from "@/data/farmData";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -61,8 +61,7 @@ export const metadata: Metadata = {
     default: "Midhula Farm Hut — Ornamental & edible fish farm in Thrissur, Kerala",
     template: "%s | Midhula Farm Hut",
   },
-  description:
-    "Family-run fish farm in Nooluvally, Chembuchira, Thrissur. Browse 142 guppies, swordtails, platies, bettas, cichlids, crayfish, aquatic plants & live food with verified prices and WhatsApp ordering.",
+  description: `Family-run fish farm in Nooluvally, Chembuchira, Thrissur. Browse ${TOTAL_ITEM_COUNT} guppies, swordtails, platies, bettas, cichlids, crayfish, aquatic plants & live food with verified prices and WhatsApp ordering.`,
   openGraph: {
     type: "website",
     url: "/",

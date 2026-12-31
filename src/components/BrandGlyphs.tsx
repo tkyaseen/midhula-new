@@ -105,7 +105,6 @@ export function PondRippleIcon(props: SVGProps<SVGSVGElement>) {
 
 /**
  * Expressive 2D swimming ornamental fish used inside the navbar waterline scroll tracker.
- * Uses CSS class `mfh-swim-tail` so its caudal fin gently sways as it travels rightwards.
  */
 export function SwimFishGlyph({ className = "" }: { className?: string }) {
   return (
@@ -132,8 +131,8 @@ export function SwimFishGlyph({ className = "" }: { className?: string }) {
         </linearGradient>
       </defs>
 
-      {/* Flowing betta/guppy tail fin with gentle wag */}
-      <g className="mfh-swim-tail" style={{ transformOrigin: "17px 12px" }}>
+      {/* Flowing betta/guppy tail fin */}
+      <g style={{ transformOrigin: "17px 12px" }}>
         <path
           d="M17.5 12C11.5 6.8 5.2 4.5 2.5 5.4c1.6 2.8 1.6 10.4 0 13.2 2.7.9 9-1.4 15-6.6Z"
           fill="url(#mfh-swim-tail)"

@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import { CatalogueClient } from "@/components/CatalogueClient";
-import { FARM_DATA, type CategoryId } from "@/data/farmData";
+import { FARM_DATA, TOTAL_ITEM_COUNT, type CategoryId } from "@/data/farmData";
 import type { PriceBand } from "@/lib/cartUtils";
 
 export const metadata: Metadata = {
   title: "Full Catalogue & Prices",
-  description:
-    "Browse all 142 guppies, swordtails, platies, bettas, zebras, cichlids, crayfish, aquatic plants, live food and moina nets from Midhula Farm Hut with WhatsApp bag ordering.",
+  description: `Browse all ${TOTAL_ITEM_COUNT} guppies, swordtails, platies, bettas, zebras, cichlids, crayfish, aquatic plants, live food and moina nets from Midhula Farm Hut with WhatsApp bag ordering.`,
   alternates: { canonical: "/catalogue" },
   openGraph: {
     title: "Full Catalogue & Prices | Midhula Farm Hut",
-    description:
-      "Search 142 farm varieties by colour, fish type, price band or Malayalam keywords and send one combined order on WhatsApp.",
+    description: `Search ${TOTAL_ITEM_COUNT} farm varieties by colour, fish type, price band or Malayalam keywords and send one combined order on WhatsApp.`,
     url: "/catalogue",
     images: [{ url: FARM_DATA.business.ogImagePath, width: 1200, height: 630 }],
   },

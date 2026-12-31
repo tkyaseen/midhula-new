@@ -35,7 +35,7 @@ export function CartToast() {
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="mfh-glass-strong pointer-events-auto flex w-full max-w-[360px] items-center gap-3 rounded-full py-2 pl-2.5 pr-2 text-[var(--text-primary)]"
           >
-            <span className="mfh-clay-active flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent-primary)] text-[var(--accent-primary-ink)]">
               <Check className="h-4 w-4 stroke-[2.5]" />
             </span>
 

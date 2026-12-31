@@ -202,7 +202,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                           aria-label={`Add ${item.name} to fish bag`}
                           className={`mfh-btn mfh-btn-bag inline-flex h-8.5 shrink-0 cursor-pointer items-center gap-1 rounded-full border px-3 text-[12px] ${
                             qty > 0
-                              ? "mfh-clay-active font-semibold"
+                              ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-ink)]"
                               : "mfh-glass-pill font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:bg-[var(--accent-primary-soft)] hover:text-[var(--accent-green-text)]"
                           }`}
                         >

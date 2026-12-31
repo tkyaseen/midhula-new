@@ -69,7 +69,7 @@ export function QuickViewModal() {
               type="button"
               onClick={() => setQuickViewItem(null)}
               aria-label="Close preview"
-              className="absolute right-3 top-3 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/70 text-white backdrop-blur-xs hover:bg-black/90"
+              className="mfh-btn-icon absolute right-3 top-3 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/82 text-white hover:bg-black"
             >
               <X className="h-4 w-4" />
             </button>

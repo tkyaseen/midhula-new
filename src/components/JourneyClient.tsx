@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { FARM_DATA, buildWhatsAppUrl } from "@/data/farmData";
 import { WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
@@ -11,26 +10,35 @@ import { useStore } from "./StoreProvider";
 
 export function JourneyClient() {
   const { lang } = useStore();
-  const sectionRef = useRef<HTMLDivElement | null>(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [activeStep, setActiveStep] = useState(0);
+  const stepRefs = useRef<(HTMLElement | null)[]>([]);
 
+  // IntersectionObserver rail tracking (zero scroll listeners)
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    const els = stepRefs.current.filter((el): el is HTMLElement => Boolean(el));
+    if (els.length === 0) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const idx = Number(entry.target.getAttribute("data-step-idx"));
+          if (Number.isFinite(idx)) {
+            setActiveStep((prev) => Math.max(prev, idx));
+          }
+        }
+      },
+      { rootMargin: "-15% 0px -30% 0px", threshold: 0.15 }
+    );
+
+    els.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
   }, []);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
-
-  const lineScale = useTransform(scrollYProgress, [0, 1], [0.05, 1]);
+  const progress = (activeStep + 1) / FARM_DATA.journey.steps.length;
 
   return (
-    <div ref={sectionRef} className="mfh-ambient-canvas py-10 sm:py-16">
+    <div className="mfh-ambient-canvas py-10 sm:py-16">
       <div className="mfh-container">
         <div className="max-w-3xl">
           <h1 className="font-[family-name:var(--font-heading)] text-[clamp(1.9rem,4vw,3.4rem)] font-bold leading-tight text-[var(--text-primary)]">
@@ -41,26 +49,29 @@ export function JourneyClient() {
           </p>
         </div>
 
-        {/* Scroll-linked timeline rail */}
+        {/* IntersectionObserver progress rail */}
         <div className="relative mt-12 flex gap-6 sm:gap-10">
           <div
             aria-hidden="true"
             className="relative hidden w-[3.5px] shrink-0 overflow-hidden rounded-full bg-[var(--border-strong)] sm:block"
           >
-            <motion.div
-              style={{ scaleY: reducedMotion ? 1 : lineScale }}
+            <div
+              style={{
+                transform: `scaleY(${progress})`,
+                transition: "transform 320ms cubic-bezier(0.22, 1, 0.36, 1)",
+              }}
               className="h-full w-full origin-top bg-gradient-to-b from-[#9be15d] via-[#16a34a] to-[#0ea5e9]"
             />
           </div>
 
           <div className="flex-1 space-y-16 sm:space-y-24">
             {FARM_DATA.journey.steps.map((step, idx) => (
-              <motion.article
+              <article
                 key={step.id}
-                initial={reducedMotion ? false : { opacity: 1, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                data-step-idx={idx}
+                ref={(el) => {
+                  stepRefs.current[idx] = el;
+                }}
                 className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-12"
               >
                 <div
@@ -72,10 +83,11 @@ export function JourneyClient() {
                     src={step.image}
                     alt={step.alt[lang]}
                     fill
+                    priority={idx === 0}
                     sizes="(max-width: 1023px) 94vw, 56vw"
                     className="object-cover"
                   />
-                  <span className="absolute bottom-3 left-3 rounded-full bg-black/75 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                  <span className="absolute bottom-3 left-3 rounded-full bg-black/82 px-3 py-1 text-xs font-medium text-white">
                     {step.caption[lang]}
                   </span>
                 </div>
@@ -91,7 +103,7 @@ export function JourneyClient() {
                     {step.body[lang]}
                   </p>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </div>
@@ -109,18 +121,18 @@ export function JourneyClient() {
           <div className="mt-5 flex shrink-0 flex-wrap gap-3 sm:mt-0">
             <Link
               href="/catalogue"
-              className="mfh-btn inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4.5 text-[13.5px] font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+              className="mfh-btn-outline inline-flex h-11 items-center gap-1.5 rounded-full px-4.5 text-[13.5px] font-medium"
             >
               <span>{lang === "ml" ? "കാറ്റലോഗ്" : "Browse catalogue"}</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="mfh-icon-arrow h-4 w-4" />
             </Link>
             <a
               href={buildWhatsAppUrl(FARM_DATA.hero.defaultWhatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mfh-pill-primary inline-flex h-11 items-center gap-2 rounded-full px-5 text-[13.5px] font-semibold"
+              className="mfh-pill-primary mfh-btn-wa inline-flex h-11 items-center gap-2 rounded-full px-5 text-[13.5px] font-semibold"
             >
-              <MessageCircle className="h-4 w-4" />
+              <MessageCircle className="mfh-icon-wa h-4 w-4" />
               <span>{FARM_DATA.nav.whatsapp[lang]}</span>
             </a>
           </div>
