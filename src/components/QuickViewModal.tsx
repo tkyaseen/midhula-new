@@ -134,31 +134,31 @@ export function QuickViewModal() {
                     <button
                       type="button"
                       onClick={() => addToCart(item.id, 1)}
-                      className="mfh-pill-primary inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-[14px] font-semibold"
+                      className="mfh-pill-primary mfh-btn-bag inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-[14px] font-semibold"
                     >
-                      <FishBagIcon className="h-4.5 w-4.5" />
+                      <FishBagIcon className="mfh-icon-bag h-4.5 w-4.5" />
                       <span>{lang === "ml" ? "ബാഗിലേക്ക് ചേർക്കൂ" : "Add to bag"}</span>
                     </button>
                   ) : (
                     <div className="flex items-center gap-2">
-                      <div className="inline-flex h-11 flex-1 items-center justify-between rounded-full border border-[var(--accent-primary)] bg-[var(--bg-surface)] px-2">
+                      <div className="mfh-clay-active inline-flex h-11 flex-1 items-center justify-between rounded-full px-2">
                         <button
                           type="button"
                           onClick={() => setQty(item.id, qty - 1)}
                           aria-label="Decrease"
-                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-[var(--bg-elevated-2)]"
+                          className="mfh-btn-icon flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-black/15"
                         >
                           <Minus className="h-4 w-4" />
                         </button>
                         <span className="inline-flex items-center gap-1 font-mono text-[14px] font-semibold tabular-nums">
-                          <Check className="h-3.5 w-3.5 text-[var(--accent-green-text)]" />
+                          <Check className="h-3.5 w-3.5" />
                           {qty}
                         </span>
                         <button
                           type="button"
                           onClick={() => setQty(item.id, qty + 1)}
                           aria-label="Increase"
-                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-[var(--bg-elevated-2)]"
+                          className="mfh-btn-icon flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-black/15"
                         >
                           <Plus className="h-4 w-4" />
                         </button>
@@ -169,7 +169,7 @@ export function QuickViewModal() {
                           setQuickViewItem(null);
                           setCartOpen(true);
                         }}
-                        className="mfh-pill-primary h-11 cursor-pointer rounded-full px-4.5 text-[13.5px] font-semibold"
+                        className="mfh-btn-outline h-11 cursor-pointer rounded-full px-4.5 text-[13.5px] font-semibold"
                       >
                         {lang === "ml" ? "ബാഗ്" : "View bag"}
                       </button>
@@ -180,9 +180,9 @@ export function QuickViewModal() {
                     href={buildFishWhatsAppUrl(item.name, item.price)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mfh-btn inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] text-[13.5px] font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-green-text)]"
+                    className="mfh-btn-outline mfh-btn-wa inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-full text-[13.5px] font-medium"
                   >
-                    <MessageCircle className="h-4 w-4 text-[var(--accent-green-text)]" />
+                    <MessageCircle className="mfh-icon-wa h-4 w-4 text-[var(--accent-green-text)]" />
                     <span>{FARM_DATA.fishSection.askLabel[lang]}</span>
                   </a>
                 </div>

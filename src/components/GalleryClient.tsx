@@ -79,14 +79,15 @@ export function GalleryClient() {
               <button
                 key={g.id}
                 type="button"
+                aria-pressed={selected}
                 onClick={() => {
                   setGroup(g.id);
                   setActiveIndex(null);
                 }}
-                className={`mfh-btn shrink-0 cursor-pointer rounded-full border px-4 py-2 text-[13px] font-medium ${
+                className={`shrink-0 cursor-pointer rounded-full border px-4 py-2 text-[13px] ${
                   selected
-                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-ink)]"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+                    ? "mfh-clay-active font-semibold"
+                    : "mfh-glass-pill font-medium text-[var(--text-secondary)]"
                 }`}
               >
                 {g.label[lang]}
@@ -95,19 +96,15 @@ export function GalleryClient() {
           })}
         </div>
 
-        {/* Fluid photo wall: 2 -> 3 -> 4 -> 5 columns */}
+        {/* Fluid photo wall: 2 -> 3 -> 4 -> 5 columns with layered lift */}
         <div className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-4 2xl:grid-cols-5">
           {photoItems.map((item, idx) => (
-            <motion.button
+            <button
               key={item.id}
               type="button"
-              layout
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.22 }}
               onClick={() => setActiveIndex(idx)}
               aria-label={`Open ${item.name}`}
-              className="mfh-img-bg group relative aspect-square cursor-pointer overflow-hidden rounded-[14px] border border-[var(--border-subtle)] text-left transition-all hover:border-[var(--accent-primary)]"
+              className="mfh-tile-lift mfh-img-bg group relative aspect-square cursor-pointer overflow-hidden rounded-[14px] border border-[var(--border-subtle)] text-left"
             >
               <Image
                 src={item.image!}
@@ -115,23 +112,29 @@ export function GalleryClient() {
                 fill
                 sizes="(max-width: 639px) 48vw, (max-width: 1023px) 32vw, 24vw"
                 style={{ objectPosition: item.objectPosition ?? "center center" }}
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                className="mfh-card-media object-cover"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent px-2.5 pb-2 pt-8 text-[#f2f0f1] opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
-                <p className="truncate text-[12px] font-semibold">{item.name}</p>
+              <span
+                aria-hidden="true"
+                className="mfh-card-sheen pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-transparent via-white/14 to-transparent"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/88 via-black/35 to-transparent px-3 pb-2.5 pt-9 text-[#f2f0f1] opacity-100 transition-all duration-200 sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
+                <p className="mfh-card-title truncate text-[12.5px] font-semibold">
+                  {item.name}
+                </p>
                 {item.price && (
-                  <p className="font-mono text-[11px] font-medium tabular-nums text-white/80">
+                  <p className="font-mono text-[11px] font-medium tabular-nums text-white/82">
                     {item.price}
                   </p>
                 )}
               </div>
-            </motion.button>
+            </button>
           ))}
         </div>
       </div>
 
       {/* Motion Animated Lightbox */}
-      <AnimatePresence>
+      <AnimatePresence mode="wait">
         {activeItem && activeIndex !== null && (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
@@ -143,23 +146,24 @@ export function GalleryClient() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
               onClick={() => setActiveIndex(null)}
               className="fixed inset-0 bg-black/85 backdrop-blur-sm"
             />
 
             <motion.div
               key={activeItem.id}
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ type: "spring", stiffness: 400, damping: 32 }}
-              className="relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-[18px] border border-white/15 bg-[#101213] text-[#efefe9] shadow-2xl"
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 6 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="mfh-glass-strong relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-[20px] border border-white/16 bg-[#101213] text-[#efefe9] shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setActiveIndex(null)}
                 aria-label="Close lightbox"
-                className="absolute right-3 top-3 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/70 text-white hover:bg-black"
+                className="mfh-btn-icon absolute right-3 top-3 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/72 text-white backdrop-blur-xs hover:bg-black"
               >
                 <X className="h-4.5 w-4.5" />
               </button>
@@ -181,7 +185,7 @@ export function GalleryClient() {
                     )
                   }
                   aria-label="Previous photo"
-                  className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/65 text-white hover:bg-black"
+                  className="mfh-btn-icon absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/70 text-white backdrop-blur-xs hover:bg-black"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -191,7 +195,7 @@ export function GalleryClient() {
                     setActiveIndex((activeIndex + 1) % photoItems.length)
                   }
                   aria-label="Next photo"
-                  className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/65 text-white hover:bg-black"
+                  className="mfh-btn-icon absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/70 text-white backdrop-blur-xs hover:bg-black"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
@@ -216,18 +220,18 @@ export function GalleryClient() {
                       setActiveIndex(null);
                       setCartOpen(true);
                     }}
-                    className="mfh-btn inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-[#9be15d] px-4.5 text-[13px] font-semibold text-[#091107] hover:bg-[#aee878]"
+                    className="mfh-pill-primary mfh-btn-bag inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-4.5 text-[13px] font-semibold"
                   >
-                    <FishBagIcon className="h-4.5 w-4.5" />
+                    <FishBagIcon className="mfh-icon-bag h-4.5 w-4.5" />
                     <span>{lang === "ml" ? "ബാഗിൽ ചേർക്കൂ" : "Add to bag"}</span>
                   </button>
                   <a
                     href={buildFishWhatsAppUrl(activeItem.name, activeItem.price)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mfh-btn inline-flex h-10 items-center gap-1.5 rounded-full border border-white/25 px-4 text-[13px] font-medium text-[#efefe9] hover:border-[#9be15d] hover:text-[#9be15d]"
+                    className="mfh-btn-outline mfh-btn-wa inline-flex h-10 items-center gap-1.5 rounded-full border-white/25 px-4 text-[13px] font-medium text-[#efefe9]"
                   >
-                    <MessageCircle className="h-4 w-4" />
+                    <MessageCircle className="mfh-icon-wa h-4 w-4" />
                     <span>{FARM_DATA.nav.whatsapp[lang]}</span>
                   </a>
                 </div>

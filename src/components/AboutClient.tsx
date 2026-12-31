@@ -362,7 +362,7 @@ export function AboutClient() {
           {FARM_WINDOWS.map((win) => (
             <figure
               key={win.src}
-              className="group overflow-hidden rounded-[18px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1.5"
+              className="mfh-tile-lift group overflow-hidden rounded-[18px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1.5"
             >
               <div className="mfh-img-bg relative aspect-[16/10] w-full overflow-hidden rounded-[13px]">
                 <Image
@@ -370,7 +370,7 @@ export function AboutClient() {
                   alt={win.alt[lang]}
                   fill
                   sizes="(max-width: 639px) 94vw, (max-width: 1023px) 47vw, 24vw"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="mfh-card-media object-cover"
                 />
               </div>
               <figcaption className="px-2.5 py-2 text-[12px] font-medium text-[var(--text-muted)]">

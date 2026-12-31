@@ -175,19 +175,21 @@ export function CatalogueClient({
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
               <input
-                type="search"
+                type="text"
+                inputMode="search"
+                enterKeyHint="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={FARM_DATA.fishSection.searchPlaceholder[lang]}
                 aria-label="Search full catalogue"
-                className="h-11 w-full rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] pl-10 pr-10 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)]"
+                className="mfh-field h-11 w-full rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] pl-10 pr-10 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-elevated-2)]"
+                  className="mfh-btn-icon absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-elevated-2)] hover:text-[var(--text-primary)]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -201,7 +203,7 @@ export function CatalogueClient({
                   value={sortMode}
                   onChange={(e) => setSortMode(e.target.value as SortMode)}
                   aria-label="Sort products"
-                  className="h-10 cursor-pointer rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] pl-8 pr-3.5 text-[13px] font-medium text-[var(--text-primary)]"
+                  className="mfh-field h-10 cursor-pointer rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] pl-8 pr-3.5 text-[13px] font-medium text-[var(--text-primary)]"
                 >
                   <option value="featured">{lang === "ml" ? "പ്രധാനപ്പെട്ടവ" : "Sort: Featured"}</option>
                   <option value="price-asc">{lang === "ml" ? "വില: കുറഞ്ഞത്" : "Price: Low → High"}</option>
@@ -214,10 +216,10 @@ export function CatalogueClient({
                 type="button"
                 onClick={() => setPhotosOnly((v) => !v)}
                 aria-pressed={photosOnly}
-                className={`mfh-btn h-10 cursor-pointer rounded-full border px-3.5 text-[12.5px] font-medium ${
+                className={`h-10 cursor-pointer rounded-full border px-3.5 text-[12.5px] ${
                   photosOnly
-                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-ink)]"
-                    : "border-[var(--border-subtle)] bg-[var(--glass-pill)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+                    ? "mfh-clay-active font-semibold"
+                    : "mfh-glass-pill font-medium text-[var(--text-secondary)]"
                 }`}
               >
                 {FARM_DATA.fishSection.photosOnlyLabel[lang]}
@@ -227,10 +229,10 @@ export function CatalogueClient({
                 type="button"
                 onClick={() => setCatalogOnly((v) => !v)}
                 aria-pressed={catalogOnly}
-                className={`mfh-btn inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-[12.5px] font-medium ${
+                className={`inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-[12.5px] ${
                   catalogOnly
-                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-ink)]"
-                    : "border-[var(--border-subtle)] bg-[var(--glass-pill)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+                    ? "mfh-clay-active font-semibold"
+                    : "mfh-glass-pill font-medium text-[var(--text-secondary)]"
                 }`}
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
@@ -241,10 +243,10 @@ export function CatalogueClient({
                 type="button"
                 onClick={() => setPricedOnly((v) => !v)}
                 aria-pressed={pricedOnly}
-                className={`mfh-btn h-10 cursor-pointer rounded-full border px-3.5 text-[12.5px] font-medium ${
+                className={`h-10 cursor-pointer rounded-full border px-3.5 text-[12.5px] ${
                   pricedOnly
-                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-ink)]"
-                    : "border-[var(--border-subtle)] bg-[var(--glass-pill)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+                    ? "mfh-clay-active font-semibold"
+                    : "mfh-glass-pill font-medium text-[var(--text-secondary)]"
                 }`}
               >
                 {lang === "ml" ? "വിലയുള്ളവ" : "Priced only"}
@@ -266,10 +268,10 @@ export function CatalogueClient({
                   type="button"
                   onClick={() => setPriceBand(band.id)}
                   aria-pressed={active}
-                  className={`cursor-pointer rounded-full border px-3 py-1 text-[12px] font-medium transition-colors ${
+                  className={`cursor-pointer rounded-full border px-3 py-1 text-[12px] ${
                     active
-                      ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-ink)]"
-                      : "border-[var(--border-subtle)] bg-[var(--glass-pill)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+                      ? "mfh-clay-active font-semibold"
+                      : "mfh-glass-pill font-medium text-[var(--text-secondary)]"
                   }`}
                 >
                   {band[lang]}

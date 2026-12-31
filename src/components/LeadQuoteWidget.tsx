@@ -48,11 +48,20 @@ export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
   const activeBudget =
     BUDGET_OPTIONS.find((o) => o.id === budget) ?? BUDGET_OPTIONS[1];
 
+  const trimmedPin = pinOrCity.trim();
+  const isDigitsOnly = /^\d+$/.test(trimmedPin);
+  const pinHint =
+    isDigitsOnly && trimmedPin.length > 0 && trimmedPin.length !== 6
+      ? lang === "ml"
+        ? "പിൻ കോഡ് 6 അക്കങ്ങളായി നൽകൂ അല്ലെങ്കിൽ സ്ഥലപ്പേര് ടൈപ്പ് ചെയ്യൂ."
+        : "Enter a 6-digit PIN code or type your city name."
+      : null;
+
   const lines = [
     "Hi Midhula Farm Hut, I would like a quick stock check and quote:",
     `• Looking for: ${activeInterest.en}`,
     `• Budget range: ${activeBudget.en}`,
-    ...(pinOrCity.trim() ? [`• Delivery city / PIN: ${pinOrCity.trim()}`] : []),
+    ...(trimmedPin ? [`• Delivery city / PIN: ${trimmedPin}`] : []),
     ...(note.trim() ? [`• Details: ${note.trim()}`] : []),
     "",
     "Please share current availability and courier details.",
@@ -82,7 +91,7 @@ export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
         </div>
       </div>
 
-      {/* Interest chips */}
+      {/* Interest chips with selective claymorphic active state */}
       <div className="mt-4">
         <p className="mb-2 text-[12px] font-medium text-[var(--text-muted)]">
           {lang === "ml" ? "ആവശ്യമുള്ള ഇനം" : "What are you looking for?"}
@@ -97,10 +106,10 @@ export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setInterest(opt.id)}
                 aria-pressed={active}
-                className={`cursor-pointer rounded-full border px-3 py-1.5 text-[12px] font-medium transition-colors sm:text-[12.5px] ${
+                className={`cursor-pointer rounded-full border px-3 py-1.5 text-[12px] sm:text-[12.5px] ${
                   active
-                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-ink)]"
-                    : "border-[var(--border-subtle)] bg-[var(--glass-pill)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                    ? "mfh-clay-active font-semibold"
+                    : "mfh-glass-pill font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {opt[lang]}
@@ -123,7 +132,7 @@ export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
             id={compact ? "home-lead-budget" : "about-lead-budget"}
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
-            className="h-10.5 w-full cursor-pointer rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-[13.5px] font-medium text-[var(--text-primary)]"
+            className="mfh-field h-10.5 w-full cursor-pointer rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-[13.5px] font-medium text-[var(--text-primary)]"
           >
             {BUDGET_OPTIONS.map((b) => (
               <option key={b.id} value={b.id}>
@@ -147,10 +156,20 @@ export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
               type="text"
               value={pinOrCity}
               onChange={(e) => setPinOrCity(e.target.value)}
+              aria-invalid={Boolean(pinHint)}
+              aria-describedby={pinHint ? "lead-pin-hint" : undefined}
               placeholder={lang === "ml" ? "ഉദാ. 680684, കൊച്ചി" : "e.g. 680684, Kochi"}
-              className="h-10.5 w-full rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] pl-9 pr-3 text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="mfh-field h-10.5 w-full rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] pl-9 pr-3 text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
+          {pinHint && (
+            <p
+              id="lead-pin-hint"
+              className="mt-1 text-[11.5px] font-medium text-[var(--accent-green-text)]"
+            >
+              {pinHint}
+            </p>
+          )}
         </div>
       </div>
 
@@ -172,7 +191,7 @@ export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
                 ? "ഉദാ. 3 പെയർ AFR ഗപ്പിയും കുറച്ച് ഫോക്സ്റ്റെയിലും"
                 : "e.g. 3 pairs AFR guppy + foxtail pack"
             }
-            className="h-10.5 w-full rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+            className="mfh-field h-10.5 w-full rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
           />
         </div>
       )}
@@ -180,19 +199,19 @@ export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
       <div className="mt-5 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-mono text-[11.5px] text-[var(--text-muted)]">
           {lang === "ml"
-            ? `${activeInterest.ml} · ${activeBudget.ml}${pinOrCity.trim() ? ` · ${pinOrCity.trim()}` : ""}`
-            : `${activeInterest.en} · ${activeBudget.en}${pinOrCity.trim() ? ` · ${pinOrCity.trim()}` : ""}`}
+            ? `${activeInterest.ml} · ${activeBudget.ml}${trimmedPin ? ` · ${trimmedPin}` : ""}`
+            : `${activeInterest.en} · ${activeBudget.en}${trimmedPin ? ` · ${trimmedPin}` : ""}`}
         </p>
 
         <a
           href={leadUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mfh-pill-primary inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full px-5.5 text-[14px] font-semibold sm:w-auto"
+          className="mfh-pill-primary mfh-btn-wa inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full px-5.5 text-[14px] font-semibold sm:w-auto"
         >
-          <MessageCircle className="h-4 w-4 shrink-0" />
+          <MessageCircle className="mfh-icon-wa h-4 w-4 shrink-0" />
           <span>{lang === "ml" ? "വാട്സാപ്പിൽ അയക്കൂ" : "Send on WhatsApp"}</span>
-          <ArrowUpRight className="h-4 w-4 shrink-0" />
+          <ArrowUpRight className="mfh-icon-arrow h-4 w-4 shrink-0" />
         </a>
       </div>
 

@@ -88,6 +88,12 @@ function parseCartMap(raw: string): CartMap {
   }
 }
 
+export interface LastAddedNotice {
+  item: FishItem;
+  qty: number;
+  ts: number;
+}
+
 interface StoreContextValue {
   lang: Lang;
   setLang: (next: Lang) => void;
@@ -107,6 +113,8 @@ interface StoreContextValue {
   setCartOpen: (open: boolean) => void;
   quickViewItem: FishItem | null;
   setQuickViewItem: (item: FishItem | null) => void;
+  lastAdded: LastAddedNotice | null;
+  dismissToast: () => void;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -115,6 +123,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>("en");
   const [isCartOpen, setCartOpen] = useState(false);
   const [quickViewItem, setQuickViewItem] = useState<FishItem | null>(null);
+  const [lastAdded, setLastAdded] = useState<LastAddedNotice | null>(null);
 
   const theme = useSyncExternalStore(
     subscribeTheme,
@@ -180,14 +189,25 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     []
   );
 
-  const addToCart = useCallback((id: string, delta = 1) => {
-    const next = { ...parseCartMap(readCartFromStorage()) };
-    const current = next[id] ?? 0;
-    const updated = current + delta;
-    if (updated <= 0) delete next[id];
-    else next[id] = Math.min(99, updated);
-    writeCartToStorage(next);
-  }, []);
+  const dismissToast = useCallback(() => setLastAdded(null), []);
+
+  const addToCart = useCallback(
+    (id: string, delta = 1) => {
+      const next = { ...parseCartMap(readCartFromStorage()) };
+      const current = next[id] ?? 0;
+      const updated = current + delta;
+      if (updated <= 0) delete next[id];
+      else next[id] = Math.min(99, updated);
+      writeCartToStorage(next);
+      if (delta > 0) {
+        const item = itemById.get(id);
+        if (item) {
+          setLastAdded({ item, qty: next[id], ts: Date.now() });
+        }
+      }
+    },
+    [itemById]
+  );
 
   const removeFromCart = useCallback((id: string) => {
     const next = { ...parseCartMap(readCartFromStorage()) };
@@ -197,6 +217,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const clearCart = useCallback(() => {
     writeCartToStorage({});
+    setLastAdded(null);
   }, []);
 
   const value = useMemo<StoreContextValue>(
@@ -219,6 +240,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setCartOpen,
       quickViewItem,
       setQuickViewItem,
+      lastAdded,
+      dismissToast,
     }),
     [
       lang,
@@ -233,6 +256,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       clearCart,
       isCartOpen,
       quickViewItem,
+      lastAdded,
+      dismissToast,
     ]
   );
 

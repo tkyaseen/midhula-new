@@ -31,6 +31,7 @@ import {
   WhatsAppGlyph as MessageCircle,
 } from "./BrandGlyphs";
 import { LeadQuoteWidget } from "./LeadQuoteWidget";
+import { RevealBlock } from "./MotionPrimitives";
 import { ProductCard } from "./ProductCard";
 import { SectionRail } from "./SectionRail";
 import { useStore } from "./StoreProvider";
@@ -197,19 +198,19 @@ export function HomeShowcase() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="#sec-varieties"
-                className="mfh-btn inline-flex h-12 items-center gap-2 rounded-full bg-[#9be15d] px-6 text-[14.5px] font-semibold text-[#091107] hover:bg-[#aee878]"
+                className="mfh-pill-primary inline-flex h-12 items-center gap-2 rounded-full px-6 text-[14.5px] font-semibold"
               >
                 <span>{lang === "ml" ? "ഇനങ്ങൾ കാണൂ" : "Explore varieties"}</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="mfh-icon-arrow h-4 w-4" />
               </a>
 
               <a
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mfh-btn inline-flex h-12 items-center gap-2 rounded-full border border-white/22 bg-transparent px-5.5 text-[14.5px] font-medium text-[#efefe9] hover:border-white/45 hover:bg-white/[0.06]"
+                className="mfh-btn-outline mfh-btn-wa inline-flex h-12 items-center gap-2 rounded-full border-white/24 px-5.5 text-[14.5px] font-medium text-[#efefe9] hover:border-[#9be15d]/60 hover:bg-white/[0.06] hover:text-[#efefe9]"
               >
-                <MessageCircle className="h-4 w-4" />
+                <MessageCircle className="mfh-icon-wa h-4 w-4" />
                 <span>{lang === "ml" ? "വാട്സാപ്പിൽ ചോദിക്കൂ" : "Ask on WhatsApp"}</span>
               </a>
             </div>
@@ -238,9 +239,9 @@ export function HomeShowcase() {
         </div>
       </section>
 
-      {/* ── 02 · Fish Varieties (clean modern photo index grid) ── */}
+      {/* ── 02 · Fish Varieties (layered elevation photo index grid) ── */}
       <section id="sec-varieties" className="scroll-mt-24 py-16 sm:py-22">
-        <div className="mfh-container">
+        <RevealBlock className="mfh-container">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="mfh-eyebrow">
@@ -254,12 +255,12 @@ export function HomeShowcase() {
 
             <Link
               href="/catalogue"
-              className="mfh-btn inline-flex h-10.5 w-fit shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4.5 text-[13.5px] font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-green-text)]"
+              className="mfh-btn-outline inline-flex h-10.5 w-fit shrink-0 items-center gap-1.5 rounded-full px-4.5 text-[13.5px] font-medium"
             >
               <span>
                 {lang === "ml" ? `മുഴുവൻ (${totalCount})` : `View all ${totalCount} items`}
               </span>
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="mfh-icon-arrow h-4 w-4" />
             </Link>
           </div>
 
@@ -272,24 +273,28 @@ export function HomeShowcase() {
                 <Link
                   key={tile.id}
                   href={`/catalogue?cat=${tile.id}`}
-                  className="group relative aspect-[4/3] overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[#0c0d0e]"
+                  className="mfh-tile-lift group relative aspect-[4/3] overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[#0c0d0e]"
                 >
                   <Image
                     src={tile.image}
                     alt={cat.label[lang]}
                     fill
                     sizes="(max-width: 639px) 47vw, (max-width: 1023px) 31vw, 19vw"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    className="mfh-card-media object-cover"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="mfh-card-sheen pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-transparent via-white/14 to-transparent"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/88 via-black/26 to-transparent"
                   />
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:p-3.5">
-                    <span className="truncate font-[family-name:var(--font-heading)] text-[14.5px] font-semibold leading-tight text-[#efefe9] sm:text-[15.5px]">
+                    <span className="mfh-card-title truncate font-[family-name:var(--font-heading)] text-[14.5px] font-semibold leading-tight text-[#efefe9] sm:text-[15.5px]">
                       {cat.label[lang]}
                     </span>
-                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#cfd4cf]">
+                    <span className="mfh-tile-count shrink-0 font-mono text-[11px] tabular-nums text-[#cfd4cf]">
                       {count}
                     </span>
                   </div>
@@ -297,7 +302,7 @@ export function HomeShowcase() {
               );
             })}
           </div>
-        </div>
+        </RevealBlock>
       </section>
 
       {/* ── 03 · Highlighted Farm Stock (matte cards + FishBagIcon!) ── */}
@@ -322,7 +327,7 @@ export function HomeShowcase() {
                 type="button"
                 onClick={() => scrollShelf(-1)}
                 aria-label="Scroll left"
-                className="mfh-btn hidden h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] sm:inline-flex"
+                className="mfh-btn-icon hidden h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] sm:inline-flex"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -330,7 +335,7 @@ export function HomeShowcase() {
                 type="button"
                 onClick={() => scrollShelf(1)}
                 aria-label="Scroll right"
-                className="mfh-btn hidden h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] sm:inline-flex"
+                className="mfh-btn-icon hidden h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] sm:inline-flex"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -391,7 +396,7 @@ export function HomeShowcase() {
             href={catalogHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="group grid grid-cols-1 items-center gap-7 rounded-[20px] border border-[var(--border-strong)] bg-[#0f1112] p-6 text-[#efefe9] transition-colors hover:border-[#9be15d]/55 sm:p-8 lg:grid-cols-12 lg:p-10"
+            className="mfh-tile-lift mfh-btn-wa group grid grid-cols-1 items-center gap-7 rounded-[20px] border border-[var(--border-strong)] bg-[#0f1112] p-6 text-[#efefe9] sm:p-8 lg:grid-cols-12 lg:p-10"
           >
             <div className="lg:col-span-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9be15d]">
@@ -407,10 +412,10 @@ export function HomeShowcase() {
                   : `Exported from Midhula’s official business profile (${FARM_DATA.business.vendorCatalogCount} catalogue entries). Click anywhere to open directly in WhatsApp.`}
               </p>
 
-              <span className="mfh-btn mt-6 inline-flex h-11.5 items-center gap-2 rounded-full bg-[#9be15d] px-5.5 text-[14px] font-semibold text-[#091107] group-hover:bg-[#aee878]">
-                <MessageCircle className="h-4 w-4" />
+              <span className="mfh-pill-primary mt-6 inline-flex h-11.5 items-center gap-2 rounded-full px-5.5 text-[14px] font-semibold">
+                <MessageCircle className="mfh-icon-wa h-4 w-4" />
                 <span>{FARM_DATA.vendorCatalog.cta[lang]}</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="mfh-icon-arrow h-4 w-4" />
               </span>
             </div>
 
@@ -425,7 +430,7 @@ export function HomeShowcase() {
                     alt={shot.alt}
                     fill
                     sizes="(max-width: 1023px) 22vw, 14vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="mfh-card-media object-cover"
                   />
                 </div>
               ))}
@@ -434,12 +439,12 @@ export function HomeShowcase() {
         </div>
       </section>
 
-      {/* ── 05 · Why Choose Midhula Farm Hut (4 grounded, verified cards) ── */}
+      {/* ── 05 · Why Choose Midhula Farm Hut (4 grounded, tactile cards) ── */}
       <section
         id="sec-why"
         className="scroll-mt-24 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20"
       >
-        <div className="mfh-container">
+        <RevealBlock className="mfh-container">
           <div className="max-w-2xl">
             <p className="mfh-eyebrow">
               <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] align-middle" />
@@ -456,9 +461,9 @@ export function HomeShowcase() {
               return (
                 <div
                   key={card.id}
-                  className="flex flex-col rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5"
+                  className="mfh-tile-lift group flex flex-col rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--accent-green-text)]">
+                  <div className="mfh-tile-icon flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--accent-green-text)]">
                     <Icon className="h-4.5 w-4.5" />
                   </div>
                   <h3 className="mt-4 font-[family-name:var(--font-heading)] text-[17px] font-bold leading-snug text-[var(--text-primary)]">
@@ -471,7 +476,7 @@ export function HomeShowcase() {
               );
             })}
           </div>
-        </div>
+        </RevealBlock>
       </section>
 
       {/* ── 06 · How to Order + Concise Origin Strip ── */}
@@ -479,7 +484,7 @@ export function HomeShowcase() {
         id="sec-order"
         className="scroll-mt-24 border-t border-[var(--border-subtle)] py-16 sm:py-22"
       >
-        <div className="mfh-container">
+        <RevealBlock className="mfh-container">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="mfh-eyebrow">
@@ -533,13 +538,15 @@ export function HomeShowcase() {
             ].map(({ num, icon: Icon, title, body }) => (
               <div
                 key={num}
-                className="flex flex-col rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6"
+                className="mfh-tile-lift group flex flex-col rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[12px] font-semibold tracking-wider text-[var(--accent-green-text)]">
                     {num}
                   </span>
-                  <Icon className="h-5 w-5 text-[var(--text-muted)]" />
+                  <div className="mfh-tile-icon flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] group-hover:text-[var(--accent-green-text)]">
+                    <Icon className="h-4.5 w-4.5" />
+                  </div>
                 </div>
                 <h3 className="mt-5 font-[family-name:var(--font-heading)] text-xl font-bold leading-tight">
                   {title}
@@ -551,7 +558,7 @@ export function HomeShowcase() {
             ))}
           </div>
 
-          {/* Concise farm origin & policy pointer (verified YouTube post fact) */}
+          {/* Concise farm origin & policy pointer */}
           <div className="mt-6 grid grid-cols-1 items-center gap-5 rounded-[18px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 lg:grid-cols-12">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-[var(--border-subtle)] lg:col-span-3">
               <Image
@@ -585,19 +592,19 @@ export function HomeShowcase() {
                 className="mfh-glass-pill inline-flex h-9.5 items-center gap-1 rounded-full px-3.5 text-[12px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               >
                 <span>{lang === "ml" ? "ഉത്ഭവ കുറിപ്പ്" : "Origin post"}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="mfh-icon-arrow h-3.5 w-3.5" />
               </a>
             </div>
           </div>
-        </div>
+        </RevealBlock>
       </section>
 
-      {/* ── 07 · Real Farm Gallery Preview (separate from YouTube guides) ── */}
+      {/* ── 07 · Real Farm Gallery Preview ── */}
       <section
         id="sec-gallery"
         className="scroll-mt-24 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20"
       >
-        <div className="mfh-container">
+        <RevealBlock className="mfh-container">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="mfh-eyebrow">
@@ -611,7 +618,7 @@ export function HomeShowcase() {
 
             <Link
               href="/gallery"
-              className="mfh-btn inline-flex h-10.5 w-fit shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4.5 text-[13.5px] font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-green-text)]"
+              className="mfh-btn-outline inline-flex h-10.5 w-fit shrink-0 items-center gap-1.5 rounded-full px-4.5 text-[13.5px] font-medium"
             >
               <span>{lang === "ml" ? `മുഴുവൻ ഗാലറി (${photoCount})` : `Open full gallery (${photoCount})`}</span>
               <ArrowRight className="h-4 w-4" />
@@ -623,26 +630,30 @@ export function HomeShowcase() {
               <Link
                 key={shot.id}
                 href="/gallery"
-                className="group relative aspect-square overflow-hidden rounded-[14px] border border-[var(--border-subtle)] bg-black"
+                className="mfh-tile-lift group relative aspect-square overflow-hidden rounded-[14px] border border-[var(--border-subtle)] bg-black"
               >
                 <Image
                   src={shot.src}
                   alt={shot.alt[lang]}
                   fill
                   sizes="(max-width: 639px) 46vw, (max-width: 1023px) 31vw, 16vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="mfh-card-media object-cover"
+                />
+                <span
+                  aria-hidden="true"
+                  className="mfh-card-sheen pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-transparent via-white/14 to-transparent"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/82 via-transparent to-transparent"
                 />
-                <span className="absolute inset-x-2.5 bottom-2 truncate text-[12px] font-medium text-[#efefe9]">
+                <span className="mfh-card-title absolute inset-x-2.5 bottom-2 truncate text-[12px] font-medium text-[#efefe9]">
                   {shot.label[lang]}
                 </span>
               </Link>
             ))}
           </div>
-        </div>
+        </RevealBlock>
       </section>
 
       {/* ── 08 · Verified Official YouTube Guides ── */}
@@ -650,7 +661,7 @@ export function HomeShowcase() {
         id="sec-guides"
         className="scroll-mt-24 border-t border-[var(--border-subtle)] py-16 sm:py-22"
       >
-        <div className="mfh-container">
+        <RevealBlock className="mfh-container">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="mfh-eyebrow">
@@ -666,10 +677,10 @@ export function HomeShowcase() {
               href={FARM_DATA.business.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mfh-btn inline-flex h-10.5 w-fit shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4.5 text-[13.5px] font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+              className="mfh-btn-outline inline-flex h-10.5 w-fit shrink-0 items-center gap-1.5 rounded-full px-4.5 text-[13.5px] font-medium"
             >
               <span>YouTube · 729 videos</span>
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="mfh-icon-arrow h-4 w-4" />
             </a>
           </div>
 
@@ -680,7 +691,7 @@ export function HomeShowcase() {
                 href={guide.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] transition-colors hover:border-[var(--border-strong)]"
+                className="mfh-card-lift group overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
                   <Image
@@ -688,40 +699,40 @@ export function HomeShowcase() {
                     alt={guide.title[lang]}
                     fill
                     sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 31vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="mfh-card-media object-cover"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-black/68 via-black/15 to-transparent"
                   />
-                  <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-black/65 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#efefe9] backdrop-blur-sm">
+                  <span className="mfh-card-badge absolute left-3 top-3 rounded-full border border-white/20 bg-black/68 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#efefe9] backdrop-blur-xs">
                     {guide.views}
                   </span>
-                  <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#9be15d] text-[#091107] transition-transform duration-200 group-hover:scale-110">
+                  <span className="mfh-tile-icon absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#9be15d] text-[#091107] shadow-[0_6px_16px_-4px_rgba(155,225,93,0.45)]">
                     <Play className="ml-0.5 h-4 w-4 fill-current" />
                   </span>
                 </div>
 
-                <div className="p-4">
+                <div className="relative z-[3] p-4">
                   <p className="font-mono text-[10.5px] uppercase tracking-wider text-[var(--text-muted)]">
                     {guide.tag}
                   </p>
-                  <h3 className="mt-1 font-[family-name:var(--font-heading)] text-[17px] font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-green-text)]">
+                  <h3 className="mfh-card-title mt-1 font-[family-name:var(--font-heading)] text-[17px] font-bold leading-snug text-[var(--text-primary)]">
                     {guide.title[lang]}
                   </h3>
                 </div>
               </a>
             ))}
           </div>
-        </div>
+        </RevealBlock>
       </section>
 
-      {/* ── 09 · Verified Ratings & Community (sourced strictly from business-info.txt) ── */}
+      {/* ── 09 · Verified Ratings & Community ── */}
       <section
         id="sec-community"
         className="scroll-mt-24 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20"
       >
-        <div className="mfh-container">
+        <RevealBlock className="mfh-container">
           <p className="mfh-eyebrow">
             <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] align-middle" />
             09 · {lang === "ml" ? "വിശ്വാസ്യത" : "Community & ratings"}
@@ -737,13 +748,13 @@ export function HomeShowcase() {
                 href={stat.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 transition-colors hover:border-[var(--accent-primary)]/50"
+                className="mfh-tile-lift group flex flex-col justify-between rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[10.5px] uppercase tracking-wider text-[var(--text-muted)]">
                     {stat.platform}
                   </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent-green-text)]" />
+                  <ArrowUpRight className="mfh-icon-arrow h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] group-hover:text-[var(--accent-green-text)]" />
                 </div>
                 <p className="mt-4 font-[family-name:var(--font-heading)] text-[clamp(1.6rem,3vw,2.35rem)] font-bold tabular-nums leading-none text-[var(--text-primary)]">
                   {stat.value}
@@ -754,7 +765,7 @@ export function HomeShowcase() {
               </a>
             ))}
           </div>
-        </div>
+        </RevealBlock>
       </section>
 
       {/* ── 10 · Order, Quick Enquiry & Visit (zero-void balanced 2-col layout) ── */}

@@ -200,10 +200,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                           type="button"
                           onClick={() => addToCart(item.id, 1)}
                           aria-label={`Add ${item.name} to fish bag`}
-                          className={`mfh-btn inline-flex h-8.5 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-semibold ${
+                          className={`mfh-btn mfh-btn-bag inline-flex h-8.5 shrink-0 cursor-pointer items-center gap-1 rounded-full border px-3 text-[12px] ${
                             qty > 0
-                              ? "bg-[var(--accent-primary)] text-[var(--accent-primary-ink)]"
-                              : "border border-[var(--border-strong)] bg-[var(--glass-pill)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-primary-ink)]"
+                              ? "mfh-clay-active font-semibold"
+                              : "mfh-glass-pill font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:bg-[var(--accent-primary-soft)] hover:text-[var(--accent-green-text)]"
                           }`}
                         >
                           {qty > 0 ? (
@@ -213,7 +213,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                             </>
                           ) : (
                             <>
-                              <FishBagIcon className="h-4 w-4" />
+                              <FishBagIcon className="mfh-icon-bag h-4 w-4" />
                               <span className="hidden sm:inline">
                                 {lang === "ml" ? "ചേർക്കൂ" : "Bag"}
                               </span>

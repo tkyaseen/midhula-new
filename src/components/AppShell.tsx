@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 import { CartDrawer } from "./CartDrawer";
+import { CartToast } from "./CartToast";
 import { MobileQuickBar } from "./MobileQuickBar";
 import { QuickViewModal } from "./QuickViewModal";
 import { SiteFooter } from "./SiteFooter";
@@ -26,6 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <SiteFooter />
         <CartDrawer />
         <QuickViewModal />
+        <CartToast />
         <MobileQuickBar />
       </StoreProvider>
     </MotionConfig>

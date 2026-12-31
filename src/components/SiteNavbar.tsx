@@ -53,7 +53,7 @@ const ALL_CAT_IDS: CategoryId[] = [
 
 export function SiteNavbar() {
   const pathname = usePathname();
-  const { lang, setLang, theme, toggleTheme, totalUnits, setCartOpen } =
+  const { lang, setLang, theme, toggleTheme, totalUnits, setCartOpen, lastAdded } =
     useStore();
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -62,6 +62,7 @@ export function SiteNavbar() {
   const [scrolled, setScrolled] = useState(false);
 
   const navWrapRef = useRef<HTMLDivElement | null>(null);
+  const hoverOpenedAtRef = useRef<number>(0);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -107,8 +108,8 @@ export function SiteNavbar() {
       <header
         ref={navWrapRef}
         onMouseLeave={() => setMenuOpen(false)}
-        className={`mfh-glass sticky top-0 z-40 bg-[var(--bg-header)] transition-shadow duration-200 ${
-          scrolled ? "shadow-[0_12px_36px_-14px_rgba(0,0,0,0.55)]" : ""
+        className={`mfh-glass sticky top-0 z-40 border-b border-[var(--glass-border)] bg-[var(--bg-header)] transition-shadow duration-200 ${
+          scrolled ? "shadow-[0_14px_38px_-14px_rgba(0,0,0,0.55)]" : ""
         }`}
       >
         {/* Single crisp row — zero double-bar clutter, high-opacity legibility */}
@@ -142,8 +143,17 @@ export function SiteNavbar() {
           >
             <button
               type="button"
-              onMouseEnter={() => setMenuOpen(true)}
-              onClick={() => setMenuOpen((m) => !m)}
+              onMouseEnter={() => {
+                hoverOpenedAtRef.current = Date.now();
+                setMenuOpen(true);
+              }}
+              onClick={() => {
+                if (Date.now() - hoverOpenedAtRef.current < 550) {
+                  setMenuOpen(true);
+                  return;
+                }
+                setMenuOpen((m) => !m);
+              }}
               aria-expanded={menuOpen}
               className={`inline-flex h-10 cursor-pointer items-center gap-1 rounded-[10px] px-3 text-[13.5px] font-semibold transition-colors ${
                 menuOpen
@@ -262,14 +272,17 @@ export function SiteNavbar() {
               </button>
             </div>
 
-            {/* Oxygen Fish-Bag Cart trigger */}
+            {/* Oxygen Fish-Bag Cart trigger with reactive pulse */}
             <button
+              key={lastAdded?.ts ?? "bag-static"}
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={`Open fish packing bag (${totalUnits} items)`}
-              className="mfh-btn mfh-glass-pill relative inline-flex h-9.5 cursor-pointer items-center gap-1.5 rounded-[11px] px-2.5 text-[13px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] sm:px-3"
+              className={`mfh-btn mfh-btn-bag mfh-glass-pill relative inline-flex h-9.5 cursor-pointer items-center gap-1.5 rounded-[11px] px-2.5 text-[13px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] sm:px-3 ${
+                lastAdded ? "mfh-bag-pulse" : ""
+              }`}
             >
-              <FishBagIcon className="h-4.5 w-4.5 text-[var(--accent-aqua-text)]" />
+              <FishBagIcon className="mfh-icon-bag h-4.5 w-4.5 text-[var(--accent-aqua-text)]" />
               <span className="hidden sm:inline">
                 {lang === "ml" ? "ബാഗ്" : "Bag"}
               </span>
@@ -281,7 +294,7 @@ export function SiteNavbar() {
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.4, opacity: 0 }}
                     transition={{ type: "spring", stiffness: 520, damping: 24 }}
-                    className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent-primary)] px-1 font-mono text-[10.5px] font-bold tabular-nums text-[var(--accent-primary-ink)]"
+                    className="mfh-clay-active inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 font-mono text-[10.5px] font-bold tabular-nums"
                   >
                     {totalUnits}
                   </motion.span>
@@ -295,9 +308,9 @@ export function SiteNavbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp Midhula Farm Hut"
-              className="mfh-pill-primary hidden h-9.5 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold md:inline-flex"
+              className="mfh-pill-primary mfh-btn-wa hidden h-9.5 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold md:inline-flex"
             >
-              <MessageCircle className="h-4 w-4 shrink-0" />
+              <MessageCircle className="mfh-icon-wa h-4 w-4 shrink-0" />
               <span className="hidden xl:inline">{FARM_DATA.nav.whatsapp[lang]}</span>
             </a>
 
@@ -307,7 +320,7 @@ export function SiteNavbar() {
               onClick={() => setMobileOpen((p) => !p)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="mfh-btn mfh-glass-pill inline-flex h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-[11px] text-[var(--text-primary)] lg:hidden"
+              className="mfh-btn-icon mfh-glass-pill inline-flex h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-[11px] text-[var(--text-primary)] lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" />
@@ -318,19 +331,19 @@ export function SiteNavbar() {
           </div>
         </div>
 
-        {/* High-opacity unified Mega-Dropdown (all categories in one clean drawer) */}
+        {/* High-opacity frosted Mega-Dropdown with smooth vertical motion */}
         <AnimatePresence>
           {menuOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="mfh-glass-strong absolute inset-x-0 top-[66px] z-50 border-y border-[var(--glass-border-strong)]"
+              initial={{ opacity: 0, y: -10, scaleY: 0.98 }}
+              animate={{ opacity: 1, y: 0, scaleY: 1 }}
+              exit={{ opacity: 0, y: -8, scaleY: 0.98 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="mfh-glass-strong absolute inset-x-0 top-[66px] z-50 origin-top border-y border-[var(--glass-border-strong)]"
             >
               <div className="mfh-container py-5">
                 <div className="mb-3 flex items-center justify-between">
-                  <p className="text-[12.5px] font-semibold text-[var(--text-muted)]">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
                     {lang === "ml"
                       ? "വിഭാഗം തിരഞ്ഞെടുക്കൂ"
                       : "Browse all farm categories"}
@@ -357,14 +370,14 @@ export function SiteNavbar() {
                     return (
                       <motion.div
                         key={cat.id}
-                        initial={{ opacity: 0, y: 6 }}
+                        initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: i * 0.02, duration: 0.18 }}
+                        transition={{ delay: i * 0.022, duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                       >
                         <Link
                           href={`/catalogue?cat=${cat.id}`}
                           onClick={() => setMenuOpen(false)}
-                          className="group flex items-center gap-3 rounded-[13px] border border-[var(--glass-border)] bg-[var(--bg-elevated)] p-2.5 transition-all hover:border-[var(--accent-primary)] hover:bg-[var(--bg-elevated-2)]"
+                          className="mfh-tile-lift group flex items-center gap-3 rounded-[13px] border border-[var(--glass-border)] bg-[var(--bg-elevated)] p-2.5"
                         >
                           <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-[9px] bg-[var(--bg-surface)]">
                             {thumb ? (
@@ -373,7 +386,7 @@ export function SiteNavbar() {
                                 alt={cat.label[lang]}
                                 fill
                                 sizes="44px"
-                                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                                className="mfh-card-media object-cover"
                               />
                             ) : (
                               <div className="flex h-full w-full items-center justify-center text-[var(--accent-aqua-text)]">
@@ -382,10 +395,10 @@ export function SiteNavbar() {
                             )}
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate text-[13px] font-semibold text-[var(--text-primary)]">
+                            <p className="mfh-card-title truncate text-[13px] font-semibold text-[var(--text-primary)]">
                               {cat.label[lang]}
                             </p>
-                            <p className="text-[11px] tabular-nums text-[var(--text-muted)]">
+                            <p className="mfh-tile-count font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
                               {categoryCount(cat.id)}{" "}
                               {lang === "ml" ? "ഇനങ്ങൾ" : "items"}
                             </p>

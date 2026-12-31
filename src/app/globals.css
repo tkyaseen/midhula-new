@@ -1,44 +1,76 @@
 @import "tailwindcss";
 
-/* ── Modern Editorial Matte-Minimal System (inspired by midula-one + Best4Pets + MFH Logo) ── */
+/* ── Modern Editorial Matte-Minimal + Layered Tactile Interaction System ── */
 :root,
 [data-theme="dark"] {
   --bg-page: #080909;            /* Calm obsidian matte canvas */
   --bg-surface: #0e1010;         /* Subtle band separation */
-  --bg-elevated: #111314;        /* Flat crisp matte card */
+  --bg-elevated: #121415;        /* Crisp matte card surface */
   --bg-disc: #17191a;
-  --bg-elevated-2: #191c1e;      /* Gentle hover lift */
-  --bg-header: rgba(8, 9, 9, 0.94);
+  --bg-elevated-2: #191d1f;      /* Gentle hover surface */
+  --bg-header: rgba(8, 9, 9, 0.95);
   --bg-hero: #000000;
 
-  /* Crisp hairline cards — zero heavy glow or noisy rainbow soup */
-  --glass-bg: #111314;
-  --glass-bg-strong: rgba(12, 14, 15, 0.97);
-  --glass-pill: rgba(255, 255, 255, 0.045);
-  --glass-pill-hover: rgba(255, 255, 255, 0.095);
-  --glass-border: rgba(255, 255, 255, 0.095);
-  --glass-border-strong: rgba(255, 255, 255, 0.18);
-  --glass-highlight: rgba(255, 255, 255, 0.06);
-  --glass-inner-glow: transparent;
-  --spot-color: rgba(132, 204, 22, 0.075);
+  /* ── Selective Glassmorphism (floating chrome only — never dense grids) ── */
+  --glass-bg: #121415;
+  --glass-bg-strong: rgba(13, 16, 17, 0.97);
+  --glass-pill: rgba(255, 255, 255, 0.05);
+  --glass-pill-hover: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-strong: rgba(255, 255, 255, 0.19);
+  --glass-highlight: rgba(255, 255, 255, 0.12);
+  --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --spot-color: rgba(155, 225, 93, 0.07);
 
-  /* Calm waterline scroll bar */
-  --waterline-bg: rgba(9, 12, 11, 0.98);
+  /* ── Selective Claymorphism / Subtle Neumorphic Depth (active controls & FABs) ── */
+  --clay-active-bg: linear-gradient(180deg, #b0eb78 0%, #8fd650 100%);
+  --clay-active-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 3px rgba(9, 28, 4, 0.25),
+    0 6px 18px -6px rgba(155, 225, 93, 0.42),
+    0 2px 6px rgba(0, 0, 0, 0.4);
+  --clay-active-press:
+    inset 0 2px 4px rgba(9, 28, 4, 0.35),
+    0 2px 6px -2px rgba(0, 0, 0, 0.45);
+  --clay-chip-rest:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 2px 6px -2px rgba(0, 0, 0, 0.4);
+  --clay-fab-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 4px rgba(9, 28, 4, 0.26),
+    0 14px 30px -10px rgba(0, 0, 0, 0.65),
+    0 6px 18px -6px rgba(155, 225, 93, 0.36);
+
+  /* ── Motion Design System Tokens ── */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-soft: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --ease-press: cubic-bezier(0.2, 0, 0, 1);
+  --dur-micro: 150ms;
+  --dur-btn: 185ms;
+  --dur-card: 270ms;
+  --dur-dropdown: 220ms;
+  --dur-surface: 380ms;
+
+  /* ── Calm waterline scroll bar ── */
+  --waterline-bg: rgba(9, 12, 11, 0.96);
   --waterline-border: rgba(255, 255, 255, 0.09);
   --water-a: rgba(132, 204, 22, 0.24);
   --water-b: rgba(16, 185, 129, 0.28);
   --water-c: rgba(214, 31, 145, 0.22);
 
+  /* ── Hairlines, Elevation & Typography ── */
   --border-subtle: rgba(255, 255, 255, 0.085);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text-primary: #efefe9;       /* Warm editorial off-white */
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --border-hover: rgba(155, 225, 93, 0.42);
+  --text-primary: #efefe9;
   --text-secondary: #cfcfc7;
   --text-muted: #8b8f8b;
 
-  /* Restrained single-lead accent palette rooted in MFH leaf green + sparing magenta */
-  --accent-primary: #9be15d;     /* Clean botanical volt-leaf accent */
-  --accent-primary-ink: #091107; /* AA+ dark ink on primary pill */
+  --accent-primary: #9be15d;
+  --accent-primary-ink: #091107;
   --accent-primary-hover: #aee878;
+  --accent-primary-soft: rgba(155, 225, 93, 0.12);
   --accent-magenta: #ab1076;
   --accent-magenta-bright: #d92694;
   --accent-magenta-text: #f082c4;
@@ -55,45 +87,69 @@
   --shimmer-a: #121415;
   --shimmer-b: #1c1f21;
   --focus-ring: #9be15d;
-  --shadow-card: 0 18px 44px -26px rgba(0, 0, 0, 0.85);
-  --shadow-pop: 0 28px 72px -18px rgba(0, 0, 0, 0.9);
+  --focus-halo: 0 0 0 3px rgba(155, 225, 93, 0.24);
+  --shadow-card: 0 8px 24px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  --shadow-card-hover: 0 22px 46px -20px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(155, 225, 93, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --shadow-pop: 0 28px 72px -18px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg-page: #f7f7f4;            /* Warm architectural alabaster */
-  --bg-surface: #efefe9;         /* Quiet stone section break */
+  --bg-page: #f5f5f1;
+  --bg-surface: #ecece6;
   --bg-elevated: #ffffff;
   --bg-disc: #141617;
-  --bg-elevated-2: #e9e9e2;
-  --bg-header: rgba(247, 247, 244, 0.96);
+  --bg-elevated-2: #e7e7df;
+  --bg-header: rgba(245, 245, 241, 0.96);
   --bg-hero: #000000;
 
   --glass-bg: #ffffff;
   --glass-bg-strong: rgba(255, 255, 255, 0.98);
-  --glass-pill: rgba(17, 19, 18, 0.045);
-  --glass-pill-hover: rgba(17, 19, 18, 0.09);
-  --glass-border: #e4e4dc;
-  --glass-border-strong: #cfcfc5;
-  --glass-highlight: rgba(255, 255, 255, 0.9);
-  --glass-inner-glow: transparent;
-  --spot-color: rgba(22, 163, 74, 0.06);
+  --glass-pill: rgba(17, 19, 18, 0.042);
+  --glass-pill-hover: rgba(17, 19, 18, 0.085);
+  --glass-border: #e1e1d8;
+  --glass-border-strong: #c9c9be;
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --spot-color: rgba(22, 101, 52, 0.055);
 
-  --waterline-bg: rgba(240, 244, 238, 0.98);
-  --waterline-border: #deded5;
+  /* Tactile raised claymorphism adapted for warm daylight */
+  --clay-active-bg: linear-gradient(180deg, #1d7a40 0%, #14532d 100%);
+  --clay-active-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -2px 3px rgba(6, 28, 15, 0.35),
+    0 6px 16px -6px rgba(22, 101, 52, 0.42),
+    0 2px 5px rgba(17, 19, 18, 0.14);
+  --clay-active-press:
+    inset 0 2px 4px rgba(6, 28, 15, 0.4),
+    0 1px 3px rgba(17, 19, 18, 0.12);
+  --clay-chip-rest:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(17, 19, 18, 0.06),
+    0 2px 5px -2px rgba(17, 19, 18, 0.08);
+  --clay-fab-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -2px 4px rgba(6, 28, 15, 0.32),
+    0 14px 28px -10px rgba(17, 19, 18, 0.26),
+    0 6px 16px -6px rgba(22, 101, 52, 0.32);
+
+  --waterline-bg: rgba(236, 242, 234, 0.96);
+  --waterline-border: #dadad0;
   --water-a: rgba(22, 163, 74, 0.24);
   --water-b: rgba(14, 165, 233, 0.2);
   --water-c: rgba(171, 16, 118, 0.18);
 
-  --border-subtle: #e4e4dc;
-  --border-strong: #cfcfc5;
+  --border-subtle: #e0e0d7;
+  --border-strong: #c8c8bc;
+  --border-hover: rgba(22, 101, 52, 0.42);
   --text-primary: #111312;
   --text-secondary: #2e3230;
   --text-muted: #5d6360;
 
-  --accent-primary: #166534;     /* Crisp botanical emerald in daylight */
+  --accent-primary: #166534;
   --accent-primary-ink: #ffffff;
   --accent-primary-hover: #14532d;
+  --accent-primary-soft: rgba(22, 101, 52, 0.1);
   --accent-magenta: #ab1076;
   --accent-magenta-bright: #b8147e;
   --accent-magenta-text: #940d66;
@@ -110,8 +166,10 @@
   --shimmer-a: #e8e8e1;
   --shimmer-b: #f4f4ef;
   --focus-ring: #166534;
-  --shadow-card: 0 12px 32px -24px rgba(17, 19, 18, 0.14);
-  --shadow-pop: 0 24px 60px -20px rgba(17, 19, 18, 0.2);
+  --focus-halo: 0 0 0 3px rgba(22, 101, 52, 0.18);
+  --shadow-card: 0 6px 20px -14px rgba(17, 19, 18, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-card-hover: 0 20px 40px -20px rgba(17, 19, 18, 0.2), 0 0 0 1px rgba(22, 101, 52, 0.25), inset 0 1px 0 rgba(255, 255, 255, 1);
+  --shadow-pop: 0 24px 60px -18px rgba(17, 19, 18, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   color-scheme: light;
 }
 
@@ -129,7 +187,6 @@ html[lang="ml"] h4 {
   font-family: var(--font-baloo-chettan-2), var(--font-noto-sans-malayalam), system-ui, sans-serif;
 }
 
-/* Clean fluid type scale */
 html {
   font-size: clamp(14.5px, 0.12vw + 14.2px, 17px);
   scroll-behavior: smooth;
@@ -150,7 +207,7 @@ h1, h2, h3, h4 {
   font-family: var(--font-heading);
 }
 
-/* Balanced edge-to-edge fluid container — eliminates excess side margins on laptops & desktops */
+/* Balanced edge-to-edge fluid container */
 .mfh-container {
   width: 100%;
   max-width: 1920px;
@@ -164,7 +221,6 @@ h1, h2, h3, h4 {
   }
 }
 
-/* Calm surface canvas — replaces loud rainbow gradients */
 .mfh-ambient-canvas {
   position: relative;
   background-color: var(--bg-page);
@@ -180,51 +236,416 @@ h1, h2, h3, h4 {
   background-size: 18px 18px;
 }
 
+/* ── Glass Surfaces (restrained, floating chrome only) ── */
 .mfh-glass {
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
 }
 
-/* Crisp flat editorial card */
 .mfh-glass-card {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-card);
 }
 
-/* High-opacity solid surface for header dropdowns, drawers & modals */
 .mfh-glass-strong {
   background: var(--glass-bg-strong);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
   border: 1px solid var(--glass-border-strong);
   box-shadow: var(--shadow-pop);
 }
 
+/* ── Selective Claymorphic Pill / Control Surfaces ── */
 .mfh-glass-pill {
   background: var(--glass-pill);
   border: 1px solid var(--glass-border);
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms ease;
+  box-shadow: var(--clay-chip-rest);
+  transition:
+    transform var(--dur-btn) var(--ease-out-quint),
+    background-color var(--dur-btn) var(--ease-out-quint),
+    border-color var(--dur-btn) var(--ease-out-quint),
+    color var(--dur-btn) var(--ease-out-quint),
+    box-shadow var(--dur-btn) var(--ease-out-quint);
 }
 
-.mfh-glass-pill:hover {
-  background: var(--glass-pill-hover);
-  border-color: var(--glass-border-strong);
-}
-
-/* Quiet editorial primary pill button */
-.mfh-pill-primary {
-  background-color: var(--accent-primary);
+.mfh-clay-active {
+  background: var(--clay-active-bg);
   color: var(--accent-primary-ink);
-  transition: background-color 160ms ease, transform 140ms ease;
+  border-color: transparent;
+  box-shadow: var(--clay-active-shadow);
+  transition:
+    transform var(--dur-btn) var(--ease-out-quint),
+    box-shadow var(--dur-btn) var(--ease-out-quint),
+    filter var(--dur-btn) var(--ease-out-quint);
 }
 
-.mfh-pill-primary:hover {
-  background-color: var(--accent-primary-hover);
+.mfh-clay-active:active {
+  transform: translateY(1px) scale(0.965);
+  box-shadow: var(--clay-active-press);
+}
+
+/* ── Layered Product & Interactive Card Elevation System ── */
+/* Uses ::after opacity fade for zero box-shadow repaint jank on mobile GPUs */
+.mfh-card-lift {
+  position: relative;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--dur-card) var(--ease-out-quint),
+    border-color var(--dur-card) var(--ease-out-quint),
+    background-color var(--dur-card) var(--ease-out-quint);
+  will-change: transform;
+}
+
+.mfh-card-lift::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: var(--shadow-card-hover);
+  transition: opacity var(--dur-card) var(--ease-out-quint);
+  z-index: 2;
+}
+
+/* Coordinated independent inner layers */
+.mfh-card-media {
+  transition:
+    transform 420ms var(--ease-out-quint),
+    filter 320ms var(--ease-out-quint);
+}
+
+.mfh-card-badge {
+  transition:
+    transform var(--dur-card) var(--ease-out-quint),
+    background-color var(--dur-micro) var(--ease-out-quint),
+    border-color var(--dur-micro) var(--ease-out-quint);
+}
+
+.mfh-card-title {
+  transition:
+    transform var(--dur-card) var(--ease-out-quint),
+    color var(--dur-micro) var(--ease-out-quint);
+}
+
+.mfh-card-price {
+  transition:
+    transform var(--dur-card) var(--ease-out-quint),
+    color var(--dur-micro) var(--ease-out-quint);
+}
+
+.mfh-card-hint {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--dur-micro) var(--ease-out-quint),
+    transform var(--dur-card) var(--ease-out-quint);
+}
+
+.mfh-card-cta {
+  transition:
+    transform var(--dur-btn) var(--ease-out-quint),
+    background-color var(--dur-btn) var(--ease-out-quint),
+    border-color var(--dur-btn) var(--ease-out-quint),
+    color var(--dur-btn) var(--ease-out-quint),
+    box-shadow var(--dur-btn) var(--ease-out-quint);
+}
+
+.mfh-card-sheen {
+  opacity: 0;
+  transform: translateX(-60%);
+  transition:
+    opacity 280ms var(--ease-out-quint),
+    transform 520ms var(--ease-out-quint);
+}
+
+/* Subtle category / info tile elevation */
+.mfh-tile-lift {
+  position: relative;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--dur-card) var(--ease-out-quint),
+    border-color var(--dur-card) var(--ease-out-quint);
+}
+
+.mfh-tile-lift::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: var(--shadow-card-hover);
+  transition: opacity var(--dur-card) var(--ease-out-quint);
+}
+
+.mfh-tile-count {
+  transition:
+    transform var(--dur-card) var(--ease-out-quint),
+    color var(--dur-micro) var(--ease-out-quint);
+}
+
+.mfh-tile-icon {
+  transition:
+    transform var(--dur-card) var(--ease-spring-soft),
+    border-color var(--dur-micro) var(--ease-out-quint),
+    background-color var(--dur-micro) var(--ease-out-quint);
+}
+
+/* ── Unified Tactile Button Interaction System ── */
+.mfh-btn {
+  transition:
+    transform var(--dur-btn) var(--ease-out-quint),
+    background-color var(--dur-btn) var(--ease-out-quint),
+    border-color var(--dur-btn) var(--ease-out-quint),
+    color var(--dur-btn) var(--ease-out-quint),
+    box-shadow var(--dur-btn) var(--ease-out-quint);
+}
+
+.mfh-btn:active {
+  transform: translateY(1px) scale(0.968);
+  transition-duration: 90ms;
+  transition-timing-function: var(--ease-press);
+}
+
+.mfh-btn:disabled,
+.mfh-btn[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+  transform: none;
+}
+
+/* Primary tactile clay-kissed pill */
+.mfh-pill-primary {
+  background: var(--clay-active-bg);
+  color: var(--accent-primary-ink);
+  box-shadow: var(--clay-active-shadow);
+  transition:
+    transform var(--dur-btn) var(--ease-out-quint),
+    filter var(--dur-btn) var(--ease-out-quint),
+    box-shadow var(--dur-btn) var(--ease-out-quint);
 }
 
 .mfh-pill-primary:active {
-  transform: scale(0.97);
+  transform: translateY(1.5px) scale(0.972);
+  box-shadow: var(--clay-active-press);
+  transition-duration: 85ms;
+}
+
+.mfh-pill-primary:disabled,
+.mfh-pill-primary[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* Secondary frosted tactile outline pill */
+.mfh-btn-outline {
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-primary);
+  transition:
+    transform var(--dur-btn) var(--ease-out-quint),
+    background-color var(--dur-btn) var(--ease-out-quint),
+    border-color var(--dur-btn) var(--ease-out-quint),
+    color var(--dur-btn) var(--ease-out-quint);
+}
+
+.mfh-btn-outline:active {
+  transform: translateY(1px) scale(0.97);
+  transition-duration: 85ms;
+}
+
+/* Icon circle button */
+.mfh-btn-icon {
+  transition:
+    transform var(--dur-micro) var(--ease-spring-soft),
+    background-color var(--dur-micro) var(--ease-out-quint),
+    border-color var(--dur-micro) var(--ease-out-quint),
+    color var(--dur-micro) var(--ease-out-quint);
+}
+
+.mfh-btn-icon:active {
+  transform: scale(0.91);
+  transition-duration: 75ms;
+}
+
+/* Floating action pill (mobile WhatsApp & Bag bar) */
+.mfh-btn-fab {
+  box-shadow: var(--clay-fab-shadow);
+  transition:
+    transform var(--dur-btn) var(--ease-out-quint),
+    filter var(--dur-btn) var(--ease-out-quint);
+}
+
+.mfh-btn-fab:active {
+  transform: translateY(1.5px) scale(0.96);
+  transition-duration: 85ms;
+}
+
+/* Meaningful icon micro-motion classes */
+.mfh-icon-arrow,
+.mfh-icon-wa,
+.mfh-icon-bag {
+  transition: transform var(--dur-btn) var(--ease-spring-soft);
+}
+
+/* Tactile form field transitions */
+.mfh-field {
+  transition:
+    border-color var(--dur-micro) var(--ease-out-quint),
+    background-color var(--dur-micro) var(--ease-out-quint),
+    box-shadow var(--dur-micro) var(--ease-out-quint);
+}
+
+.mfh-field:focus {
+  border-color: var(--accent-primary);
+  box-shadow: var(--focus-halo);
+  outline: none;
+}
+
+/* Fine-pointer hover states ONLY (zero stuck hover states on touchscreens!) */
+@media (hover: hover) and (pointer: fine) {
+  .mfh-glass-pill:hover {
+    background: var(--glass-pill-hover);
+    border-color: var(--glass-border-strong);
+    transform: translateY(-1px);
+  }
+
+  .mfh-pill-primary:hover {
+    transform: translateY(-1.5px);
+    filter: brightness(1.06);
+  }
+
+  .mfh-pill-primary:hover .mfh-icon-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .mfh-pill-primary:hover .mfh-icon-wa {
+    transform: rotate(-8deg) scale(1.08);
+  }
+
+  .mfh-btn-outline:hover {
+    border-color: var(--accent-primary);
+    background: var(--accent-primary-soft);
+    color: var(--accent-green-text);
+    transform: translateY(-1.5px);
+  }
+
+  .mfh-btn-outline:hover .mfh-icon-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .mfh-btn-outline:hover .mfh-icon-wa {
+    transform: rotate(-8deg) scale(1.08);
+  }
+
+  .mfh-btn-icon:hover {
+    transform: scale(1.07);
+    border-color: var(--accent-primary);
+  }
+
+  .mfh-btn-bag:hover .mfh-icon-bag {
+    transform: rotate(-6deg) translateY(-1px);
+  }
+
+  .mfh-btn-wa:hover .mfh-icon-wa {
+    transform: rotate(-10deg) scale(1.1);
+  }
+
+  .mfh-btn-fab:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+
+  .mfh-clay-active:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+
+  /* Layered Product Card Hover */
+  .mfh-card-lift:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-hover);
+    background-color: var(--bg-elevated-2);
+  }
+
+  .mfh-card-lift:hover::after {
+    opacity: 1;
+  }
+
+  .mfh-card-lift:hover .mfh-card-media {
+    transform: scale(1.055);
+    filter: saturate(1.06) brightness(1.03);
+  }
+
+  .mfh-card-lift:hover .mfh-card-badge {
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.34);
+  }
+
+  .mfh-card-lift:hover .mfh-card-title {
+    transform: translateX(2px);
+    color: var(--accent-green-text);
+  }
+
+  .mfh-card-lift:hover .mfh-card-price {
+    color: var(--accent-green-text);
+  }
+
+  .mfh-card-lift:hover .mfh-card-hint {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mfh-card-lift:hover .mfh-card-sheen {
+    opacity: 1;
+    transform: translateX(120%);
+  }
+
+  .mfh-card-lift:hover .mfh-card-cta {
+    border-color: var(--accent-primary);
+    background-color: var(--accent-primary-soft);
+    color: var(--accent-green-text);
+  }
+
+  .mfh-card-cta:hover {
+    background-color: var(--accent-primary) !important;
+    color: var(--accent-primary-ink) !important;
+    border-color: var(--accent-primary) !important;
+    transform: translateY(-1px);
+  }
+
+  /* Category / Guide / Rating Tile Lift */
+  .mfh-tile-lift:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+  }
+
+  .mfh-tile-lift:hover::after {
+    opacity: 1;
+  }
+
+  .mfh-tile-lift:hover .mfh-card-media {
+    transform: scale(1.06);
+  }
+
+  .mfh-tile-lift:hover .mfh-card-title {
+    transform: translateX(2px);
+    color: #ffffff;
+  }
+
+  .mfh-tile-lift:hover .mfh-tile-count {
+    transform: translateX(-2px);
+    color: var(--accent-primary);
+  }
+
+  .mfh-tile-lift:hover .mfh-tile-icon {
+    transform: scale(1.08) rotate(-4deg);
+    border-color: var(--accent-primary);
+    background-color: var(--accent-primary-soft);
+  }
 }
 
 /* Editorial mono index eyebrow */
@@ -237,32 +658,16 @@ h1, h2, h3, h4 {
   color: var(--text-muted);
 }
 
-/* Pointer-tracking spotlight (whisper-subtle, zero re-renders) */
-.mfh-spotlight {
-  position: relative;
-  overflow: hidden;
-  --spot-x: 50%;
-  --spot-y: 0%;
-  --spot-opacity: 0;
+/* Subtle pulsing ring for newly updated bag count */
+@keyframes mfh-bag-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.14) rotate(-4deg); }
+  70% { transform: scale(0.96) rotate(2deg); }
+  100% { transform: scale(1) rotate(0); }
 }
 
-.mfh-spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: var(--spot-opacity);
-  transition: opacity 260ms ease;
-  background: radial-gradient(
-    380px circle at var(--spot-x) var(--spot-y),
-    var(--spot-color),
-    transparent 62%
-  );
-}
-
-.mfh-spotlight:hover::before {
-  --spot-opacity: 1;
+.mfh-bag-pulse {
+  animation: mfh-bag-pop 420ms var(--ease-spring-soft);
 }
 
 /* ── Delicate Swimming Fish Scroll Bar Animations ── */
@@ -314,23 +719,6 @@ h1, h2, h3, h4 {
   animation: mfh-trail-bob 1.3s ease-in-out infinite;
 }
 
-/* Tactile button transition */
-.mfh-btn {
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 160ms ease,
-              border-color 160ms ease,
-              color 160ms ease;
-}
-
-.mfh-btn:active {
-  transform: scale(0.97);
-}
-
-/* Clean quiet card frame for Vendor Catalogue pass */
-.mfh-triad-border {
-  background: linear-gradient(120deg, rgba(155, 225, 93, 0.45), rgba(217, 38, 148, 0.4), rgba(79, 100, 255, 0.35));
-}
-
 /* Accessible focus outlines */
 a:focus-visible,
 button:focus-visible,
@@ -360,6 +748,7 @@ textarea:focus-visible {
   animation: mfh-shimmer 1.8s ease-in-out infinite;
 }
 
+/* Respect Reduced Motion strictly */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -369,8 +758,17 @@ textarea:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .mfh-spotlight::before {
-    display: none;
+  .mfh-card-lift:hover,
+  .mfh-tile-lift:hover,
+  .mfh-pill-primary:hover,
+  .mfh-btn-outline:hover,
+  .mfh-glass-pill:hover,
+  .mfh-btn-icon:hover,
+  .mfh-btn-fab:hover {
+    transform: none !important;
+  }
+  .mfh-card-sheen {
+    display: none !important;
   }
   .mfh-img-bg {
     animation: none;

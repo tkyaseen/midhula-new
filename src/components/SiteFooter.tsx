@@ -47,9 +47,9 @@ export function SiteFooter() {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="mfh-btn mt-5 inline-flex h-10.5 items-center gap-2 rounded-full bg-[#9be15d] px-5 text-[13.5px] font-semibold text-[#091107] hover:bg-[#aee878]"
+              className="mfh-pill-primary mfh-btn-wa mt-5 inline-flex h-10.5 items-center gap-2 rounded-full px-5 text-[13.5px] font-semibold"
             >
-              <MessageCircle className="h-4 w-4" />
+              <MessageCircle className="mfh-icon-wa h-4 w-4" />
               <span>{FARM_DATA.visitSection.whatsappCta[lang]}</span>
             </a>
           </div>

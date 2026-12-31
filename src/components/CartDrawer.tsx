@@ -236,7 +236,7 @@ export function CartDrawer() {
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder={lang === "ml" ? "നിങ്ങളുടെ പേര്" : "Your name"}
-                      className="h-10 w-full rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+                      className="mfh-field h-10 w-full rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
                     />
                     <input
                       type="text"
@@ -247,7 +247,7 @@ export function CartDrawer() {
                           ? "സ്ഥലം / പിൻ കോഡ്"
                           : "City or PIN code"
                       }
-                      className="h-10 w-full rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+                      className="mfh-field h-10 w-full rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
                     />
                   </div>
                 </div>
@@ -289,9 +289,9 @@ export function CartDrawer() {
                   href={orderHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mfh-pill-primary mt-3.5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-4 text-[14px] font-semibold"
+                  className="mfh-pill-primary mfh-btn-wa mt-3.5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-4 text-[14px] font-semibold"
                 >
-                  <MessageCircle className="h-5 w-5 shrink-0" />
+                  <MessageCircle className="mfh-icon-wa h-5 w-5 shrink-0" />
                   <span>
                     {lang === "ml"
                       ? `ബാഗിലുള്ളതെല്ലാം വാട്സാപ്പിൽ (${totalUnits})`
@@ -302,7 +302,7 @@ export function CartDrawer() {
                 <button
                   type="button"
                   onClick={clearCart}
-                  className="mt-2.5 w-full cursor-pointer py-1 text-center text-[12px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  className="mfh-btn mt-2.5 w-full cursor-pointer py-1 text-center text-[12px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 >
                   {lang === "ml" ? "ബാഗ് കാലിയാക്കുക" : "Clear packing bag"}
                 </button>
