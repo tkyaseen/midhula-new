@@ -223,7 +223,7 @@ export function HomeShowcase() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="#sec-varieties"
-                className="mfh-pill-primary inline-flex h-12 items-center gap-2 rounded-full px-6 text-[14.5px] font-semibold"
+                className="mfh-pill-on-dark inline-flex h-12 items-center gap-2 rounded-full px-6 text-[14.5px] font-semibold"
               >
                 <span>{lang === "ml" ? "ഇനങ്ങൾ കാണൂ" : "Explore varieties"}</span>
                 <ArrowUpRight className="mfh-icon-arrow h-4 w-4" />
@@ -233,31 +233,31 @@ export function HomeShowcase() {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mfh-btn-outline mfh-btn-wa inline-flex h-12 items-center gap-2 rounded-full border-white/24 px-5.5 text-[14.5px] font-medium text-[#efefe9] hover:border-[#9be15d]/60 hover:bg-white/[0.06] hover:text-[#efefe9]"
+                className="mfh-hero-wa mfh-btn-wa inline-flex h-12 items-center gap-2 rounded-full px-5.5 text-[14.5px] font-semibold"
               >
-                <MessageCircle className="mfh-icon-wa h-4 w-4" />
+                <MessageCircle className="mfh-icon-wa h-4.5 w-4.5 text-[#4ade80]" />
                 <span>{lang === "ml" ? "വാട്സാപ്പിൽ ചോദിക്കൂ" : "Ask on WhatsApp"}</span>
               </a>
             </div>
           </motion.div>
 
           {/* Bottom quiet editorial index bar */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pb-14 pt-4 text-[12px] text-[#9aa09a] md:pb-0">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pb-20 pt-4 text-[12px] text-[#a6aba5] md:pb-0">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono tabular-nums">
-              <span>{totalCount} varieties</span>
+              <span>{lang === "ml" ? `${totalCount} ഇനങ്ങൾ` : `${totalCount} varieties`}</span>
               <span className="hidden text-white/25 sm:inline">/</span>
-              <span>From ₹10</span>
+              <span>{lang === "ml" ? "₹10 മുതൽ" : "From ₹10"}</span>
               <span className="hidden text-white/25 sm:inline">/</span>
-              <span>{photoCount} real photos</span>
+              <span>{lang === "ml" ? `${photoCount} ഫോട്ടോകൾ` : `${photoCount} real photos`}</span>
               <span className="hidden text-white/25 sm:inline">/</span>
-              <span>All-India courier</span>
+              <span>{lang === "ml" ? "ഇന്ത്യയിലുടനീളം കൊറിയർ" : "All-India courier"}</span>
             </div>
 
             <a
               href="#sec-varieties"
               className="hidden items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#b4b8b2] transition-colors hover:text-[#9be15d] sm:inline-flex"
             >
-              <span>Scroll</span>
+              <span>{lang === "ml" ? "താഴേക്ക്" : "Scroll"}</span>
               <ArrowDown className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -433,7 +433,7 @@ export function HomeShowcase() {
                   : `Browse Midhula’s WhatsApp Business selection (${VENDOR_CATALOG_COUNT} listed lines). Tap anywhere to ask about current availability on WhatsApp.`}
               </p>
 
-              <span className="mfh-pill-primary mt-6 inline-flex h-11.5 items-center gap-2 rounded-full px-5.5 text-[14px] font-semibold">
+              <span className="mfh-pill-on-dark mt-6 inline-flex h-11.5 items-center gap-2 rounded-full px-5.5 text-[14px] font-semibold">
                 <MessageCircle className="mfh-icon-wa h-4 w-4" />
                 <span>{FARM_DATA.vendorCatalog.cta[lang]}</span>
                 <ArrowUpRight className="mfh-icon-arrow h-4 w-4" />

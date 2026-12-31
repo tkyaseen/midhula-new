@@ -593,6 +593,84 @@ h1, h2, h3, h4 {
     border-color: var(--accent-primary);
     background-color: var(--accent-primary-soft);
   }
+
+  .mfh-pill-on-dark:hover {
+    transform: translateY(-2px);
+    opacity: 0.94;
+  }
+
+  .mfh-pill-on-dark:hover .mfh-icon-arrow,
+  .mfh-pill-on-dark:hover .mfh-icon-wa {
+    transform: translateX(3px);
+  }
+
+  .mfh-hero-wa:hover {
+    transform: translateY(-2px);
+    background: rgba(22, 163, 74, 0.48);
+    border-color: #86efac;
+  }
+
+  .mfh-hero-wa:hover .mfh-icon-wa {
+    transform: translateX(3px);
+  }
+
+  .mfh-btn-outline-on-dark:hover {
+    transform: translateY(-2px);
+    border-color: #9be15d;
+    background: rgba(155, 225, 93, 0.14);
+    color: #9be15d;
+  }
+
+  .mfh-btn-outline-on-dark:hover .mfh-icon-arrow,
+  .mfh-btn-outline-on-dark:hover .mfh-icon-wa {
+    transform: translateX(3px);
+  }
+}
+
+/* Always-dark surface primitives (hero, vendor banner, gallery lightbox, footer) */
+.mfh-lightbox-panel {
+  background: #101213;
+  color: #efefe9;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--shadow-pop);
+}
+
+.mfh-pill-on-dark {
+  background: linear-gradient(180deg, #aef072 0%, #8cd44d 100%);
+  color: #091107;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -2px 3px rgba(9, 28, 4, 0.24),
+    0 6px 18px -6px rgba(155, 225, 93, 0.42),
+    0 2px 6px rgba(0, 0, 0, 0.42);
+  transition:
+    transform var(--dur-hover) var(--ease-ui),
+    opacity var(--dur-hover) var(--ease-ui);
+}
+
+.mfh-hero-wa {
+  background: rgba(21, 128, 61, 0.34);
+  border: 1px solid rgba(74, 222, 128, 0.72);
+  color: #f4fbf6;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 18px -8px rgba(34, 197, 94, 0.45);
+  transition:
+    transform var(--dur-hover) var(--ease-ui),
+    background-color var(--dur-hover) var(--ease-ui),
+    border-color var(--dur-hover) var(--ease-ui),
+    color var(--dur-hover) var(--ease-ui);
+}
+
+.mfh-btn-outline-on-dark {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #f5f5f1;
+  transition:
+    transform var(--dur-hover) var(--ease-ui),
+    background-color var(--dur-hover) var(--ease-ui),
+    border-color var(--dur-hover) var(--ease-ui),
+    color var(--dur-hover) var(--ease-ui);
 }
 
 /* Active press rules follow :hover (LVHA order) so press scale(.97) always wins on fine pointers and touch */
@@ -600,7 +678,10 @@ h1, h2, h3, h4 {
 .mfh-chip:active,
 .mfh-btn:active,
 .mfh-pill-primary:active,
+.mfh-pill-on-dark:active,
+.mfh-hero-wa:active,
 .mfh-btn-outline:active,
+.mfh-btn-outline-on-dark:active,
 .mfh-btn-icon:active,
 .mfh-btn-fab:active,
 .mfh-clay-active:active {
@@ -692,9 +773,15 @@ textarea:focus-visible {
   .mfh-tile-lift:hover,
   .mfh-pill-primary:hover,
   .mfh-pill-primary:active,
+  .mfh-pill-on-dark:hover,
+  .mfh-pill-on-dark:active,
+  .mfh-hero-wa:hover,
+  .mfh-hero-wa:active,
   .mfh-btn:active,
   .mfh-btn-outline:hover,
   .mfh-btn-outline:active,
+  .mfh-btn-outline-on-dark:hover,
+  .mfh-btn-outline-on-dark:active,
   .mfh-glass-pill:hover,
   .mfh-glass-pill:active,
   .mfh-chip:hover,
@@ -722,8 +809,13 @@ textarea:focus-visible {
   .mfh-tile-lift:hover .mfh-tile-icon,
   .mfh-pill-primary:hover .mfh-icon-arrow,
   .mfh-pill-primary:hover .mfh-icon-wa,
+  .mfh-pill-on-dark:hover .mfh-icon-arrow,
+  .mfh-pill-on-dark:hover .mfh-icon-wa,
+  .mfh-hero-wa:hover .mfh-icon-wa,
   .mfh-btn-outline:hover .mfh-icon-arrow,
   .mfh-btn-outline:hover .mfh-icon-wa,
+  .mfh-btn-outline-on-dark:hover .mfh-icon-arrow,
+  .mfh-btn-outline-on-dark:hover .mfh-icon-wa,
   .mfh-btn-wa:hover .mfh-icon-wa,
   .mfh-btn-bag:hover .mfh-icon-bag {
     transform: none !important;

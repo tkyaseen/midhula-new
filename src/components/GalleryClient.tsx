@@ -155,7 +155,7 @@ export function GalleryClient() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 6 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="mfh-glass-strong relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-[20px] border border-white/16 bg-[#101213] text-[#efefe9] shadow-2xl"
+              className="mfh-lightbox-panel relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-[20px]"
             >
               <button
                 type="button"
@@ -201,7 +201,7 @@ export function GalleryClient() {
 
               <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
                 <div>
-                  <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold">
+                  <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold text-[#efefe9]">
                     {activeItem.name}
                   </h2>
                   <p className="font-mono text-[13px] tabular-nums text-[#b9b6b8]">
@@ -218,7 +218,7 @@ export function GalleryClient() {
                       setActiveIndex(null);
                       setCartOpen(true);
                     }}
-                    className="mfh-pill-primary mfh-btn-bag inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-4.5 text-[13px] font-semibold"
+                    className="mfh-pill-on-dark mfh-btn-bag inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-4.5 text-[13px] font-semibold"
                   >
                     <FishBagIcon className="mfh-icon-bag h-4.5 w-4.5" />
                     <span>{lang === "ml" ? "ബാഗിൽ ചേർക്കൂ" : "Add to bag"}</span>
@@ -227,9 +227,9 @@ export function GalleryClient() {
                     href={buildFishWhatsAppUrl(activeItem.name, activeItem.price)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mfh-btn-outline mfh-btn-wa inline-flex h-10 items-center gap-1.5 rounded-full border-white/25 px-4 text-[13px] font-medium text-[#efefe9]"
+                    className="mfh-btn-outline-on-dark mfh-btn-wa inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium"
                   >
-                    <MessageCircle className="mfh-icon-wa h-4 w-4" />
+                    <MessageCircle className="mfh-icon-wa h-4 w-4 text-[#9be15d]" />
                     <span>{FARM_DATA.nav.whatsapp[lang]}</span>
                   </a>
                 </div>
