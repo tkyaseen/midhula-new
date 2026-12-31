@@ -57,10 +57,10 @@ export function JourneyClient() {
             {FARM_DATA.journey.steps.map((step, idx) => (
               <motion.article
                 key={step.id}
-                initial={reducedMotion ? false : { opacity: 0, y: 26 }}
+                initial={reducedMotion ? false : { opacity: 1, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                 className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-12"
               >
                 <div

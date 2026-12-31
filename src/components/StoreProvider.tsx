@@ -97,6 +97,7 @@ interface StoreContextValue {
   totalUnits: number;
   subtotal: number;
   unpricedOrRangeCount: number;
+  missingUnitCount: number;
   getQty: (id: string) => number;
   addToCart: (id: string, delta?: number) => void;
   setQty: (id: string, qty: number) => void;
@@ -208,6 +209,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       totalUnits: summary.totalUnits,
       subtotal: summary.subtotal,
       unpricedOrRangeCount: summary.unpricedOrRangeCount,
+      missingUnitCount: summary.missingUnitCount,
       getQty,
       addToCart,
       setQty,

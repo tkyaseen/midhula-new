@@ -68,7 +68,7 @@ export function GalleryClient() {
         <p className="mt-2 max-w-2xl text-[15px] text-[var(--text-muted)]">
           {lang === "ml"
             ? "മിഥുല ഫാം ഹട്ടിന്റെ ഔദ്യോഗിക വാട്സാപ്പ് കാറ്റലോഗിലെ യഥാർത്ഥ ചിത്രങ്ങൾ. ഏതെങ്കിലും ചിത്രത്തിൽ ക്ലിക്ക് ചെയ്ത് വലുതായി കാണാം."
-            : "Real photographs from Midhula Farm Hut’s official WhatsApp Business catalogue — zero stock or AI fish. Tap any photo for the full lightbox."}
+            : "Real daylight photographs from Midhula Farm Hut’s official farm archive — no photo filters, no stock fish. Tap any photo for the lightbox."}
         </p>
 
         {/* Filter chips */}
@@ -107,7 +107,7 @@ export function GalleryClient() {
               transition={{ duration: 0.22 }}
               onClick={() => setActiveIndex(idx)}
               aria-label={`Open ${item.name}`}
-              className="mfh-img-bg group relative aspect-square cursor-pointer overflow-hidden rounded-[10px] border border-[var(--border-subtle)] text-left transition-all hover:border-[var(--accent-magenta-bright)]"
+              className="mfh-img-bg group relative aspect-square cursor-pointer overflow-hidden rounded-[14px] border border-[var(--border-subtle)] text-left transition-all hover:border-[var(--accent-primary)]"
             >
               <Image
                 src={item.image!}
@@ -120,7 +120,7 @@ export function GalleryClient() {
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent px-2.5 pb-2 pt-8 text-[#f2f0f1] opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
                 <p className="truncate text-[12px] font-semibold">{item.name}</p>
                 {item.price && (
-                  <p className="text-[11px] font-medium tabular-nums text-white/80">
+                  <p className="font-mono text-[11px] font-medium tabular-nums text-white/80">
                     {item.price}
                   </p>
                 )}
@@ -153,13 +153,13 @@ export function GalleryClient() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
               transition={{ type: "spring", stiffness: 400, damping: 32 }}
-              className="relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-[14px] border border-white/15 bg-[#121113] text-[#f2f0f1] shadow-2xl"
+              className="relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-[18px] border border-white/15 bg-[#101213] text-[#efefe9] shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setActiveIndex(null)}
                 aria-label="Close lightbox"
-                className="absolute right-3 top-3 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-black/70 text-white hover:bg-black"
+                className="absolute right-3 top-3 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/70 text-white hover:bg-black"
               >
                 <X className="h-4.5 w-4.5" />
               </button>
@@ -181,7 +181,7 @@ export function GalleryClient() {
                     )
                   }
                   aria-label="Previous photo"
-                  className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/65 text-white hover:bg-black"
+                  className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/65 text-white hover:bg-black"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -191,7 +191,7 @@ export function GalleryClient() {
                     setActiveIndex((activeIndex + 1) % photoItems.length)
                   }
                   aria-label="Next photo"
-                  className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/65 text-white hover:bg-black"
+                  className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/65 text-white hover:bg-black"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
@@ -202,7 +202,7 @@ export function GalleryClient() {
                   <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold">
                     {activeItem.name}
                   </h2>
-                  <p className="text-[13.5px] tabular-nums text-[#b9b6b8]">
+                  <p className="font-mono text-[13px] tabular-nums text-[#b9b6b8]">
                     {activeItem.price ?? FARM_DATA.fishSection.askPriceText[lang]}{" "}
                     · {activeIndex + 1} / {photoItems.length}
                   </p>
@@ -216,7 +216,7 @@ export function GalleryClient() {
                       setActiveIndex(null);
                       setCartOpen(true);
                     }}
-                    className="mfh-btn inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[7px] bg-[#ab1076] px-4 text-[13px] font-semibold text-white"
+                    className="mfh-btn inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-[#9be15d] px-4.5 text-[13px] font-semibold text-[#091107] hover:bg-[#aee878]"
                   >
                     <FishBagIcon className="h-4.5 w-4.5" />
                     <span>{lang === "ml" ? "ബാഗിൽ ചേർക്കൂ" : "Add to bag"}</span>
@@ -225,7 +225,7 @@ export function GalleryClient() {
                     href={buildFishWhatsAppUrl(activeItem.name, activeItem.price)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mfh-btn inline-flex h-10 items-center gap-1.5 rounded-[7px] bg-[#0b7a0e] px-4 text-[13px] font-semibold text-white"
+                    className="mfh-btn inline-flex h-10 items-center gap-1.5 rounded-full border border-white/25 px-4 text-[13px] font-medium text-[#efefe9] hover:border-[#9be15d] hover:text-[#9be15d]"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>{FARM_DATA.nav.whatsapp[lang]}</span>

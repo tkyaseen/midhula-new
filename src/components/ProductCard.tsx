@@ -8,6 +8,7 @@ import {
   type FishItem,
   buildFishWhatsAppUrl,
 } from "@/data/farmData";
+import { hasMissingPriceUnit } from "@/lib/cartUtils";
 import { FishBagIcon, WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
 import { useStore } from "./StoreProvider";
 
@@ -20,6 +21,7 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
   const { lang, getQty, addToCart, setQty, setQuickViewItem } = useStore();
   const qty = getQty(item.id);
   const cat = FARM_DATA.categories.find((c) => c.id === item.category);
+  const unitPending = hasMissingPriceUnit(item.price);
 
   return (
     <motion.article
@@ -49,7 +51,7 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             />
             {item.inVendorCatalog && (
-              <span className="absolute left-2.5 top-2.5 rounded-full border border-white/15 bg-black/65 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-[#efefe9] backdrop-blur-sm">
+              <span className="absolute left-2.5 top-2.5 rounded-full border border-white/15 bg-black/70 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-[#efefe9] backdrop-blur-sm">
                 {FARM_DATA.fishSection.vendorBadge[lang]}
               </span>
             )}
@@ -96,9 +98,9 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
           >
             {item.price ?? FARM_DATA.fishSection.askPriceText[lang]}
           </span>
-          {item.catalogNote && (
+          {unitPending && (
             <span className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-              {item.catalogNote[lang]}
+              {lang === "ml" ? "യൂണിറ്റ് വാട്സാപ്പിൽ ഉറപ്പാക്കാം" : "Unit to confirm on WhatsApp"}
             </span>
           )}
         </div>

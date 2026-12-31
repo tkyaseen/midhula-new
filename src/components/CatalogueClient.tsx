@@ -1,6 +1,5 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import {
@@ -23,7 +22,6 @@ import {
   matchesPriceBand,
 } from "@/lib/cartUtils";
 import { ProductCard } from "./ProductCard";
-import { SpotlightCard } from "./SpotlightCard";
 import { useStore } from "./StoreProvider";
 
 type SortMode = "featured" | "price-asc" | "price-desc" | "name-asc";
@@ -35,27 +33,28 @@ const PRICE_BANDS: { id: PriceBand; en: string; ml: string }[] = [
   { id: "over250", en: "₹250+", ml: "₹250+" },
 ];
 
-export function CatalogueClient() {
+export interface CatalogueClientProps {
+  initialCat?: CategoryId | "all";
+  initialBand?: PriceBand;
+  initialQuery?: string;
+  initialCatalogOnly?: boolean;
+}
+
+export function CatalogueClient({
+  initialCat = "all",
+  initialBand = "all",
+  initialQuery = "",
+  initialCatalogOnly = false,
+}: CatalogueClientProps) {
   const { lang } = useStore();
-  const params = useSearchParams();
-
-  const initialCat = params.get("cat") as CategoryId | null;
-  const validInitialCat: CategoryId | "all" =
-    initialCat && FARM_DATA.categories.some((c) => c.id === initialCat)
-      ? initialCat
-      : "all";
-
-  const rawBand = params.get("band") as PriceBand | null;
-  const validInitialBand: PriceBand =
-    rawBand && PRICE_BANDS.some((b) => b.id === rawBand) ? rawBand : "all";
 
   const [selectedCat, setSelectedCat] = useState<CategoryId | "all">(
-    validInitialCat
+    initialCat
   );
-  const [priceBand, setPriceBand] = useState<PriceBand>(validInitialBand);
-  const [query, setQuery] = useState(params.get("q") ?? "");
+  const [priceBand, setPriceBand] = useState<PriceBand>(initialBand);
+  const [query, setQuery] = useState(initialQuery);
   const [photosOnly, setPhotosOnly] = useState(false);
-  const [catalogOnly, setCatalogOnly] = useState(params.get("catalog") === "1");
+  const [catalogOnly, setCatalogOnly] = useState(initialCatalogOnly);
   const [pricedOnly, setPricedOnly] = useState(false);
   const [sortMode, setSortMode] = useState<SortMode>("featured");
 
@@ -81,8 +80,6 @@ export function CatalogueClient() {
       const hay = [
         item.name,
         item.price ?? "",
-        item.catalogNote?.en ?? "",
-        item.catalogNote?.ml ?? "",
         cat?.label.en ?? "",
         cat?.label.ml ?? "",
         ...(cat?.keywords ?? []),
@@ -322,7 +319,7 @@ export function CatalogueClient() {
                   {active && (
                     <motion.span
                       layoutId="catalogue-tab-underline"
-                      className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-t-full bg-[var(--accent-magenta-bright)]"
+                      className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-t-full bg-[var(--accent-primary)]"
                       transition={{ type: "spring", stiffness: 450, damping: 32 }}
                     />
                   )}
@@ -333,7 +330,7 @@ export function CatalogueClient() {
         </div>
 
         {/* Result count */}
-        <p className="mt-4 text-[13px] font-medium tabular-nums text-[var(--text-muted)]">
+        <p className="mt-4 font-mono text-[12.5px] font-medium tabular-nums text-[var(--text-muted)]">
           {FARM_DATA.fishSection.showingLabel[lang]}{" "}
           <strong className="text-[var(--text-primary)]">{filtered.length}</strong>{" "}
           / {FARM_DATA.allItems.length} {FARM_DATA.fishSection.itemsLabel[lang]}
@@ -351,7 +348,7 @@ export function CatalogueClient() {
             <button
               type="button"
               onClick={clearAll}
-              className="mfh-btn mt-5 h-10 cursor-pointer rounded-[10px] bg-[var(--accent-magenta)] px-5 text-[13.5px] font-semibold text-white"
+              className="mfh-pill-primary mt-5 h-10 cursor-pointer rounded-full px-5 text-[13.5px] font-semibold"
             >
               {FARM_DATA.fishSection.clearSearch[lang]}
             </button>
@@ -365,11 +362,8 @@ export function CatalogueClient() {
         )}
 
         {/* Bottom Lead Capture Strip */}
-        <SpotlightCard
-          spotColor="rgba(15, 143, 17, 0.16)"
-          className="mt-10 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8"
-        >
-          <div className="relative z-10 max-w-xl">
+        <div className="mt-10 rounded-[20px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
+          <div className="max-w-xl">
             <h2 className="font-[family-name:var(--font-heading)] text-[clamp(1.3rem,2.4vw,1.85rem)] font-bold leading-tight text-[var(--text-primary)]">
               {lang === "ml"
                 ? "ബൾക്ക് ഓർഡർ, കുഞ്ഞുങ്ങൾ, ഭക്ഷ്യ മത്സ്യം വേണോ?"
@@ -384,13 +378,13 @@ export function CatalogueClient() {
             href={bulkQuoteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mfh-pill-primary relative z-10 mt-4 inline-flex h-11.5 shrink-0 items-center justify-center gap-2 rounded-full px-5 text-[14px] font-semibold sm:mt-0"
+            className="mfh-pill-primary mt-4 inline-flex h-11.5 shrink-0 items-center justify-center gap-2 rounded-full px-5 text-[14px] font-semibold sm:mt-0"
           >
             <MessageCircle className="h-4.5 w-4.5" />
             <span>{lang === "ml" ? "ക്വോട്ട് ചോദിക്കൂ" : "Request custom quote"}</span>
             <ArrowUpRight className="h-4 w-4" />
           </a>
-        </SpotlightCard>
+        </div>
       </div>
     </div>
   );

@@ -14,6 +14,7 @@ import { FishBagIcon, WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
 import {
   buildBulkOrderWhatsAppUrl,
   formatRupees,
+  hasMissingPriceUnit,
   parseSingleUnitPrice,
 } from "@/lib/cartUtils";
 import { useStore } from "./StoreProvider";
@@ -25,6 +26,7 @@ export function CartDrawer() {
     totalUnits,
     subtotal,
     unpricedOrRangeCount,
+    missingUnitCount,
     isCartOpen,
     setCartOpen,
     setQty,
@@ -126,7 +128,7 @@ export function CartDrawer() {
                   <Link
                     href="/catalogue"
                     onClick={() => setCartOpen(false)}
-                    className="mfh-btn mt-5 inline-flex h-10.5 items-center rounded-[11px] bg-[var(--accent-magenta)] px-5 text-[13.5px] font-bold text-white"
+                    className="mfh-pill-primary mt-5 inline-flex h-10.5 items-center rounded-full px-5 text-[13.5px] font-semibold"
                   >
                     {lang === "ml" ? "കാറ്റലോഗ് കാണൂ" : "Browse catalogue"}
                   </Link>
@@ -136,6 +138,7 @@ export function CartDrawer() {
                   <AnimatePresence initial={false}>
                     {cartEntries.map(({ item, qty }) => {
                       const unit = parseSingleUnitPrice(item.price);
+                      const unitPending = hasMissingPriceUnit(item.price);
                       return (
                         <motion.div
                           key={item.id}
@@ -144,9 +147,9 @@ export function CartDrawer() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, x: 40 }}
                           transition={{ duration: 0.18 }}
-                          className="flex gap-3 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3"
+                          className="flex gap-3 rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3"
                         >
-                          <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-[6px] bg-[var(--bg-elevated)]">
+                          <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-[9px] bg-[var(--bg-elevated)]">
                             {item.image ? (
                               <Image
                                 src={item.image}
@@ -177,35 +180,40 @@ export function CartDrawer() {
                               </button>
                             </div>
 
-                            <p className="mt-0.5 text-[12px] tabular-nums text-[var(--text-muted)]">
+                            <p className="mt-0.5 font-mono text-[12px] tabular-nums text-[var(--text-muted)]">
                               {item.price ?? (lang === "ml" ? "വില ചോദിക്കാം" : "Price to confirm")}
+                              {unitPending
+                                ? lang === "ml"
+                                  ? " · യൂണിറ്റ് ഉറപ്പാക്കാം"
+                                  : " · confirm unit"
+                                : ""}
                             </p>
 
                             <div className="mt-2.5 flex items-center justify-between gap-2">
-                              <div className="inline-flex items-center rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-elevated)]">
+                              <div className="inline-flex items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)]">
                                 <button
                                   type="button"
                                   onClick={() => setQty(item.id, qty - 1)}
                                   aria-label={`Decrease quantity of ${item.name}`}
-                                  className="flex h-7 w-7 cursor-pointer items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-elevated-2)]"
+                                  className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[var(--text-primary)] hover:bg-[var(--bg-elevated-2)]"
                                 >
                                   <Minus className="h-3.5 w-3.5" />
                                 </button>
-                                <span className="min-w-7 text-center text-[13px] font-bold tabular-nums">
+                                <span className="min-w-7 text-center font-mono text-[12.5px] font-semibold tabular-nums">
                                   {qty}
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => setQty(item.id, qty + 1)}
                                   aria-label={`Increase quantity of ${item.name}`}
-                                  className="flex h-7 w-7 cursor-pointer items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-elevated-2)]"
+                                  className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[var(--text-primary)] hover:bg-[var(--bg-elevated-2)]"
                                 >
                                   <Plus className="h-3.5 w-3.5" />
                                 </button>
                               </div>
 
                               {unit !== null && (
-                                <span className="text-[13px] font-bold tabular-nums text-[var(--text-primary)]">
+                                <span className="font-mono text-[13px] font-semibold tabular-nums text-[var(--text-primary)]">
                                   {formatRupees(unit * qty)}
                                 </span>
                               )}
@@ -228,7 +236,7 @@ export function CartDrawer() {
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder={lang === "ml" ? "നിങ്ങളുടെ പേര്" : "Your name"}
-                      className="h-9.5 w-full rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+                      className="h-10 w-full rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
                     />
                     <input
                       type="text"
@@ -239,7 +247,7 @@ export function CartDrawer() {
                           ? "സ്ഥലം / പിൻ കോഡ്"
                           : "City or PIN code"
                       }
-                      className="h-9.5 w-full rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+                      className="h-10 w-full rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
                     />
                   </div>
                 </div>
@@ -251,7 +259,7 @@ export function CartDrawer() {
               <div className="border-t border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-4">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[13.5px] text-[var(--text-muted)]">
-                    {lang === "ml" ? "കണക്കാക്കിയ തുക" : "Estimated subtotal"}
+                    {lang === "ml" ? "കണക്കാക്കിയ തുക" : "Estimated total"}
                   </span>
                   <span className="font-[family-name:var(--font-heading)] text-xl font-bold tabular-nums text-[var(--text-primary)]">
                     {subtotal > 0 ? formatRupees(subtotal) : "—"}
@@ -264,6 +272,18 @@ export function CartDrawer() {
                       : `+ ${unpricedOrRangeCount} range/unpriced item(s) to confirm on WhatsApp.`}
                   </p>
                 )}
+                {missingUnitCount > 0 && (
+                  <p className="mt-0.5 text-[11.5px] text-[var(--text-muted)]">
+                    {lang === "ml"
+                      ? `${missingUnitCount} ഇനത്തിന്റെ യൂണിറ്റ് വാട്സാപ്പിൽ ഉറപ്പാക്കാം.`
+                      : `${missingUnitCount} item(s) need pricing unit confirmation.`}
+                  </p>
+                )}
+                <p className="mt-1.5 text-[11px] leading-snug text-[var(--text-muted)]">
+                  {lang === "ml"
+                    ? "പേയ്മെന്റിന് മുമ്പ് ലഭ്യത, കൊറിയർ നിരക്ക്, DOA നിബന്ധനകൾ എന്നിവ വാട്സാപ്പിൽ ഉറപ്പാക്കൂ."
+                    : "Confirm stock, dispatch day, courier charge & arrival terms on WhatsApp before payment."}
+                </p>
 
                 <a
                   href={orderHref}

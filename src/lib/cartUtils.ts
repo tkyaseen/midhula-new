@@ -34,6 +34,11 @@ export function matchesPriceBand(price: string | undefined, band: PriceBand): bo
   return num > 250;
 }
 
+export function hasMissingPriceUnit(price?: string): boolean {
+  if (!price) return false;
+  return !price.includes("/");
+}
+
 export function extractUnitLabel(price?: string): string {
   if (!price) return "";
   const slashIdx = price.indexOf("/");
@@ -50,9 +55,13 @@ export function computeCartSummary(entries: CartEntry[]) {
   let subtotal = 0;
   let totalUnits = 0;
   let unpricedOrRangeCount = 0;
+  let missingUnitCount = 0;
 
   for (const { item, qty } of entries) {
     totalUnits += qty;
+    if (hasMissingPriceUnit(item.price)) {
+      missingUnitCount += qty;
+    }
     const unitPrice = parseSingleUnitPrice(item.price);
     if (unitPrice !== null) {
       subtotal += unitPrice * qty;
@@ -61,7 +70,7 @@ export function computeCartSummary(entries: CartEntry[]) {
     }
   }
 
-  return { subtotal, totalUnits, unpricedOrRangeCount };
+  return { subtotal, totalUnits, unpricedOrRangeCount, missingUnitCount };
 }
 
 export function formatRupees(amount: number): string {
@@ -73,17 +82,22 @@ export function buildBulkOrderWhatsAppUrl(
   customerName?: string,
   pinOrCity?: string
 ): string {
-  const { subtotal, totalUnits, unpricedOrRangeCount } =
+  const { subtotal, totalUnits, unpricedOrRangeCount, missingUnitCount } =
     computeCartSummary(entries);
 
   const lines: string[] = [
-    "Hi Midhula Farm Hut, I would like to order these items together:",
+    "*Midhula Farm Hut — Order Enquiry*",
+    "Hi, I would like to check availability and order these items together:",
     "",
   ];
 
   entries.forEach(({ item, qty }, index) => {
     const unitPrice = parseSingleUnitPrice(item.price);
-    const priceLabel = item.price ?? "Price to confirm";
+    const priceLabel = item.price
+      ? hasMissingPriceUnit(item.price)
+        ? `${item.price} — confirm unit`
+        : item.price
+      : "Price to confirm";
     const lineTotal =
       unitPrice !== null ? ` = ${formatRupees(unitPrice * qty)}` : "";
     lines.push(
@@ -94,16 +108,25 @@ export function buildBulkOrderWhatsAppUrl(
   lines.push("");
   lines.push(`Total quantity: ${totalUnits}`);
   if (subtotal > 0) {
+    const qualifiers: string[] = [];
+    if (unpricedOrRangeCount > 0) {
+      qualifiers.push(`${unpricedOrRangeCount} range/unpriced item(s) to confirm`);
+    }
+    if (missingUnitCount > 0) {
+      qualifiers.push(`${missingUnitCount} item(s) with unit to confirm`);
+    }
     lines.push(
-      unpricedOrRangeCount > 0
-        ? `Estimated subtotal (fixed-price items): ${formatRupees(subtotal)} + ${unpricedOrRangeCount} item(s) to confirm`
-        : `Estimated subtotal: ${formatRupees(subtotal)}`
+      qualifiers.length > 0
+        ? `Estimated total: ${formatRupees(subtotal)} (+ ${qualifiers.join(", ")})`
+        : `Estimated total: ${formatRupees(subtotal)}`
     );
   }
   if (customerName?.trim()) lines.push(`Name: ${customerName.trim()}`);
   if (pinOrCity?.trim()) lines.push(`City / PIN: ${pinOrCity.trim()}`);
   lines.push("");
-  lines.push("Please confirm availability and courier charges.");
+  lines.push(
+    "Please confirm current stock availability, dispatch date, courier charge, payment method, and arrival (DOA) terms before payment."
+  );
 
   return `https://wa.me/${FARM_DATA.business.whatsappNumber}?text=${encodeURIComponent(
     lines.join("\n")

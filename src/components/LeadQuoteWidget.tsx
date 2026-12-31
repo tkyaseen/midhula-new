@@ -9,18 +9,23 @@ import { useStore } from "./StoreProvider";
 
 const INTEREST_OPTIONS = [
   { id: "guppies", en: "Guppies", ml: "ഗപ്പികൾ" },
-  { id: "starter", en: "Starter mix", ml: "സ്റ്റാർട്ടർ മിക്സ്" },
-  { id: "betta", en: "Betta pair", ml: "ബെറ്റ" },
-  { id: "planted", en: "Planted setup", ml: "പ്ലാന്റഡ് ടാങ്ക്" },
-  { id: "bulk", en: "Bulk / resale", ml: "ബൾക്ക് / ഹോൾസെയിൽ" },
-  { id: "edible", en: "Fry / edible fish", ml: "കുഞ്ഞുങ്ങൾ / ഭക്ഷ്യ മത്സ്യം" },
+  { id: "swordtails", en: "Swordtails", ml: "സോഡ്‌ടെയിൽ" },
+  { id: "platies", en: "Platies", ml: "പ്ലാറ്റികൾ" },
+  { id: "betta", en: "Bettas", ml: "ബെറ്റകൾ" },
+  { id: "cichlids", en: "Cichlids & angel", ml: "സിക്ലിഡ് & എയ്ഞ്ചൽ" },
+  { id: "inverts", en: "Shrimp & crayfish", ml: "ചെമ്മീൻ & ക്രേഫിഷ്" },
+  { id: "plants", en: "Water plants", ml: "ജലസസ്യങ്ങൾ" },
+  { id: "food", en: "Food, moina & nets", ml: "തീറ്റ & മൊയ്ന" },
+  { id: "edible", en: "Fry / edible fish", ml: "കുഞ്ഞുങ്ങൾ / ഭക്ഷ്യമത്സ്യം" },
+  { id: "bulk", en: "Bulk / wholesale", ml: "ബൾക്ക് / ഹോൾസെയിൽ" },
 ] as const;
 
 const BUDGET_OPTIONS = [
   { id: "under300", en: "Under ₹300", ml: "₹300 വരെ" },
   { id: "300-800", en: "₹300–₹800", ml: "₹300–₹800" },
-  { id: "1000+", en: "₹1,000+", ml: "₹1,000+" },
-  { id: "ask", en: "Quote me", ml: "വില ചോദിക്കണം" },
+  { id: "800-1500", en: "₹800–₹1,500", ml: "₹800–₹1,500" },
+  { id: "1500+", en: "₹1,500+", ml: "₹1,500+" },
+  { id: "ask", en: "Bulk / Quote me", ml: "വില ചോദിക്കണം" },
 ] as const;
 
 interface LeadQuoteWidgetProps {

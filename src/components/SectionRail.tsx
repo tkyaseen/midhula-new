@@ -12,14 +12,16 @@ const SECTIONS: SectionItem[] = [
   { id: "sec-varieties", label: "Varieties" },
   { id: "sec-featured", label: "Highlights" },
   { id: "sec-catalogue", label: "Catalogue" },
+  { id: "sec-why", label: "Why us" },
   { id: "sec-order", label: "Order" },
+  { id: "sec-gallery", label: "Gallery" },
   { id: "sec-guides", label: "Guides" },
   { id: "sec-community", label: "Ratings" },
   { id: "sec-contact", label: "Visit" },
 ];
 
 /**
- * Quiet editorial right-edge section indicator (01 / 08 dots) visible on xl+ desktop only.
+ * Quiet editorial right-edge section indicator (01 / 10 dots) visible on xl+ desktop only.
  */
 export function SectionRail() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -47,6 +49,7 @@ export function SectionRail() {
   }, []);
 
   const current = SECTIONS[activeIdx] ?? SECTIONS[0];
+  const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
     <aside
@@ -54,10 +57,10 @@ export function SectionRail() {
       className="pointer-events-none fixed right-2 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-end gap-2 xl:flex"
     >
       <div className="mfh-glass pointer-events-auto rounded-full border border-[var(--border-subtle)] bg-[var(--bg-header)] px-2 py-0.5 font-mono text-[9.5px] font-medium tabular-nums tracking-wider text-[var(--text-secondary)]">
-        0{activeIdx + 1}/0{SECTIONS.length}
+        {pad(activeIdx + 1)}/{pad(SECTIONS.length)}
       </div>
 
-      <div className="pointer-events-auto flex flex-col items-end gap-2 pr-1">
+      <div className="pointer-events-auto flex flex-col items-end gap-1.5 pr-1">
         {SECTIONS.map((sec, idx) => {
           const active = idx === activeIdx;
           return (
@@ -73,10 +76,10 @@ export function SectionRail() {
               className="group flex cursor-pointer items-center gap-2"
             >
               <span
-                className={`font-mono text-[10px] uppercase tracking-widest transition-opacity ${
+                className={`rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest transition-opacity ${
                   active
-                    ? "text-[var(--accent-green-text)] opacity-100"
-                    : "text-[var(--text-muted)] opacity-0 group-hover:opacity-100"
+                    ? "border border-[var(--border-subtle)] bg-[var(--bg-header)] text-[var(--accent-green-text)] opacity-100 backdrop-blur-xs"
+                    : "text-[var(--text-muted)] opacity-0 group-hover:bg-[var(--bg-header)] group-hover:opacity-100"
                 }`}
               >
                 {active ? current.label : sec.label}

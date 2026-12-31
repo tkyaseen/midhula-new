@@ -10,6 +10,7 @@ import {
   Plus,
   X,
 } from "lucide-react";
+import { hasMissingPriceUnit } from "@/lib/cartUtils";
 import { FishBagIcon, WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
 import { FARM_DATA, buildFishWhatsAppUrl } from "@/data/farmData";
 import { useStore } from "./StoreProvider";
@@ -38,6 +39,7 @@ export function QuickViewModal() {
   const cat = item
     ? FARM_DATA.categories.find((c) => c.id === item.category)
     : undefined;
+  const unitPending = item ? hasMissingPriceUnit(item.price) : false;
 
   return (
     <AnimatePresence>
@@ -53,11 +55,11 @@ export function QuickViewModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setQuickViewItem(null)}
-            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/72 backdrop-blur-xs"
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 12 }}
+            initial={{ opacity: 0, scale: 0.95, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 8 }}
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
@@ -67,7 +69,7 @@ export function QuickViewModal() {
               type="button"
               onClick={() => setQuickViewItem(null)}
               aria-label="Close preview"
-              className="absolute right-3 top-3 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-black/65 text-white backdrop-blur-xs hover:bg-black/85"
+              className="absolute right-3 top-3 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/70 text-white backdrop-blur-xs hover:bg-black/90"
             >
               <X className="h-4 w-4" />
             </button>
@@ -94,12 +96,12 @@ export function QuickViewModal() {
               <div className="flex flex-col p-5 sm:p-6">
                 <div className="flex flex-wrap items-center gap-2">
                   {cat && (
-                    <span className="text-[11.5px] font-semibold text-[var(--accent-magenta-text)]">
+                    <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--accent-green-text)]">
                       {cat.label[lang]}
                     </span>
                   )}
                   {item.inVendorCatalog && (
-                    <span className="rounded-[4px] border border-[var(--border-strong)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)]">
+                    <span className="rounded-full border border-[var(--border-strong)] px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-[var(--text-muted)]">
                       {FARM_DATA.fishSection.vendorBadge[lang]}
                     </span>
                   )}
@@ -109,20 +111,22 @@ export function QuickViewModal() {
                   {item.name}
                 </h3>
 
-                <p className="mt-2 text-xl font-bold tabular-nums text-[var(--text-primary)]">
+                <p className="mt-2 font-mono text-xl font-semibold tabular-nums text-[var(--text-primary)]">
                   {item.price ?? FARM_DATA.fishSection.askPriceText[lang]}
                 </p>
 
-                {item.catalogNote && (
-                  <p className="mt-1 text-xs text-[var(--text-muted)]">
-                    {item.catalogNote[lang]}
+                {unitPending && (
+                  <p className="mt-0.5 text-[12px] text-[var(--text-muted)]">
+                    {lang === "ml"
+                      ? "ഈ വിലയുടെ യൂണിറ്റ് (ജോഡി / എണ്ണം / പാക്ക്) വാട്സാപ്പിൽ ഉറപ്പാക്കാം."
+                      : "Please confirm the pricing unit (pair / piece / pack) on WhatsApp."}
                   </p>
                 )}
 
-                <p className="mt-3 text-[13px] leading-relaxed text-[var(--text-muted)]">
+                <p className="mt-3 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
                   {lang === "ml"
-                    ? "നൂലുവള്ളി, തൃശ്ശൂർ ഫാമിൽ നിന്ന് ഇന്ത്യയിലുടനീളം കൊറിയർ സൗകര്യം. ഓർഡർ ചെയ്യുന്നതിന് മുമ്പ് ഇപ്പോഴത്തെ ലഭ്യത ഉറപ്പാക്കൂ."
-                    : "Bred & supplied from Nooluvally, Thrissur with courier delivery across India. Confirm live availability directly on WhatsApp."}
+                    ? "നൂലുവള്ളി, തൃശ്ശൂർ ഫാമിൽ നിന്ന് ഇന്ത്യയിലുടനീളം ഓക്സിജൻ പാക്കിംഗിൽ കൊറിയർ സൗകര്യം. ഓർഡർ ചെയ്യുന്നതിന് മുമ്പ് ഇപ്പോഴത്തെ ലഭ്യത ഉറപ്പാക്കൂ."
+                    : "Supplied from Nooluvally, Thrissur with oxygen-packed courier across India. Confirm live stock, dispatch day and courier charge on WhatsApp."}
                 </p>
 
                 <div className="mt-auto space-y-2.5 pt-6">
@@ -130,23 +134,23 @@ export function QuickViewModal() {
                     <button
                       type="button"
                       onClick={() => addToCart(item.id, 1)}
-                      className="mfh-btn inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[var(--accent-magenta)] text-[14px] font-semibold text-white hover:opacity-90"
+                      className="mfh-pill-primary inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-[14px] font-semibold"
                     >
                       <FishBagIcon className="h-4.5 w-4.5" />
                       <span>{lang === "ml" ? "ബാഗിലേക്ക് ചേർക്കൂ" : "Add to bag"}</span>
                     </button>
                   ) : (
                     <div className="flex items-center gap-2">
-                      <div className="inline-flex h-11 flex-1 items-center justify-between rounded-[8px] border border-[var(--accent-magenta-bright)] bg-[var(--bg-surface)] px-2">
+                      <div className="inline-flex h-11 flex-1 items-center justify-between rounded-full border border-[var(--accent-primary)] bg-[var(--bg-surface)] px-2">
                         <button
                           type="button"
                           onClick={() => setQty(item.id, qty - 1)}
                           aria-label="Decrease"
-                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[5px] hover:bg-[var(--bg-elevated-2)]"
+                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-[var(--bg-elevated-2)]"
                         >
                           <Minus className="h-4 w-4" />
                         </button>
-                        <span className="inline-flex items-center gap-1 text-[14px] font-bold tabular-nums">
+                        <span className="inline-flex items-center gap-1 font-mono text-[14px] font-semibold tabular-nums">
                           <Check className="h-3.5 w-3.5 text-[var(--accent-green-text)]" />
                           {qty}
                         </span>
@@ -154,7 +158,7 @@ export function QuickViewModal() {
                           type="button"
                           onClick={() => setQty(item.id, qty + 1)}
                           aria-label="Increase"
-                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[5px] hover:bg-[var(--bg-elevated-2)]"
+                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-[var(--bg-elevated-2)]"
                         >
                           <Plus className="h-4 w-4" />
                         </button>
@@ -165,7 +169,7 @@ export function QuickViewModal() {
                           setQuickViewItem(null);
                           setCartOpen(true);
                         }}
-                        className="mfh-btn h-11 cursor-pointer rounded-[10px] bg-[var(--accent-green-btn)] px-4 text-[13.5px] font-semibold text-white"
+                        className="mfh-pill-primary h-11 cursor-pointer rounded-full px-4.5 text-[13.5px] font-semibold"
                       >
                         {lang === "ml" ? "ബാഗ്" : "View bag"}
                       </button>
@@ -176,9 +180,9 @@ export function QuickViewModal() {
                     href={buildFishWhatsAppUrl(item.name, item.price)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mfh-btn inline-flex h-10 w-full items-center justify-center gap-2 rounded-[8px] border border-[var(--border-strong)] text-[13.5px] font-semibold text-[var(--accent-green-text)] hover:bg-[var(--bg-elevated-2)]"
+                    className="mfh-btn inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] text-[13.5px] font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-green-text)]"
                   >
-                    <MessageCircle className="h-4 w-4" />
+                    <MessageCircle className="h-4 w-4 text-[var(--accent-green-text)]" />
                     <span>{FARM_DATA.fishSection.askLabel[lang]}</span>
                   </a>
                 </div>

@@ -147,7 +147,7 @@ export function SiteNavbar() {
               aria-expanded={menuOpen}
               className={`inline-flex h-10 cursor-pointer items-center gap-1 rounded-[10px] px-3 text-[13.5px] font-semibold transition-colors ${
                 menuOpen
-                  ? "bg-[var(--glass-pill-hover)] text-[var(--accent-magenta-text)]"
+                  ? "bg-[var(--glass-pill-hover)] text-[var(--accent-green-text)]"
                   : "text-[var(--text-secondary)] hover:bg-[var(--glass-pill)] hover:text-[var(--text-primary)]"
               }`}
             >
@@ -163,6 +163,7 @@ export function SiteNavbar() {
               { href: "/catalogue", label: lang === "ml" ? "കാറ്റലോഗ്" : "Catalogue" },
               { href: "/gallery", label: lang === "ml" ? "ഗാലറി" : "Gallery" },
               { href: "/journey", label: lang === "ml" ? "യാത്ര" : "Pond to tank" },
+              { href: "/#sec-guides", label: lang === "ml" ? "ഗൈഡുകൾ" : "Guides" },
               { href: "/about", label: lang === "ml" ? "ഓർഡർ & വിലാസം" : "Visit" },
             ].map((link) => {
               const active = pathname === link.href;
@@ -171,7 +172,7 @@ export function SiteNavbar() {
                   key={link.href}
                   href={link.href}
                   onMouseEnter={() => setMenuOpen(false)}
-                  className={`relative inline-flex h-10 items-center rounded-[10px] px-3 text-[13.5px] transition-colors ${
+                  className={`relative inline-flex h-10 items-center rounded-[10px] px-2.5 text-[13.5px] transition-colors xl:px-3 ${
                     active
                       ? "bg-[var(--glass-pill-hover)] font-bold text-[var(--text-primary)]"
                       : "font-medium text-[var(--text-secondary)] hover:bg-[var(--glass-pill)] hover:text-[var(--text-primary)]"
@@ -181,7 +182,7 @@ export function SiteNavbar() {
                   {active && (
                     <motion.span
                       layoutId="nav-active-dot"
-                      className="absolute inset-x-3 bottom-1 h-[2px] rounded-full bg-gradient-to-r from-[#e11d9c] to-[#0ea5e9]"
+                      className="absolute inset-x-3 bottom-1 h-[2px] rounded-full bg-[var(--accent-primary)]"
                       transition={{ type: "spring", stiffness: 450, damping: 32 }}
                     />
                   )}
@@ -197,7 +198,7 @@ export function SiteNavbar() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search fish, plants and food"
-              className="mfh-btn mfh-glass-pill inline-flex h-9.5 cursor-pointer items-center justify-center gap-2 rounded-[11px] px-2.5 text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] xl:min-w-[168px] xl:justify-between xl:px-3"
+              className="mfh-btn mfh-glass-pill inline-flex h-9.5 cursor-pointer items-center justify-center gap-2 rounded-[11px] px-2.5 text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] xl:min-w-[160px] xl:justify-between xl:px-3"
             >
               <span className="inline-flex items-center gap-1.5">
                 <Search className="h-4 w-4 text-[var(--accent-aqua-text)]" />
@@ -240,7 +241,7 @@ export function SiteNavbar() {
                 aria-pressed={lang === "en"}
                 className={`cursor-pointer px-1 py-1 transition-colors sm:px-1.5 ${
                   lang === "en"
-                    ? "border-b-2 border-[var(--accent-magenta-bright)] text-[var(--text-primary)]"
+                    ? "border-b-2 border-[var(--accent-primary)] text-[var(--text-primary)]"
                     : "border-b-2 border-transparent text-[var(--text-muted)]"
                 }`}
               >
@@ -253,7 +254,7 @@ export function SiteNavbar() {
                 aria-pressed={lang === "ml"}
                 className={`cursor-pointer px-1 py-1 transition-colors sm:px-1.5 ${
                   lang === "ml"
-                    ? "border-b-2 border-[var(--accent-magenta-bright)] text-[var(--text-primary)]"
+                    ? "border-b-2 border-[var(--accent-primary)] text-[var(--text-primary)]"
                     : "border-b-2 border-transparent text-[var(--text-muted)]"
                 }`}
               >
@@ -266,7 +267,7 @@ export function SiteNavbar() {
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={`Open fish packing bag (${totalUnits} items)`}
-              className="mfh-btn mfh-glass-pill relative inline-flex h-9.5 cursor-pointer items-center gap-1.5 rounded-[11px] px-2.5 text-[13px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-magenta-bright)] sm:px-3"
+              className="mfh-btn mfh-glass-pill relative inline-flex h-9.5 cursor-pointer items-center gap-1.5 rounded-[11px] px-2.5 text-[13px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] sm:px-3"
             >
               <FishBagIcon className="h-4.5 w-4.5 text-[var(--accent-aqua-text)]" />
               <span className="hidden sm:inline">
@@ -342,8 +343,8 @@ export function SiteNavbar() {
                     <LayoutGrid className="h-3.5 w-3.5" />
                     <span>
                       {lang === "ml"
-                        ? "വെണ്ടർ കാറ്റലോഗ് (75)"
-                        : "Vendor catalogue (75)"}
+                        ? `വെണ്ടർ കാറ്റലോഗ് (${FARM_DATA.business.vendorCatalogCount})`
+                        : `Vendor catalogue (${FARM_DATA.business.vendorCatalogCount})`}
                     </span>
                   </Link>
                 </div>
@@ -363,7 +364,7 @@ export function SiteNavbar() {
                         <Link
                           href={`/catalogue?cat=${cat.id}`}
                           onClick={() => setMenuOpen(false)}
-                          className="group flex items-center gap-3 rounded-[13px] border border-[var(--glass-border)] bg-[var(--bg-elevated)] p-2.5 transition-all hover:border-[var(--accent-magenta-bright)] hover:bg-[var(--bg-elevated-2)]"
+                          className="group flex items-center gap-3 rounded-[13px] border border-[var(--glass-border)] bg-[var(--bg-elevated)] p-2.5 transition-all hover:border-[var(--accent-primary)] hover:bg-[var(--bg-elevated-2)]"
                         >
                           <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-[9px] bg-[var(--bg-surface)]">
                             {thumb ? (

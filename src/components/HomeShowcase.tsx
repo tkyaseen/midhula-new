@@ -8,11 +8,15 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Camera,
   ChevronLeft,
   ChevronRight,
+  Droplets,
   MapPin,
   Phone,
   Play,
+  ShieldCheck,
+  Sun,
   Truck,
 } from "lucide-react";
 import {
@@ -44,21 +48,24 @@ const VARIETY_TILES: { id: CategoryId; image: string }[] = [
   { id: "fry-edible", image: "/images/catalog/yello-tuxedo-new.webp" },
 ];
 
+// Every homepage featured item has a verified price with explicit unit and real farm photograph
 const FEATURED_IDS = [
   "afr",
-  "metal-red",
+  "golden-yellow-tuxedo",
   "violet-king-cobra",
   "purple-berry-dragon",
   "chilli-mosaic-dumbo",
+  "kohasu-koi-swordtail",
   "green-terror",
   "fancy-betta",
-  "pineapple-short-body-lyretail",
 ];
+
+const WHY_ICONS = [Sun, Camera, Droplets, ShieldCheck] as const;
 
 const VENDOR_MOSAIC = [
   { src: "/images/catalog/afr.webp", alt: "AFR guppies" },
-  { src: "/images/catalog/metal-red.webp", alt: "Metal red guppy" },
-  { src: "/images/catalog/vilot-king-kobra.webp", alt: "Violet king cobra" },
+  { src: "/images/catalog/golden-yellow-tuxedo.webp", alt: "Golden yellow tuxedo guppies" },
+  { src: "/images/catalog/vilot-king-kobra.webp", alt: "Violet king cobra guppy" },
   { src: "/images/catalog/beeta.webp", alt: "Blue fancy betta" },
 ];
 
@@ -350,6 +357,27 @@ export function HomeShowcase() {
               </div>
             ))}
           </div>
+
+          {/* Quick price-band & catalogue discovery strip */}
+          <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-5">
+            <span className="mr-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+              {lang === "ml" ? "വേഗത്തിൽ:" : "Shop by budget:"}
+            </span>
+            {[
+              { href: "/catalogue?band=under100", label: lang === "ml" ? "₹100 & താഴെ" : "₹100 & under" },
+              { href: "/catalogue?band=101-250", label: "₹101–₹250" },
+              { href: "/catalogue?band=over250", label: "₹250+" },
+              { href: "/catalogue?catalog=1", label: lang === "ml" ? `വെണ്ടർ കാറ്റലോഗ് (${FARM_DATA.business.vendorCatalogCount})` : `Vendor catalogue (${FARM_DATA.business.vendorCatalogCount})` },
+            ].map((chip) => (
+              <Link
+                key={chip.href}
+                href={chip.href}
+                className="mfh-glass-pill inline-flex h-8.5 items-center rounded-full px-3.5 text-[12.5px] font-medium text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-green-text)]"
+              >
+                {chip.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -368,15 +396,15 @@ export function HomeShowcase() {
             <div className="lg:col-span-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9be15d]">
                 <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#9be15d] align-middle" />
-                WhatsApp Business Catalogue
+                04 · WhatsApp Business Catalogue
               </p>
               <h2 className="mt-3 font-[family-name:var(--font-heading)] text-[clamp(1.6rem,2.9vw,2.45rem)] font-bold leading-[1.08] tracking-[-0.025em]">
                 {FARM_DATA.vendorCatalog.heading[lang]}
               </h2>
               <p className="mt-2.5 max-w-[44ch] text-[14.5px] leading-relaxed text-[#a8aea8]">
                 {lang === "ml"
-                  ? "ഔദ്യോഗിക വാട്സാപ്പ് കാറ്റലോഗ്. ക്ലിക്ക് ചെയ്താൽ നേരിട്ട് വാട്സാപ്പിൽ തുറക്കും."
-                  : "Exported from Midhula’s official business profile (81 catalogue entries). Click anywhere to open directly in WhatsApp."}
+                  ? `ഔദ്യോഗിക വാട്സാപ്പ് കാറ്റലോഗ് (${FARM_DATA.business.vendorCatalogCount} ഇനങ്ങൾ). ക്ലിക്ക് ചെയ്താൽ നേരിട്ട് വാട്സാപ്പിൽ തുറക്കും.`
+                  : `Exported from Midhula’s official business profile (${FARM_DATA.business.vendorCatalogCount} catalogue entries). Click anywhere to open directly in WhatsApp.`}
               </p>
 
               <span className="mfh-btn mt-6 inline-flex h-11.5 items-center gap-2 rounded-full bg-[#9be15d] px-5.5 text-[14px] font-semibold text-[#091107] group-hover:bg-[#aee878]">
@@ -406,17 +434,57 @@ export function HomeShowcase() {
         </div>
       </section>
 
-      {/* ── 05 · How to Order (3 calm, direct numbered steps) ── */}
+      {/* ── 05 · Why Choose Midhula Farm Hut (4 grounded, verified cards) ── */}
+      <section
+        id="sec-why"
+        className="scroll-mt-24 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20"
+      >
+        <div className="mfh-container">
+          <div className="max-w-2xl">
+            <p className="mfh-eyebrow">
+              <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] align-middle" />
+              05 · {lang === "ml" ? "എന്തുകൊണ്ട് മിഥുല?" : "Why Midhula Farm Hut"}
+            </p>
+            <h2 className="mt-2.5 font-[family-name:var(--font-heading)] text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.025em]">
+              {lang === "ml" ? "കാണുന്നത് തന്നെയാണ് വീട്ടിലെത്തുന്നത്" : "Honest breeding, straight from the farm"}
+            </h2>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {FARM_DATA.whyChooseUs.map((card, i) => {
+              const Icon = WHY_ICONS[i % WHY_ICONS.length];
+              return (
+                <div
+                  key={card.id}
+                  className="flex flex-col rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--accent-green-text)]">
+                    <Icon className="h-4.5 w-4.5" />
+                  </div>
+                  <h3 className="mt-4 font-[family-name:var(--font-heading)] text-[17px] font-bold leading-snug text-[var(--text-primary)]">
+                    {card.title[lang]}
+                  </h3>
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-muted)]">
+                    {card.body[lang]}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 06 · How to Order + Concise Origin Strip ── */}
       <section
         id="sec-order"
-        className="scroll-mt-24 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-22"
+        className="scroll-mt-24 border-t border-[var(--border-subtle)] py-16 sm:py-22"
       >
         <div className="mfh-container">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="mfh-eyebrow">
                 <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] align-middle" />
-                05 · {lang === "ml" ? "ഓർഡർ ചെയ്യാൻ" : "How to order"}
+                06 · {lang === "ml" ? "ഓർഡർ ചെയ്യാൻ" : "How to order"}
               </p>
               <h2 className="mt-2.5 font-[family-name:var(--font-heading)] text-[clamp(1.75rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em]">
                 {lang === "ml" ? "മൂന്ന് ലളിതമായ ഘട്ടങ്ങൾ" : "Three calm, direct steps"}
@@ -451,7 +519,7 @@ export function HomeShowcase() {
                 body:
                   lang === "ml"
                     ? "ഒറ്റ ക്ലിക്കിൽ മുഴുവൻ ലിസ്റ്റും പിൻ കോഡും വാട്സാപ്പിൽ അയച്ച് ലഭ്യത ഉറപ്പാക്കാം."
-                    : "Send your entire bag in one WhatsApp message to confirm current stock and exact courier charge.",
+                    : "Send your entire bag in one WhatsApp message to confirm live stock, courier charge, dispatch day & payment method.",
               },
               {
                 num: "03",
@@ -460,7 +528,7 @@ export function HomeShowcase() {
                 body:
                   lang === "ml"
                     ? "നൂലുവള്ളിയിലെ ഫാമിൽ നിന്ന് ഇന്ത്യയിലുടനീളം കൊറിയർ സൗകര്യമുണ്ട്."
-                    : "Live fish are packed with oxygen for Kerala and All-India courier. Dispatch days & terms confirmed on WhatsApp.",
+                    : "Live fish are packed with oxygen for Kerala and All-India courier. Ask for arrival (DOA) terms before payment.",
               },
             ].map(({ num, icon: Icon, title, body }) => (
               <div
@@ -482,10 +550,102 @@ export function HomeShowcase() {
               </div>
             ))}
           </div>
+
+          {/* Concise farm origin & policy pointer (verified YouTube post fact) */}
+          <div className="mt-6 grid grid-cols-1 items-center gap-5 rounded-[18px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 lg:grid-cols-12">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-[var(--border-subtle)] lg:col-span-3">
+              <Image
+                src={FARM_DATA.farmStory.primaryImage.src}
+                alt={FARM_DATA.farmStory.primaryImage.alt[lang]}
+                fill
+                sizes="(max-width: 1023px) 90vw, 24vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="lg:col-span-6">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--accent-green-text)]">
+                {lang === "ml" ? "കുടുംബ സംരംഭം · തൃശ്ശൂർ" : "Family-run farm · Nooluvally, Thrissur"}
+              </p>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--text-secondary)]">
+                {FARM_DATA.farmStory.paragraphs[1][lang]}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 lg:col-span-3 lg:justify-end">
+              <Link
+                href="/about"
+                className="mfh-glass-pill inline-flex h-9.5 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-medium text-[var(--text-primary)]"
+              >
+                <span>{lang === "ml" ? "ഡെലിവറി & പോളിസി" : "Delivery & policies"}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <a
+                href={FARM_DATA.business.originPostUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mfh-glass-pill inline-flex h-9.5 items-center gap-1 rounded-full px-3.5 text-[12px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              >
+                <span>{lang === "ml" ? "ഉത്ഭവ കുറിപ്പ്" : "Origin post"}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ── 06 · Verified Official YouTube Guides (clean farm photos, zero messy overlay text!) ── */}
+      {/* ── 07 · Real Farm Gallery Preview (separate from YouTube guides) ── */}
+      <section
+        id="sec-gallery"
+        className="scroll-mt-24 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20"
+      >
+        <div className="mfh-container">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="mfh-eyebrow">
+                <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] align-middle" />
+                07 · {lang === "ml" ? "ഫോട്ടോ ഗാലറി" : "From the farm"}
+              </p>
+              <h2 className="mt-2.5 font-[family-name:var(--font-heading)] text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.025em]">
+                {lang === "ml" ? "യഥാർത്ഥ ഫാം ചിത്രങ്ങൾ" : "Real snapshots, no photo filters"}
+              </h2>
+            </div>
+
+            <Link
+              href="/gallery"
+              className="mfh-btn inline-flex h-10.5 w-fit shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4.5 text-[13.5px] font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-green-text)]"
+            >
+              <span>{lang === "ml" ? `മുഴുവൻ ഗാലറി (${photoCount})` : `Open full gallery (${photoCount})`}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {FARM_DATA.galleryPreview.map((shot) => (
+              <Link
+                key={shot.id}
+                href="/gallery"
+                className="group relative aspect-square overflow-hidden rounded-[14px] border border-[var(--border-subtle)] bg-black"
+              >
+                <Image
+                  src={shot.src}
+                  alt={shot.alt[lang]}
+                  fill
+                  sizes="(max-width: 639px) 46vw, (max-width: 1023px) 31vw, 16vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"
+                />
+                <span className="absolute inset-x-2.5 bottom-2 truncate text-[12px] font-medium text-[#efefe9]">
+                  {shot.label[lang]}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 08 · Verified Official YouTube Guides ── */}
       <section
         id="sec-guides"
         className="scroll-mt-24 border-t border-[var(--border-subtle)] py-16 sm:py-22"
@@ -495,7 +655,7 @@ export function HomeShowcase() {
             <div>
               <p className="mfh-eyebrow">
                 <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] align-middle" />
-                06 · {lang === "ml" ? "വീഡിയോ ഗൈഡുകൾ" : "Guides & reels"}
+                08 · {lang === "ml" ? "വീഡിയോ ഗൈഡുകൾ" : "Guides & reels"}
               </p>
               <h2 className="mt-2.5 font-[family-name:var(--font-heading)] text-[clamp(1.75rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em]">
                 {lang === "ml" ? "ഫാമിൽ നിന്നുള്ള പഠന വീഡിയോകൾ" : "Inside our tanks & guides"}
@@ -556,7 +716,7 @@ export function HomeShowcase() {
         </div>
       </section>
 
-      {/* ── 07 · Verified Ratings & Community (sourced strictly from business-info.txt) ── */}
+      {/* ── 09 · Verified Ratings & Community (sourced strictly from business-info.txt) ── */}
       <section
         id="sec-community"
         className="scroll-mt-24 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20"
@@ -564,7 +724,7 @@ export function HomeShowcase() {
         <div className="mfh-container">
           <p className="mfh-eyebrow">
             <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] align-middle" />
-            07 · {lang === "ml" ? "വിശ്വാസ്യത" : "Community & ratings"}
+            09 · {lang === "ml" ? "വിശ്വാസ്യത" : "Community & ratings"}
           </p>
           <h2 className="mt-2.5 font-[family-name:var(--font-heading)] text-[clamp(1.65rem,3.2vw,2.65rem)] font-bold leading-[1.1] tracking-[-0.025em]">
             {lang === "ml" ? "ഇന്ത്യയിലുടനീളമുള്ള കസ്റ്റമർ പിന്തുണ" : "Verified ratings & following"}
@@ -597,7 +757,7 @@ export function HomeShowcase() {
         </div>
       </section>
 
-      {/* ── 08 · Order, Quick Enquiry & Visit (zero-void balanced 2-col layout) ── */}
+      {/* ── 10 · Order, Quick Enquiry & Visit (zero-void balanced 2-col layout) ── */}
       <section
         id="sec-contact"
         className="scroll-mt-24 border-t border-[var(--border-subtle)] py-16 sm:py-22"
@@ -605,14 +765,14 @@ export function HomeShowcase() {
         <div className="mfh-container">
           <p className="mfh-eyebrow">
             <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] align-middle" />
-            08 · {lang === "ml" ? "ബന്ധപ്പെടുക" : "Order & visit"}
+            10 · {lang === "ml" ? "ബന്ധപ്പെടുക" : "Order & visit"}
           </p>
           <h2 className="mt-2.5 font-[family-name:var(--font-heading)] text-[clamp(1.75rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em]">
             {lang === "ml" ? "ഫാമുമായി നേരിട്ട് സംസാരിക്കൂ" : "Connect with Midhula Farm Hut"}
           </h2>
 
           <div className="mt-8 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
-            {/* Left: Contact details + social pills + 6 real IG snapshots */}
+            {/* Left: Contact details (separate tel: & WhatsApp) + social pills + 6 real IG snapshots */}
             <div className="flex flex-col justify-between gap-6 rounded-[18px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-7 lg:col-span-5">
               <div className="space-y-4">
                 <div>
@@ -628,9 +788,9 @@ export function HomeShowcase() {
 
                 <div>
                   <p className="font-mono text-[10.5px] uppercase tracking-wider text-[var(--text-muted)]">
-                    WhatsApp &amp; phone
+                    {lang === "ml" ? "നേരിട്ട് വിളിക്കൂ" : "Call directly"}
                   </p>
-                  <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[14.5px] font-medium tabular-nums">
+                  <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1.5 text-[14.5px] font-medium tabular-nums">
                     <a
                       href={`tel:+${FARM_DATA.business.whatsappNumber}`}
                       className="inline-flex items-center gap-1.5 hover:text-[var(--accent-green-text)]"
@@ -642,6 +802,7 @@ export function HomeShowcase() {
                       href="tel:+918606428768"
                       className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent-green-text)]"
                     >
+                      <Phone className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                       {FARM_DATA.business.secondaryPhone}
                     </a>
                   </div>
@@ -649,13 +810,22 @@ export function HomeShowcase() {
 
                 <div className="flex flex-wrap gap-2 pt-1">
                   <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mfh-pill-primary inline-flex h-9.5 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    <span>WhatsApp</span>
+                  </a>
+                  <a
                     href={FARM_DATA.business.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mfh-glass-pill inline-flex h-9.5 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-medium text-[var(--text-primary)]"
                   >
                     <MapPin className="h-3.5 w-3.5 text-[var(--accent-green-text)]" />
-                    <span>Google Maps</span>
+                    <span>Maps</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                   <a
@@ -665,7 +835,7 @@ export function HomeShowcase() {
                     className="mfh-glass-pill inline-flex h-9.5 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-medium text-[var(--text-primary)]"
                   >
                     <Instagram className="h-3.5 w-3.5" />
-                    <span>Instagram</span>
+                    <span>IG</span>
                   </a>
                   <a
                     href={FARM_DATA.business.youtubeUrl}
@@ -674,7 +844,7 @@ export function HomeShowcase() {
                     className="mfh-glass-pill inline-flex h-9.5 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-medium text-[var(--text-primary)]"
                   >
                     <Play className="h-3.5 w-3.5" />
-                    <span>YouTube</span>
+                    <span>YT</span>
                   </a>
                 </div>
               </div>

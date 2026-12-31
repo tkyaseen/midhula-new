@@ -24,8 +24,6 @@ export interface FishItem {
   category: CategoryId;
   /** Exact price from Midhula's WhatsApp price list or catalog; undefined if neither listed a price */
   price?: string;
-  /** Source note when price differs or came from the catalog export */
-  catalogNote?: LocalizedText;
   /** Real photo from Midhula's official WhatsApp Business catalog (excluded third-party watermarks) */
   image?: string;
   objectPosition?: string;
@@ -79,6 +77,7 @@ export const FARM_DATA = {
     instagramUrl: "https://www.instagram.com/midhula_farm_hut/",
     youtubeUrl: "https://www.youtube.com/channel/UCUtYMR_G5RFADsxhUkESfoQ",
     youtubeShortsUrl: "https://www.youtube.com/@midhulafarmhutshorts4050",
+    originPostUrl: "https://www.youtube.com/post/Ugkxcpnm6u7WU8VyqiUPWY3wn8XP0TBix8P1",
     facebookUrl: "https://www.facebook.com/people/Midhula-Farm-Hut/100064083908669/",
     googleReviewsUrl: "https://g.page/midhula-farm-hut",
     justdialUrl: "https://www.justdial.com/Thrissur/Midhula-Farm-Hut-Chembuchira/9999PX487-X487-230225083927-R6F7_BZDET",
@@ -261,8 +260,8 @@ export const FARM_DATA = {
       ml: "വാട്സാപ്പ് കാറ്റലോഗിലെയും വിലപ്പട്ടികയിലെയും എല്ലാ ഇനങ്ങളും. പേര്, നിറം, അല്ലെങ്കിൽ മലയാളം വാക്കുകൾ ഉപയോഗിച്ച് തിരയാം.",
     },
     searchPlaceholder: {
-      en: "Search guppy, red, koi, platy, betta, plant, moina, ₹150…",
-      ml: "ഗപ്പി, ബെറ്റ, കോയി, ചുവപ്പ്, ചെടി, മൊയ്ന… തിരയൂ",
+      en: "Search fish, colour, plant, ₹150…",
+      ml: "ഗപ്പി, ബെറ്റ, കോയി, ചെടി… തിരയൂ",
     },
     allLabel: { en: "All", ml: "എല്ലാം" },
     photosOnlyLabel: { en: "With photos", ml: "ചിത്രമുള്ളവ" },
@@ -449,7 +448,6 @@ export const FARM_DATA = {
       name: "Chilli mosaic dumbo",
       category: "guppies",
       price: "₹150 / pair",
-      catalogNote: { en: "Catalog export listed ₹200", ml: "കാറ്റലോഗിൽ ₹200" },
       image: "/images/catalog/chilli-mosic-dumbo.webp",
       inVendorCatalog: true,
       alt: {
@@ -502,7 +500,6 @@ export const FARM_DATA = {
       name: "Jet black",
       category: "guppies",
       price: "₹150 / pair",
-      catalogNote: { en: "Catalog export listed ₹100", ml: "കാറ്റലോഗിൽ ₹100" },
       image: "/images/catalog/jet-black.webp",
       inVendorCatalog: true,
       alt: {
@@ -636,7 +633,6 @@ export const FARM_DATA = {
       name: "Pandora blue mosaic",
       category: "guppies",
       price: "₹150 / pair",
-      catalogNote: { en: "Catalog export listed ₹120", ml: "കാറ്റലോഗിൽ ₹120" },
       image: "/images/catalog/padora-blue-mosic.webp",
       inVendorCatalog: true,
       alt: { en: "Pandora blue mosaic guppy", ml: "പാൻഡോറ ബ്ലൂ മൊസൈക് ഗപ്പി" },
@@ -746,30 +742,29 @@ export const FARM_DATA = {
       name: "Pineapple short-body lyretail swordtail",
       category: "swordtails",
       price: "₹1,000",
-      catalogNote: { en: "Catalog export price (standard Pineapple swordtail ₹200/pair)", ml: "കാറ്റലോഗ് വില (സാധാരണ പൈനാപ്പിൾ ₹200/ജോഡി)" },
       image: "/images/catalog/pineapple-short-body-layertail-swordtail.webp",
       inVendorCatalog: true,
-      alt: { en: "Pineapple short-body lyretail swordtail held gently over a green farm net", ml: "പൈനാപ്പിൾ ലയർടെയിൽ സോഡ്‌ടെയിൽ" },
+      alt: { en: "Pineapple short-body lyretail swordtail held gently over a green farm net", ml: "പൈനാപ്പിൾ ലൈയർടെയിൽ സോഡ്‌ടെയിൽ" },
       keywords: ["pineapple short body layertail swordtail", "pineapple", "lyretail", "layertail", "short body", "swordtail", "yellow", "red", "സോഡ്‌ടെയിൽ"],
     },
     {
       id: "layertail-red-black-eye",
-      name: "Layertail red black eye swordtail",
+      name: "Lyretail red black eye swordtail",
       category: "swordtails",
       price: "₹500 / pair",
       image: "/images/catalog/layertail-swordtail-black-eye.webp",
       inVendorCatalog: true,
-      alt: { en: "Four views of red black-eye lyretail swordtails", ml: "റെഡ് ബ്ലാക്ക് ഐ ലയർടെയിൽ സോഡ്‌ടെയിൽ" },
+      alt: { en: "Four views of red black-eye lyretail swordtails", ml: "റെഡ് ബ്ലാക്ക് ഐ ലൈയർടെയിൽ സോഡ്‌ടെയിൽ" },
       keywords: ["layertail red black eye", "lyretail", "layertail swordtail black eye", "red", "swordtail", "സോഡ്‌ടെയിൽ"],
     },
     {
       id: "sankekoi-swordtail",
-      name: "Sankekoi swordtail",
+      name: "Sanke koi swordtail",
       category: "swordtails",
       price: "₹250 / pair",
       image: "/images/catalog/sankekoi-swordtail.webp",
       inVendorCatalog: true,
-      alt: { en: "Sankekoi swordtail with red, white and black markings", ml: "സാങ്കേകോയി സോഡ്‌ടെയിൽ" },
+      alt: { en: "Sanke koi swordtail with red, white and black markings", ml: "സാങ്കേ കോയി സോഡ്‌ടെയിൽ" },
       keywords: ["sankekoi swordtail", "sanke koi", "koi", "tricolour", "red", "black", "white", "swordtail", "കോയി", "സോഡ്‌ടെയിൽ"],
     },
     {
@@ -784,12 +779,12 @@ export const FARM_DATA = {
     },
     {
       id: "kohasu-koi-swordtail",
-      name: "Kohasu koi swordtail (black eye)",
+      name: "Kohaku koi swordtail (black eye)",
       category: "swordtails",
       price: "₹200 / pair",
       image: "/images/catalog/kohasu-koi-swordtail-black-eye.webp",
       inVendorCatalog: true,
-      alt: { en: "Kohasu koi swordtails with red and white markings", ml: "കൊഹാസു കോയി സോഡ്‌ടെയിൽ" },
+      alt: { en: "Kohaku koi swordtails with red and white markings", ml: "കൊഹാകു കോയി സോഡ്‌ടെയിൽ" },
       keywords: ["kohasu koi swordtail", "kohaku", "black eye", "koi", "red", "white", "swordtail", "സോഡ്‌ടെയിൽ"],
     },
     {
@@ -1083,7 +1078,7 @@ export const FARM_DATA = {
     },
     {
       id: "red-rilli-shrimp",
-      name: "Red rilli shrimp",
+      name: "Red rili shrimp",
       category: "shrimp-crayfish",
       price: "₹50 / piece",
       inVendorCatalog: true,
@@ -1129,7 +1124,6 @@ export const FARM_DATA = {
       name: "Amazon sword",
       category: "plants",
       price: "₹50 / pack",
-      catalogNote: { en: "Catalog export listed ₹40", ml: "കാറ്റലോഗിൽ ₹40" },
       image: "/images/catalog/amazon-sord.webp",
       inVendorCatalog: true,
       alt: { en: "Amazon sword aquatic plant", ml: "ആമസോൺ സോർഡ് ചെടി" },
@@ -1140,7 +1134,6 @@ export const FARM_DATA = {
       name: "Vallisneria",
       category: "plants",
       price: "₹50 / pack",
-      catalogNote: { en: "Catalog export listed ₹40", ml: "കാറ്റലോഗിൽ ₹40" },
       image: "/images/catalog/valiserniya.webp",
       inVendorCatalog: true,
       alt: { en: "Vallisneria grassy aquarium plant", ml: "വാലിസ്നേരിയ ജലസസ്യം" },
@@ -1185,7 +1178,7 @@ export const FARM_DATA = {
       alt: { en: "Yellow blooming floating water poppy lily", ml: "വാട്ടർ പോപ്പി ലില്ലി" },
       keywords: ["poppy lily", "water poppy", "lily", "yellow flower", "floating", "pond", "ചെടി"],
     },
-    { id: "java-fern", name: "Java fern", category: "plants", price: "₹100 / pack", catalogNote: { en: "Catalog export listed ₹150", ml: "കാറ്റലോഗിൽ ₹150" }, inVendorCatalog: true, keywords: ["java fern", "fern", "low light", "plant", "ചെടി"] },
+    { id: "java-fern", name: "Java fern", category: "plants", price: "₹100 / pack", inVendorCatalog: true, keywords: ["java fern", "fern", "low light", "plant", "ചെടി"] },
     { id: "guppy-grass", name: "Guppy grass", category: "plants", price: "₹50 / pack", keywords: ["guppy grass", "najas", "fry cover", "floating", "plant", "ചെടി"] },
     { id: "pearl-weed", name: "Pearl weed", category: "plants", price: "₹50 / pack", keywords: ["pearl weed", "carpet plant", "plant", "ചെടി"] },
     { id: "cabomba", name: "Cabomba", category: "plants", price: "₹50 / pack", keywords: ["cabomba", "stem plant", "green", "plant", "ചെടി"] },
@@ -1194,7 +1187,7 @@ export const FARM_DATA = {
     // ── FISH FOOD, LIVE FEED & NETS ──
     {
       id: "flakes-food",
-      name: "Osi artemia & spirulina flakes",
+      name: "OSI artemia & spirulina flakes",
       category: "food-nets",
       price: "₹100 / pack",
       image: "/images/catalog/flakes-food.webp",
@@ -1204,7 +1197,7 @@ export const FARM_DATA = {
     },
     {
       id: "osi-artemia-flakes-macro",
-      name: "Osi artemia flakes (close-up pack)",
+      name: "OSI artemia flakes (close-up pack)",
       category: "food-nets",
       price: "₹100 / pack",
       image: "/images/catalog/osi-artemia-flakes-food.webp",
@@ -1234,7 +1227,7 @@ export const FARM_DATA = {
       keywords: ["moina net", "fish net", "fine mesh net", "scoop net", "blue net", "വല", "മൊയ്ന വല"],
     },
     { id: "princewean", name: "Princewean", category: "food-nets", price: "₹100 / pack", keywords: ["princewean", "fry food", "powder food", "micro feed", "fish food", "തീറ്റ"] },
-    { id: "osi-artemia-capsule", name: "Osi artemia capsule", category: "food-nets", price: "₹15 / pack", keywords: ["osi artemia capsule", "artemia capsule", "brine shrimp", "hatching", "fish food", "തീറ്റ"] },
+    { id: "osi-artemia-capsule", name: "OSI artemia capsule", category: "food-nets", price: "₹15 / pack", keywords: ["osi artemia capsule", "artemia capsule", "brine shrimp", "hatching", "fish food", "തീറ്റ"] },
 
     // ── FRY & EDIBLE FISH (enquiry only — no invented photos or prices) ──
     {
@@ -1265,8 +1258,8 @@ export const FARM_DATA = {
       ml: "അടുത്ത ഘട്ടം: ഇന്ത്യയിലുടനീളം കൊറിയർ",
     },
     courierNoteBody: {
-      en: "Live ornamental fish are dispatched by courier across India. Packing photos aren’t included yet — message us on WhatsApp for dispatch days and courier details for your PIN code.",
-      ml: "ഇന്ത്യയിലുടനീളം കൊറിയർ വഴി മത്സ്യങ്ങൾ അയക്കുന്നു. പാക്കിംഗ് ചിത്രങ്ങൾ ഇതുവരെ ചേർത്തിട്ടില്ല; നിങ്ങളുടെ പിൻ കോഡിലേക്കുള്ള കൊറിയർ വിവരങ്ങൾ വാട്സാപ്പിൽ ചോദിക്കൂ.",
+      en: "Live ornamental fish are packed with oxygen for courier delivery across India. Message us on WhatsApp to confirm dispatch days, courier charges, payment methods and arrival terms for your PIN code before ordering.",
+      ml: "ഇന്ത്യയിലുടനീളം കൊറിയർ വഴി ഓക്സിജൻ പാക്കിംഗിൽ മത്സ്യങ്ങൾ അയക്കുന്നു. ഓർഡർ ചെയ്യുന്നതിന് മുമ്പ് ഡിസ്പാച്ച് ദിവസങ്ങളും കൊറിയർ നിരക്കും പേയ്മെന്റ്-എത്തിച്ചേരൽ നിബന്ധനകളും വാട്സാപ്പിൽ ഉറപ്പാക്കൂ.",
     },
     steps: [
       {
@@ -1277,7 +1270,7 @@ export const FARM_DATA = {
           ml: "തൃശ്ശൂരിലെ വെയിലിൽ വളർത്തി",
         },
         body: {
-          en: "Guppies and livebearers are photographed in sunlit glass jars right beside banana leaves and Kerala laterite soil — true daylight colour, zero tank filters.",
+          en: "Guppies and livebearers are photographed in sunlit glass jars right beside banana leaves and Kerala laterite soil — true daylight colour, no photo filters.",
           ml: "വാഴയിലയ്ക്കും ചുവന്ന മണ്ണിനും അരികിൽ ഗ്ലാസ് ജാറുകളിൽ പ്രകൃതിദത്ത വെളിച്ചത്തിൽ തന്നെയാണ് മീനുകളെ കാണിക്കുന്നത്.",
         },
         image: "/images/catalog/afr.webp",
@@ -1308,7 +1301,7 @@ export const FARM_DATA = {
         },
         caption: {
           en: "Lyretail swordtail · hand check over net",
-          ml: "ലയർടെയിൽ സോഡ്‌ടെയിൽ · പരിശോധന",
+          ml: "ലൈയർടെയിൽ സോഡ്‌ടെയിൽ · പരിശോധന",
         },
       },
       {
@@ -1472,6 +1465,137 @@ export const FARM_DATA = {
       ml: "ഇന്ത്യയിലുടനീളം കൊറിയർ സൗകര്യം",
     },
   },
+
+  whyChooseUs: [
+    {
+      id: "outdoor",
+      title: { en: "Bred in Thrissur daylight", ml: "തൃശ്ശൂരിലെ പ്രകൃതിദത്ത വെളിച്ചത്തിൽ" },
+      body: {
+        en: "Raised outdoors in Nooluvally ponds and tubs — hardy lines acclimatised to Kerala climate.",
+        ml: "നൂലുവള്ളിയിലെ കുളങ്ങളിലും ടബുകളിലും വളർത്തിയ ആരോഗ്യമുള്ള ഇനങ്ങൾ.",
+      },
+    },
+    {
+      id: "honest-photos",
+      title: { en: "No photo filters", ml: "യഥാർത്ഥ ചിത്രങ്ങൾ മാത്രം" },
+      body: {
+        en: "Fish are photographed straight from our jars in natural sunlight so colours match what arrives.",
+        ml: "കൃത്രിമ ഫിൽട്ടറുകൾ ഇല്ലാതെ സ്വാഭാവിക വെളിച്ചത്തിലെടുത്ത യഥാർത്ഥ ഫോട്ടോകൾ.",
+      },
+    },
+    {
+      id: "oxygen-pack",
+      title: { en: "Oxygen-packed courier", ml: "ഓക്സിജൻ പാക്കിംഗ് & കൊറിയർ" },
+      body: {
+        en: "Live ornamental fish are packed with oxygen for dispatch across Kerala and India.",
+        ml: "കേരളത്തിലേക്കും ഇന്ത്യയിലുടനീളവും ഓക്സിജൻ നിറച്ച ബാഗുകളിൽ സുരക്ഷിതമായി അയക്കുന്നു.",
+      },
+    },
+    {
+      id: "direct-family",
+      title: { en: "Direct family WhatsApp", ml: "കുടുംബവുമായി നേരിട്ട് വാട്സാപ്പ്" },
+      body: {
+        en: "No middlemen or payment guesswork — confirm stock, prices and courier charges directly with the farm.",
+        ml: "ഇടനിലക്കാരില്ലാതെ ഫാമുമായി നേരിട്ട് ലഭ്യതയും നിരക്കും ഉറപ്പാക്കാം.",
+      },
+    },
+  ],
+
+  orderingPolicies: [
+    {
+      id: "packing",
+      label: { en: "Packing & shipping area", ml: "പാക്കിംഗും വിതരണവും" },
+      value: {
+        en: "Oxygen-packed live fish courier available across Kerala & India.",
+        ml: "കേരളത്തിലേക്കും ഇന്ത്യയിലുടനീളവും ഓക്സിജൻ പാക്കിംഗിൽ കൊറിയർ സൗകര്യം.",
+      },
+      confirmed: true,
+    },
+    {
+      id: "dispatch",
+      label: { en: "Dispatch days", ml: "ഡിസ്പാച്ച് ദിവസങ്ങൾ" },
+      value: {
+        en: "Confirm the next dispatch date on WhatsApp before ordering.",
+        ml: "ഓർഡർ ചെയ്യുന്നതിന് മുമ്പ് അടുത്ത ഡിസ്പാച്ച് ദിവസം വാട്സാപ്പിൽ ഉറപ്പാക്കൂ.",
+      },
+      confirmed: false,
+    },
+    {
+      id: "charges",
+      label: { en: "Courier charges", ml: "കൊറിയർ നിരക്ക്" },
+      value: {
+        en: "Shared directly on WhatsApp based on your order size and PIN code.",
+        ml: "ഓർഡറിന്റെ വലിപ്പവും പിൻ കോഡും അനുസരിച്ച് വാട്സാപ്പിൽ നിരക്ക് അറിയിക്കും.",
+      },
+      confirmed: false,
+    },
+    {
+      id: "doa",
+      label: { en: "Dead-on-arrival (DOA) & reporting", ml: "എത്തിച്ചേരൽ നിബന്ധനകൾ (DOA)" },
+      value: {
+        en: "Please ask for the current replacement policy and unboxing steps on WhatsApp before payment.",
+        ml: "പേയ്മെന്റിന് മുമ്പ് നിലവിലെ റീപ്ലേസ്‌മെന്റ് നിബന്ധനകൾ വാട്സാപ്പിൽ ചോദിച്ചുറപ്പാക്കൂ.",
+      },
+      confirmed: false,
+    },
+    {
+      id: "payment",
+      label: { en: "Payment methods", ml: "പേയ്മെന്റ് രീതികൾ" },
+      value: {
+        en: "No online checkout on this site — confirm accepted payment methods on WhatsApp.",
+        ml: "ഈ വെബ്സൈറ്റിൽ ഓൺലൈൻ പേയ്മെന്റ് ഇല്ല — വാട്സാപ്പിൽ ഉറപ്പാക്കൂ.",
+      },
+      confirmed: false,
+    },
+    {
+      id: "hours",
+      label: { en: "Farm visiting hours", ml: "സന്ദർശന സമയം" },
+      value: {
+        en: "Please confirm a visiting time on WhatsApp before driving to Nooluvally.",
+        ml: "ഫാമിലേക്ക് വരുന്നതിന് മുമ്പ് വാട്സാപ്പിൽ സമയം ഉറപ്പാക്കൂ.",
+      },
+      confirmed: false,
+    },
+  ],
+
+  galleryPreview: [
+    {
+      id: "gp-1",
+      src: "/images/catalog/purple-berry-dragon.webp",
+      alt: { en: "Purple berry dragon guppy inside a fine-mesh net", ml: "വലയ്ക്കുള്ളിലെ പർപ്പിൾ ബെറി ഡ്രാഗൺ ഗപ്പി" },
+      label: { en: "Purple berry dragon", ml: "പർപ്പിൾ ബെറി ഡ്രാഗൺ" },
+    },
+    {
+      id: "gp-2",
+      src: "/images/catalog/pink-cray-fish.webp",
+      alt: { en: "Valentine pink crayfish at Midhula Farm Hut", ml: "വാലന്റൈൻ പിങ്ക് ക്രേഫിഷ്" },
+      label: { en: "Valentine pink crayfish", ml: "വാലന്റൈൻ പിങ്ക് ക്രേഫിഷ്" },
+    },
+    {
+      id: "gp-3",
+      src: "/images/catalog/kohasu-koi-swordtail-black-eye.webp",
+      alt: { en: "Kohaku koi swordtail pair with red and white markings", ml: "കൊഹാകു കോയി സോഡ്‌ടെയിൽ" },
+      label: { en: "Kohaku koi swordtail", ml: "കൊഹാകു കോയി സോഡ്‌ടെയിൽ" },
+    },
+    {
+      id: "gp-4",
+      src: "/images/catalog/midnight-platy.webp",
+      alt: { en: "Midnight platy in clear water", ml: "മിഡ്നൈറ്റ് പ്ലാറ്റി" },
+      label: { en: "Midnight platy", ml: "മിഡ്നൈറ്റ് പ്ലാറ്റി" },
+    },
+    {
+      id: "gp-5",
+      src: "/images/catalog/hygrophilla.webp",
+      alt: { en: "Hygrophila difformis aquatic plant bunch", ml: "ഹൈഗ്രോഫില ജലസസ്യം" },
+      label: { en: "Hygrophila difformis", ml: "ഹൈഗ്രോഫില" },
+    },
+    {
+      id: "gp-6",
+      src: "/images/catalog/yello-tuxedo-new.webp",
+      alt: { en: "Yellow tuxedo guppy inside a glass bowl beside foliage", ml: "ഗ്ലാസ് ബൗളിലെ യെല്ലോ ടക്സീഡോ ഗപ്പി" },
+      label: { en: "Yellow tuxedo", ml: "യെല്ലോ ടക്സീഡോ" },
+    },
+  ],
 
   footer: {
     note: {

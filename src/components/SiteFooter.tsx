@@ -63,6 +63,7 @@ export function SiteFooter() {
               <li><Link href="/catalogue" className="hover:text-[#9be15d]">{lang === "ml" ? "മുഴുവൻ കാറ്റലോഗ്" : "Full catalogue"}</Link></li>
               <li><Link href="/gallery" className="hover:text-[#9be15d]">{lang === "ml" ? "ഫോട്ടോ ഗാലറി" : "Photo gallery"}</Link></li>
               <li><Link href="/journey" className="hover:text-[#9be15d]">{lang === "ml" ? "കുളത്തിൽ നിന്ന് ടാങ്കിലേക്ക്" : "Pond to tank"}</Link></li>
+              <li><Link href="/#sec-guides" className="hover:text-[#9be15d]">{lang === "ml" ? "വീഡിയോ ഗൈഡുകൾ" : "Video guides"}</Link></li>
               <li><Link href="/about" className="hover:text-[#9be15d]">{lang === "ml" ? "ഓർഡർ & വിലാസം" : "Order & visit"}</Link></li>
             </ul>
           </div>
@@ -71,12 +72,15 @@ export function SiteFooter() {
             <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8b8f8b]">
               {lang === "ml" ? "വിഭാഗങ്ങൾ" : "Categories"}
             </h3>
-            <ul className="mt-3 space-y-2.5 text-[14px] text-[#cfcfc7]">
-              <li><Link href="/catalogue?band=under100" className="hover:text-[#9be15d]">{lang === "ml" ? "₹100 & അതിൽ താഴെ" : "₹100 & under"}</Link></li>
-              <li><Link href="/catalogue?cat=guppies" className="hover:text-[#9be15d]">Guppies</Link></li>
-              <li><Link href="/catalogue?cat=swordtails" className="hover:text-[#9be15d]">Swordtails</Link></li>
-              <li><Link href="/catalogue?cat=betta" className="hover:text-[#9be15d]">Bettas &amp; zebras</Link></li>
-              <li><Link href="/catalogue?cat=plants" className="hover:text-[#9be15d]">Plants &amp; food</Link></li>
+            <ul className="mt-3 space-y-2 text-[13.5px] text-[#cfcfc7]">
+              <li><Link href="/catalogue?cat=guppies" className="hover:text-[#9be15d]">{lang === "ml" ? "ഗപ്പികൾ" : "Guppies"}</Link></li>
+              <li><Link href="/catalogue?cat=swordtails" className="hover:text-[#9be15d]">{lang === "ml" ? "സോഡ്‌ടെയിൽ" : "Swordtails"}</Link></li>
+              <li><Link href="/catalogue?cat=platies" className="hover:text-[#9be15d]">{lang === "ml" ? "പ്ലാറ്റികൾ" : "Platies"}</Link></li>
+              <li><Link href="/catalogue?cat=betta" className="hover:text-[#9be15d]">{lang === "ml" ? "ബെറ്റകൾ" : "Bettas"}</Link></li>
+              <li><Link href="/catalogue?cat=zebra" className="hover:text-[#9be15d]">{lang === "ml" ? "സീബ്ര" : "Zebra danios"}</Link></li>
+              <li><Link href="/catalogue?cat=cichlids-angel" className="hover:text-[#9be15d]">{lang === "ml" ? "സിക്ലിഡ് & എയ്ഞ്ചൽ" : "Cichlids & angel"}</Link></li>
+              <li><Link href="/catalogue?cat=plants" className="hover:text-[#9be15d]">{lang === "ml" ? "ജലസസ്യങ്ങൾ" : "Water plants"}</Link></li>
+              <li><Link href="/catalogue?cat=food-nets" className="hover:text-[#9be15d]">{lang === "ml" ? "തീറ്റ, മൊയ്ന & വല" : "Food, moina & nets"}</Link></li>
             </ul>
           </div>
 
@@ -132,7 +136,15 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-2 border-t border-white/10 py-5 font-mono text-[11px] text-[#8b8f8b] sm:flex-row sm:items-center sm:justify-between">
-          <p>{FARM_DATA.business.whatsappDisplay} · {FARM_DATA.business.secondaryPhone}</p>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <a href={`tel:+${FARM_DATA.business.whatsappNumber}`} className="hover:text-[#9be15d]">
+              {FARM_DATA.business.whatsappDisplay}
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href="tel:+918606428768" className="hover:text-[#9be15d]">
+              {FARM_DATA.business.secondaryPhone}
+            </a>
+          </p>
           <p>© 2026 {FARM_DATA.business.name} · Thrissur, Kerala</p>
         </div>
       </div>
