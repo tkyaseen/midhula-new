@@ -7,25 +7,28 @@ import { motion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
+  Check,
   ChevronLeft,
   ChevronRight,
   Images,
-  LayoutGrid,
   MapPin,
   MessageCircle,
   Play,
   Sparkles,
   Tag,
   Truck,
-  Waves,
 } from "lucide-react";
-import { InstagramGlyph as Instagram } from "./BrandGlyphs";
 import {
   FARM_DATA,
   type CategoryId,
   buildWhatsAppUrl,
 } from "@/data/farmData";
 import { matchesPriceBand } from "@/lib/cartUtils";
+import {
+  FishBagIcon,
+  InstagramGlyph as Instagram,
+  PondRippleIcon,
+} from "./BrandGlyphs";
 import { LeadQuoteWidget } from "./LeadQuoteWidget";
 import { ProductCard } from "./ProductCard";
 import { SpotlightCard } from "./SpotlightCard";
@@ -61,12 +64,12 @@ const FEATURED_IDS = [
 ];
 
 const HERO_QUICK_CHIPS = [
-  { href: "/catalogue?band=under100", en: "₹100 & under", ml: "₹100 വരെ", accent: "green" },
-  { href: "/catalogue?cat=guppies", en: "Guppies", ml: "ഗപ്പികൾ", accent: "magenta" },
-  { href: "/catalogue?cat=swordtails", en: "Swordtails", ml: "സോഡ്‌ടെയിൽ", accent: "magenta" },
-  { href: "/catalogue?cat=betta", en: "Bettas", ml: "ബെറ്റ", accent: "cobalt" },
-  { href: "/catalogue?cat=plants", en: "Plants", ml: "ജലസസ്യങ്ങൾ", accent: "green" },
-  { href: "/catalogue?catalog=1", en: "Vendor catalogue", ml: "വെണ്ടർ കാറ്റലോഗ്", accent: "cobalt" },
+  { href: "/catalogue?band=under100", en: "₹100 & under", ml: "₹100 വരെ" },
+  { href: "/catalogue?cat=guppies", en: "Guppies", ml: "ഗപ്പികൾ" },
+  { href: "/catalogue?cat=swordtails", en: "Swordtails", ml: "സോഡ്‌ടെയിൽ" },
+  { href: "/catalogue?cat=betta", en: "Bettas", ml: "ബെറ്റ" },
+  { href: "/catalogue?cat=plants", en: "Plants", ml: "ജലസസ്യങ്ങൾ" },
+  { href: "/catalogue?catalog=1", en: "Vendor catalogue", ml: "വെണ്ടർ കാറ്റലോഗ്" },
 ] as const;
 
 const STARTER_PREVIEW = [
@@ -81,6 +84,22 @@ const VENDOR_MOSAIC = [
   { src: "/images/catalog/metal-red.webp", alt: "Metal red guppy" },
   { src: "/images/catalog/vilot-king-kobra.webp", alt: "Violet king cobra guppy" },
   { src: "/images/catalog/beeta.webp", alt: "Blue fancy betta" },
+];
+
+const HOME_OFFERINGS = [
+  { en: "Ornamental pairs", ml: "അലങ്കാര മത്സ്യങ്ങൾ" },
+  { en: "Water plants & moss", ml: "ജലസസ്യങ്ങൾ" },
+  { en: "Live moina & flakes", ml: "മൊയ്ന & തീറ്റ" },
+  { en: "Fry & edible fish", ml: "കുഞ്ഞുങ്ങൾ & ഭക്ഷ്യമത്സ്യം" },
+];
+
+const HERO_BUBBLES = [
+  { left: "48%", size: 7, dur: 11, delay: 0 },
+  { left: "58%", size: 11, dur: 14, delay: 2.5 },
+  { left: "68%", size: 6, dur: 10, delay: 5 },
+  { left: "77%", size: 13, dur: 16, delay: 1.2 },
+  { left: "86%", size: 8, dur: 12, delay: 3.8 },
+  { left: "93%", size: 6, dur: 13, delay: 6.1 },
 ];
 
 export function HomeShowcase() {
@@ -144,24 +163,37 @@ export function HomeShowcase() {
 
   return (
     <div>
-      {/* 1. Minimalist Cinema Hero — seamless betta video + subtle triad aura + quick CTAs */}
-      <section className="relative overflow-hidden bg-black text-[#f4f2f4]">
-        {/* Ambient low-opacity triad pools behind the text side only */}
+      {/* 1. Cinema Aquarium Hero — seamless betta + rising O2 bubbles + quick pills */}
+      <section className="relative overflow-hidden bg-black text-[#f5f3f6]">
+        {/* Ambient low-opacity triad & aqua pools */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-24 top-8 h-72 w-72 rounded-full bg-[#ab1076]/22 blur-[100px]"
+          className="pointer-events-none absolute -left-24 top-8 h-72 w-72 rounded-full bg-[#ab1076]/24 blur-[110px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-6 left-1/4 h-64 w-64 rounded-full bg-[#111e9a]/24 blur-[110px]"
-        />
-        <div
-          aria-hidden="true"
-          className="mfh-carbon-grid-dark pointer-events-none absolute inset-x-0 bottom-0 h-28 opacity-55"
+          className="pointer-events-none absolute bottom-4 left-1/4 h-64 w-64 rounded-full bg-[#0ea5e9]/16 blur-[110px]"
         />
 
-        <div className="mfh-container relative flex min-h-[70svh] flex-col justify-end lg:min-h-[clamp(540px,74svh,780px)] lg:justify-between">
-          {/* Betta hero media (pure #000 blends seamlessly into subtle ambient triad glow) */}
+        {/* Delicate rising O2 bubbles behind the betta */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          {HERO_BUBBLES.map((b, idx) => (
+            <span
+              key={idx}
+              className="mfh-hero-bubble"
+              style={{
+                left: b.left,
+                width: `${b.size}px`,
+                height: `${b.size}px`,
+                animationDuration: `${b.dur}s`,
+                animationDelay: `${b.delay}s`,
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="mfh-container relative flex min-h-[70svh] flex-col justify-end lg:min-h-[clamp(540px,74svh,770px)] lg:justify-between">
+          {/* Betta hero media (pure #000 blends seamlessly into ambient glow) */}
           <div className="relative -mx-[clamp(0.875rem,2.5vw,3rem)] h-[36svh] w-[calc(100%+2*clamp(0.875rem,2.5vw,3rem))] shrink-0 mix-blend-screen sm:h-[42svh] lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:h-full lg:w-[64%]">
             {reducedMotion ? (
               <Image
@@ -194,22 +226,22 @@ export function HomeShowcase() {
 
           {/* Copy + primary conversion CTAs */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 1, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 flex flex-1 flex-col justify-end pb-7 pt-2 lg:max-w-[min(48vw,650px)] lg:justify-center lg:py-16"
           >
             <div
               aria-hidden="true"
               className="mb-4 flex h-[3.5px] w-24 overflow-hidden rounded-full"
             >
-              <span className="h-full w-12 bg-[#e11d9c]" />
+              <span className="h-full w-10 bg-[#e11d9c]" />
+              <span className="h-full w-7 bg-[#0ea5e9]" />
               <span className="h-full w-7 bg-[#0f8f11]" />
-              <span className="h-full w-5 bg-[#4357ff]" />
             </div>
 
             <h1
-              className={`font-[family-name:var(--font-heading)] text-[clamp(2rem,4.9vw,4.6rem)] font-bold tracking-[-0.025em] text-[#f4f2f4] ${
+              className={`font-[family-name:var(--font-heading)] text-[clamp(2rem,4.9vw,4.6rem)] font-bold tracking-[-0.025em] text-[#f5f3f6] ${
                 lang === "ml" ? "leading-[1.2]" : "leading-[1.03]"
               }`}
             >
@@ -218,10 +250,10 @@ export function HomeShowcase() {
                 : "Rare freshwater fish. Direct from Thrissur."}
             </h1>
 
-            <p className="mt-3 max-w-[46ch] text-[14.5px] leading-relaxed text-[#cfccd1] sm:text-[16px]">
+            <p className="mt-3 max-w-[46ch] text-[14.5px] leading-relaxed text-[#cfccd4] sm:text-[16px]">
               {lang === "ml"
-                ? "നൂലുവള്ളിയിലെ ഫാമിൽ നിന്നുള്ള 142 ഇനങ്ങൾ. കാർട്ടിൽ ചേർത്ത് വാട്സാപ്പിൽ നേരിട്ട് ഓർഡർ ചെയ്യൂ."
-                : `${counts.total} ornamental, plant & feed lines starting at ₹10. Build your list and order together on WhatsApp — courier across India.`}
+                ? `നൂലുവള്ളിയിലെ ഫാമിൽ നിന്നുള്ള ${counts.total} ഇനങ്ങൾ. ഫിഷ് ബാഗിൽ ചേർത്ത് വാട്സാപ്പിൽ നേരിട്ട് ഓർഡർ ചെയ്യൂ.`
+                : `${counts.total} ornamental, plant & feed lines starting at ₹10. Pack them into your fish bag and order all at once on WhatsApp.`}
             </p>
 
             {/* Primary conversion buttons */}
@@ -238,9 +270,9 @@ export function HomeShowcase() {
 
               <Link
                 href="/catalogue"
-                className="mfh-btn mfh-glass inline-flex min-h-11.5 items-center gap-1.5 rounded-[12px] border border-white/22 bg-white/10 px-4.5 py-2.5 text-[14.5px] font-semibold text-[#f4f2f4] hover:border-[#f782cf] hover:bg-white/16"
+                className="mfh-btn mfh-glass inline-flex min-h-11.5 items-center gap-2 rounded-[12px] border border-white/22 bg-white/10 px-4.5 py-2.5 text-[14.5px] font-semibold text-[#f5f3f6] hover:border-[#56ccf2] hover:bg-white/16"
               >
-                <LayoutGrid className="h-4 w-4 text-[#f782cf]" />
+                <FishBagIcon className="h-4.5 w-4.5 text-[#56ccf2]" />
                 <span>
                   {lang === "ml"
                     ? `കാറ്റലോഗ് (${counts.total})`
@@ -249,13 +281,13 @@ export function HomeShowcase() {
               </Link>
             </div>
 
-            {/* Frosted quick-jump pills for instant Instagram-DM tap navigation */}
+            {/* Frosted quick-jump pills */}
             <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto pb-1">
               {HERO_QUICK_CHIPS.map((chip) => (
                 <Link
                   key={chip.href}
                   href={chip.href}
-                  className="mfh-glass shrink-0 rounded-full border border-white/16 bg-white/7 px-3.5 py-1.5 text-[12px] font-semibold text-[#e6e3e8] transition-all hover:border-white/35 hover:bg-white/14"
+                  className="mfh-glass shrink-0 rounded-full border border-white/18 bg-white/[0.08] px-3.5 py-1.5 text-[12px] font-semibold text-[#e6e3ea] transition-all hover:border-[#56ccf2]/60 hover:bg-white/16"
                 >
                   {chip[lang]}
                 </Link>
@@ -263,9 +295,9 @@ export function HomeShowcase() {
             </div>
           </motion.div>
 
-          {/* Compact frosted fact bar (strictly real verified facts only) */}
+          {/* Compact frosted fact bar (verified real facts only) */}
           <div className="relative z-10 hidden pb-7 lg:block">
-            <div className="mfh-glass inline-flex flex-wrap items-center gap-x-6 gap-y-2 rounded-[16px] border border-white/14 bg-white/[0.06] px-5 py-3 text-[13px] text-[#dedbe0]">
+            <div className="mfh-glass inline-flex flex-wrap items-center gap-x-6 gap-y-2 rounded-[16px] border border-white/16 bg-white/[0.07] px-5 py-3 text-[13px] text-[#e1dee6]">
               <span className="inline-flex items-center gap-2 font-semibold">
                 <Tag className="h-4 w-4 text-[#f782cf]" />
                 {lang === "ml" ? "വില തുടക്കം ₹10" : "Starting from ₹10 / piece"}
@@ -279,7 +311,7 @@ export function HomeShowcase() {
               </span>
               <span className="h-3.5 w-px bg-white/18" aria-hidden="true" />
               <span className="inline-flex items-center gap-2 font-semibold">
-                <Truck className="h-4 w-4 text-[#a3b2ff]" />
+                <Truck className="h-4 w-4 text-[#56ccf2]" />
                 {lang === "ml"
                   ? "ഇന്ത്യയിലുടനീളം കൊറിയർ"
                   : "Courier across India"}
@@ -287,16 +319,10 @@ export function HomeShowcase() {
             </div>
           </div>
         </div>
-
-        <div aria-hidden="true" className="flex h-[2px] w-full">
-          <span className="h-full w-1/3 bg-[#ab1076]" />
-          <span className="h-full w-1/3 bg-[#0f8f11]" />
-          <span className="h-full w-1/3 bg-[#2436cf]" />
-        </div>
       </section>
 
       {/* 2. Flipkart-speed Category Quick Rail */}
-      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 py-4 sm:py-5">
+      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 py-4 sm:py-5">
         <div className="mfh-container">
           <div className="no-scrollbar flex gap-3 overflow-x-auto pb-1 sm:gap-5 lg:justify-between">
             {CATEGORY_STRIP.map((entry) => {
@@ -308,7 +334,7 @@ export function HomeShowcase() {
                   href={`/catalogue?cat=${cat.id}`}
                   className="group flex w-[74px] shrink-0 flex-col items-center gap-1.5 text-center sm:w-[88px]"
                 >
-                  <div className="relative h-14 w-14 overflow-hidden rounded-[16px] border border-[var(--glass-border-strong)] bg-[var(--bg-elevated)] shadow-sm transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[var(--accent-magenta-bright)] group-hover:shadow-md sm:h-16 sm:w-16">
+                  <div className="relative h-14 w-14 overflow-hidden rounded-[16px] border border-[var(--glass-border-strong)] bg-[var(--bg-elevated)] shadow-sm transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[var(--accent-aqua-text)] group-hover:shadow-md sm:h-16 sm:w-16">
                     {entry.image ? (
                       <Image
                         src={entry.image}
@@ -318,7 +344,7 @@ export function HomeShowcase() {
                         className="object-cover transition-transform duration-300 group-hover:scale-110"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#ab1076]/20 via-transparent to-[#3b4ff5]/20 text-[var(--accent-magenta-text)]">
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#0ea5e9]/20 via-transparent to-[#ab1076]/20 text-[var(--accent-aqua-text)]">
                         <Sparkles className="h-5 w-5" />
                       </div>
                     )}
@@ -333,7 +359,7 @@ export function HomeShowcase() {
         </div>
       </section>
 
-      {/* 3. Signature Asymmetric Bento Grid (Glassmorphism + Ambient Triad Mesh + Direct Leads) */}
+      {/* 3. Signature Asymmetric Liquid-Glass Bento Grid */}
       <section className="mfh-ambient-canvas py-10 sm:py-14 lg:py-16">
         <div className="mfh-container">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
@@ -343,8 +369,8 @@ export function HomeShowcase() {
               </h2>
               <p className="mt-1 text-[13.5px] text-[var(--text-muted)] sm:text-[15px]">
                 {lang === "ml"
-                  ? "വില നോക്കി കാർട്ടിൽ ചേർക്കൂ, അല്ലെങ്കിൽ നേരിട്ട് വാട്സാപ്പിൽ ചോദിക്കൂ."
-                  : "Jump straight to verified prices, our WhatsApp catalogue, or a custom stock quote."}
+                  ? "വില നോക്കി ഫിഷ് ബാഗിൽ ചേർക്കൂ, അല്ലെങ്കിൽ നേരിട്ട് വാട്സാപ്പിൽ ചോദിക്കൂ."
+                  : "Browse verified prices, open our WhatsApp catalogue, or request a live quote."}
               </p>
             </div>
             <Link
@@ -360,14 +386,8 @@ export function HomeShowcase() {
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-6 lg:grid-cols-12 lg:gap-5">
             {/* Tile A: Outdoor Guppy Spotlight (7 cols) */}
-            <motion.div
-              initial={{ opacity: 1, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="md:col-span-6 lg:col-span-7"
-            >
-              <div className="group relative flex min-h-[300px] h-full flex-col justify-end overflow-hidden rounded-[22px] border border-[var(--glass-border-strong)] bg-[#0e0d10] p-6 text-[#f4f2f4] shadow-[var(--shadow-card)] sm:min-h-[340px] sm:p-8">
+            <div className="md:col-span-6 lg:col-span-7">
+              <div className="group relative flex min-h-[300px] h-full flex-col justify-end overflow-hidden rounded-[22px] border border-[var(--glass-border-strong)] bg-[#0e0d10] p-6 text-[#f5f3f6] shadow-[var(--shadow-card)] sm:min-h-[340px] sm:p-8">
                 <Image
                   src="/images/catalog/afr.webp"
                   alt="AFR guppies swimming in sunlit outdoor jar beside a banana leaf in Thrissur"
@@ -377,11 +397,11 @@ export function HomeShowcase() {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,9,0.9)_0%,rgba(7,7,9,0.48)_45%,rgba(7,7,9,0.08)_100%)]"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(6,7,10,0.9)_0%,rgba(6,7,10,0.46)_46%,rgba(6,7,10,0.08)_100%)]"
                 />
                 <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                   <div className="max-w-md">
-                    <span className="mfh-glass inline-flex items-center rounded-full border border-white/22 bg-white/10 px-3 py-1 text-[11.5px] font-semibold text-[#f4f2f4]">
+                    <span className="mfh-glass inline-flex items-center rounded-full border border-white/24 bg-white/12 px-3 py-1 text-[11.5px] font-semibold text-[#f5f3f6]">
                       {lang === "ml"
                         ? `${counts.guppies} ഗപ്പി ഇനങ്ങൾ · ₹120 മുതൽ`
                         : `${counts.guppies} guppy lines · From ₹120 / pair`}
@@ -407,23 +427,17 @@ export function HomeShowcase() {
                   </Link>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Tile B: Official WhatsApp Vendor Catalogue Pass (5 cols — clicks straight to WhatsApp!) */}
-            <motion.div
-              initial={{ opacity: 1, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.35, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
-              className="md:col-span-6 lg:col-span-5"
-            >
+            {/* Tile B: Official WhatsApp Vendor Catalogue Pass (5 cols) */}
+            <div className="md:col-span-6 lg:col-span-5">
               <a
                 href={catalogHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mfh-triad-border group block h-full rounded-[23px] p-[1.5px] shadow-[var(--shadow-card)] transition-transform duration-300 hover:-translate-y-0.5"
               >
-                <div className="mfh-carbon-grid-dark flex h-full flex-col justify-between rounded-[21.5px] bg-[#121115] p-5 text-[#f4f2f4] sm:p-6">
+                <div className="mfh-carbon-grid-dark flex h-full flex-col justify-between gap-4 rounded-[21.5px] bg-[#101218] p-5 text-[#f5f3f6] sm:p-6">
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
@@ -438,19 +452,18 @@ export function HomeShowcase() {
                           <p className="text-[11.5px] font-semibold text-[#6ee672]">
                             {FARM_DATA.vendorCatalog.cardLabel[lang]}
                           </p>
-                          <p className="text-[12px] text-[#b4b0b8]">
+                          <p className="text-[12px] text-[#b4b8c4]">
                             +91 81291 20437
                           </p>
                         </div>
                       </div>
-                      <ArrowUpRight className="h-5 w-5 shrink-0 text-[#d5d2d6] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+                      <ArrowUpRight className="h-5 w-5 shrink-0 text-[#d7d5dc] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
                     </div>
 
                     <h3 className="mt-4 font-[family-name:var(--font-heading)] text-[clamp(1.35rem,2.3vw,1.85rem)] font-bold leading-tight">
                       {FARM_DATA.vendorCatalog.heading[lang]}
                     </h3>
 
-                    {/* 4-shot micro mosaic */}
                     <div className="mt-4 grid grid-cols-4 gap-2">
                       {VENDOR_MOSAIC.map((shot) => (
                         <div
@@ -469,18 +482,18 @@ export function HomeShowcase() {
                     </div>
                   </div>
 
-                  <span className="mfh-btn mt-5 inline-flex h-11.5 w-full items-center justify-center gap-2 rounded-[12px] bg-[#0b7a0e] px-4 text-[14px] font-bold text-white group-hover:bg-[#0e9612]">
+                  <span className="mfh-btn inline-flex h-11.5 w-full items-center justify-center gap-2 rounded-[12px] bg-[#0b7a0e] px-4 text-[14px] font-bold text-white group-hover:bg-[#0e9612]">
                     <MessageCircle className="h-4.5 w-4.5 shrink-0" />
                     <span>{FARM_DATA.vendorCatalog.cta[lang]}</span>
                   </span>
                 </div>
               </a>
-            </motion.div>
+            </div>
 
             {/* Tile C: Under ₹100 Starter Picks (4 cols) */}
             <SpotlightCard
               spotColor="rgba(15, 143, 17, 0.16)"
-              className="flex flex-col justify-between p-5 sm:p-6 md:col-span-3 lg:col-span-4"
+              className="flex flex-col justify-between gap-4 p-5 sm:p-6 md:col-span-3 lg:col-span-4"
             >
               <div className="relative z-10">
                 <p className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--accent-green-text)]">
@@ -493,7 +506,7 @@ export function HomeShowcase() {
                     : `${counts.under100} picks at ₹100 & under`}
                 </h3>
 
-                <ul className="mt-4 divide-y divide-[var(--border-subtle)] text-[13.5px]">
+                <ul className="mt-3.5 divide-y divide-[var(--border-subtle)] text-[13.5px]">
                   {STARTER_PREVIEW.map((row) => (
                     <li
                       key={row.name}
@@ -512,7 +525,7 @@ export function HomeShowcase() {
 
               <Link
                 href="/catalogue?band=under100"
-                className="relative z-10 mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--accent-green-text)] underline-offset-4 hover:underline"
+                className="relative z-10 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--accent-green-text)] underline-offset-4 hover:underline"
               >
                 <span>
                   {lang === "ml" ? "₹100 വരെയുള്ളവ കാണൂ" : "Browse ₹100 & under"}
@@ -521,14 +534,14 @@ export function HomeShowcase() {
               </Link>
             </SpotlightCard>
 
-            {/* Tile D: Real Photo Gallery Stack (4 cols) */}
+            {/* Tile D: Real Photo Gallery Fan (4 cols) */}
             <SpotlightCard
               spotColor="rgba(225, 29, 156, 0.16)"
               className="md:col-span-3 lg:col-span-4"
             >
               <Link
                 href="/gallery"
-                className="group relative z-10 flex h-full flex-col justify-between p-5 sm:p-6"
+                className="group relative z-10 flex h-full flex-col justify-between gap-4 p-5 sm:p-6"
               >
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--accent-magenta-text)]">
@@ -547,8 +560,7 @@ export function HomeShowcase() {
                   </p>
                 </div>
 
-                {/* Tactile overlapping photo fan */}
-                <div className="relative mt-5 flex h-28 items-center justify-center sm:h-32">
+                <div className="relative flex h-28 items-center justify-center sm:h-32">
                   {[
                     {
                       src: "/images/catalog/pink-cray-fish.webp",
@@ -581,7 +593,7 @@ export function HomeShowcase() {
                   ))}
                 </div>
 
-                <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--accent-magenta-text)]">
+                <span className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--accent-magenta-text)]">
                   <span>{lang === "ml" ? "ഗാലറി തുറക്കൂ" : "Open gallery"}</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
@@ -592,7 +604,7 @@ export function HomeShowcase() {
             <div className="md:col-span-6 lg:col-span-4">
               <Link
                 href="/journey"
-                className="group relative flex min-h-[250px] h-full flex-col justify-end overflow-hidden rounded-[22px] border border-[var(--glass-border-strong)] bg-[#0f1018] p-5 text-[#f4f2f4] shadow-[var(--shadow-card)] sm:p-6"
+                className="group relative flex min-h-[250px] h-full flex-col justify-end overflow-hidden rounded-[22px] border border-[var(--glass-border-strong)] bg-[#071522] p-5 text-[#f5f3f6] shadow-[var(--shadow-card)] sm:p-6"
               >
                 <Image
                   src="/images/catalog/yello-tuxedo-new.webp"
@@ -603,11 +615,11 @@ export function HomeShowcase() {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(17,30,154,0.88)_0%,rgba(12,11,16,0.52)_50%,transparent_100%)]"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(3,105,161,0.88)_0%,rgba(8,14,24,0.52)_52%,transparent_100%)]"
                 />
                 <div className="relative z-10">
-                  <p className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#c0cbff]">
-                    <Waves className="h-3.5 w-3.5" />
+                  <p className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#bae6fd]">
+                    <PondRippleIcon className="h-4 w-4" />
                     <span>{lang === "ml" ? "4 ഘട്ടങ്ങൾ" : "4 photographed steps"}</span>
                   </p>
                   <h3 className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight">
@@ -623,37 +635,45 @@ export function HomeShowcase() {
               </Link>
             </div>
 
-            {/* Tile F: Interactive Quick Quote & PIN Courier Check (7 cols — pure lead gen!) */}
+            {/* Tile F: Interactive Quick Quote & PIN Courier Check (7 cols) */}
             <SpotlightCard
-              spotColor="rgba(67, 87, 255, 0.16)"
+              spotColor="rgba(14, 165, 233, 0.16)"
               className="p-5 sm:p-7 md:col-span-6 lg:col-span-7"
             >
               <LeadQuoteWidget compact />
             </SpotlightCard>
 
-            {/* Tile G: Direct Line & Visit Hub (5 cols — lean, action-first!) */}
+            {/* Tile G: Direct Line & Visit Hub (5 cols — balanced, zero empty gap!) */}
             <SpotlightCard
-              spotColor="rgba(171, 16, 118, 0.14)"
-              className="flex flex-col justify-between p-5 sm:p-7 md:col-span-6 lg:col-span-5"
+              spotColor="rgba(171, 16, 118, 0.15)"
+              className="flex flex-col justify-between gap-4 p-5 sm:p-7 md:col-span-6 lg:col-span-5"
             >
               <div className="relative z-10">
-                <p className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--accent-cobalt-text)]">
+                <p className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--accent-aqua-text)]">
                   <MapPin className="h-3.5 w-3.5" />
                   <span>{lang === "ml" ? "നേരിട്ട് ബന്ധപ്പെടാം" : "Direct line & farm visit"}</span>
                 </p>
                 <h3 className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight text-[var(--text-primary)]">
                   {FARM_DATA.business.whatsappDisplay}
                 </h3>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-1 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
                   {addressShort}
                 </p>
-                <p className="mt-1 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--text-muted)]">
-                  <Truck className="h-3.5 w-3.5 shrink-0 text-[var(--accent-green-text)]" />
-                  <span>{FARM_DATA.visitSection.courierTag[lang]}</span>
-                </p>
+
+                <div className="mt-3.5 grid grid-cols-2 gap-1.5">
+                  {HOME_OFFERINGS.map((chip) => (
+                    <span
+                      key={chip.en}
+                      className="inline-flex items-center gap-1.5 rounded-[9px] border border-[var(--glass-border)] bg-[var(--glass-pill)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--text-secondary)]"
+                    >
+                      <Check className="h-3 w-3 shrink-0 text-[var(--accent-green-text)]" />
+                      <span className="truncate">{chip[lang]}</span>
+                    </span>
+                  ))}
+                </div>
               </div>
 
-              <div className="relative z-10 mt-6 grid grid-cols-2 gap-2.5">
+              <div className="relative z-10 grid grid-cols-2 gap-2.5">
                 <a
                   href={waHref}
                   target="_blank"
@@ -679,7 +699,7 @@ export function HomeShowcase() {
                   rel="noopener noreferrer"
                   className="mfh-glass-pill inline-flex h-10 items-center justify-center gap-1.5 rounded-[11px] px-3 text-[13px] font-semibold text-[var(--text-primary)]"
                 >
-                  <Play className="h-3.5 w-3.5 text-[var(--accent-cobalt-text)]" />
+                  <Play className="h-3.5 w-3.5 text-[var(--accent-aqua-text)]" />
                   <span>YouTube</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
@@ -689,18 +709,21 @@ export function HomeShowcase() {
         </div>
       </section>
 
-      {/* 4. Smooth Horizontal Featured Shelf (Add to cart → bulk WhatsApp checkout) */}
+      {/* 4. Smooth Horizontal Featured Shelf ("Fill your fish bag") */}
       <section className="mfh-carbon-grid border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 py-12 sm:py-16">
         <div className="mfh-container">
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
-              <h2 className="font-[family-name:var(--font-heading)] text-[clamp(1.5rem,2.9vw,2.35rem)] font-bold leading-tight text-[var(--text-primary)]">
-                {lang === "ml" ? "കാർട്ടിലേക്ക് ചേർത്ത് ഓർഡർ ചെയ്യൂ" : "Popular varieties to add"}
+              <h2 className="inline-flex items-center gap-2 font-[family-name:var(--font-heading)] text-[clamp(1.5rem,2.9vw,2.35rem)] font-bold leading-tight text-[var(--text-primary)]">
+                <FishBagIcon className="h-6 w-6 text-[var(--accent-aqua-text)] sm:h-7 sm:w-7" />
+                <span>
+                  {lang === "ml" ? "നിങ്ങളുടെ ഫിഷ് ബാഗിൽ ചേർക്കൂ" : "Fill your fish bag"}
+                </span>
               </h2>
               <p className="mt-1 text-[13.5px] text-[var(--text-muted)] sm:text-[14.5px]">
                 {lang === "ml"
-                  ? "പല ഇനങ്ങളും ഒന്നിച്ച് കാർട്ടിൽ ചേർത്ത് ഒരു മെസ്സേജിൽ ഓർഡർ ചെയ്യാം."
-                  : "Pick multiple pairs, plants or feed packs and send one combined order."}
+                  ? "പല ഇനങ്ങളും ഒന്നിച്ച് ബാഗിൽ ചേർത്ത് ഒരു മെസ്സേജിൽ ഓർഡർ ചെയ്യാം."
+                  : "Add pairs, plants or feed packs to one oxygen-packed WhatsApp order."}
               </p>
             </div>
 
@@ -744,10 +767,63 @@ export function HomeShowcase() {
               </div>
             ))}
           </div>
+
+          {/* 3-Step Oxygen-Bag Ordering Ribbon */}
+          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {[
+              {
+                icon: FishBagIcon,
+                step: "01",
+                title: lang === "ml" ? "ബാഗിലേക്ക് ചേർക്കൂ" : "Add to fish bag",
+                body:
+                  lang === "ml"
+                    ? "ആവശ്യമുള്ള മത്സ്യങ്ങളും ചെടികളും തിരഞ്ഞെടുക്കൂ."
+                    : "Pick multiple varieties, plants & feed together.",
+              },
+              {
+                icon: MessageCircle,
+                step: "02",
+                title: lang === "ml" ? "വാട്സാപ്പിൽ അയക്കൂ" : "Send one WhatsApp list",
+                body:
+                  lang === "ml"
+                    ? "വിലയും പിൻ കോഡും സഹിതം ഒരൊറ്റ മെസ്സേജായി എത്തും."
+                    : "Confirm live stock & courier cost directly with us.",
+              },
+              {
+                icon: Truck,
+                step: "03",
+                title: lang === "ml" ? "പാക്ക് ചെയ്ത് അയക്കാം" : "Packed & couriered",
+                body:
+                  lang === "ml"
+                    ? "തൃശ്ശൂരിൽ നിന്ന് ഇന്ത്യയിലുടനീളം കൊറിയർ സൗകര്യം."
+                    : "Netted from Nooluvally & shipped across India.",
+              },
+            ].map(({ icon: Icon, step, title, body }) => (
+              <div
+                key={step}
+                className="mfh-glass-card flex items-start gap-3.5 rounded-[16px] px-4 py-3.5"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-[var(--glass-border-strong)] bg-[var(--glass-pill)] text-[var(--accent-aqua-text)]">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[13.5px] font-bold text-[var(--text-primary)]">
+                    <span className="mr-1.5 font-mono text-[11px] text-[var(--accent-magenta-text)]">
+                      {step}
+                    </span>
+                    {title}
+                  </p>
+                  <p className="mt-0.5 text-[12.5px] leading-snug text-[var(--text-muted)]">
+                    {body}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 5. Price-Band Conversion Portals (real counts computed from farmData) */}
+      {/* 5. Price-Band Conversion Portals */}
       <section className="py-10 sm:py-12">
         <div className="mfh-container">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:gap-4">
@@ -779,8 +855,8 @@ export function HomeShowcase() {
                   lang === "ml"
                     ? `${counts.premium} അപൂർവ്വ ഇനങ്ങൾ`
                     : `${counts.premium} rare pairs, cichlids & crayfish`,
-                grad: "from-[#3b4ff5]/20 via-transparent to-transparent",
-                accentText: "text-[var(--accent-cobalt-text)]",
+                grad: "from-[#0ea5e9]/20 via-transparent to-transparent",
+                accentText: "text-[var(--accent-aqua-text)]",
               },
             ].map((band) => (
               <Link
@@ -805,8 +881,8 @@ export function HomeShowcase() {
         </div>
       </section>
 
-      {/* 6. Compact Minimalist Instagram 6-Shot Strip */}
-      <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 py-10 sm:py-12">
+      {/* 6. Compact Instagram 6-Shot Strip */}
+      <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 py-10 sm:py-12">
         <div className="mfh-container">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
@@ -835,7 +911,7 @@ export function HomeShowcase() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={post.caption[lang]}
-                className="mfh-img-bg group relative aspect-square overflow-hidden rounded-[12px] border border-[var(--glass-border)] transition-all hover:border-[var(--accent-magenta-bright)]"
+                className="mfh-img-bg group relative aspect-square overflow-hidden rounded-[12px] border border-[var(--glass-border)] transition-all hover:border-[var(--accent-aqua-text)]"
               >
                 <Image
                   src={post.image}

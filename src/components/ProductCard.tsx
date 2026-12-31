@@ -7,8 +7,8 @@ import {
   MessageCircle,
   Minus,
   Plus,
-  ShoppingBag,
 } from "lucide-react";
+import { FishBagIcon } from "./BrandGlyphs";
 import {
   FARM_DATA,
   type FishItem,
@@ -129,12 +129,12 @@ export function ProductCard({ item, compact = false }: ProductCardProps) {
               onClick={() => addToCart(item.id, 1)}
               className="mfh-btn inline-flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] bg-[var(--glass-pill)] px-2 text-[12px] font-semibold text-[var(--text-primary)] ring-1 ring-[var(--glass-border-strong)] hover:bg-[var(--accent-magenta)] hover:text-white hover:ring-[var(--accent-magenta)] sm:text-[12.5px]"
             >
-              <ShoppingBag className="h-3.5 w-3.5 shrink-0" />
+              <FishBagIcon className="h-4 w-4 shrink-0" />
               <span className="whitespace-nowrap sm:hidden">
-                {lang === "ml" ? "ചേർക്കൂ" : "Add"}
+                {lang === "ml" ? "ബാഗിൽ" : "Bag"}
               </span>
               <span className="hidden whitespace-nowrap sm:inline">
-                {lang === "ml" ? "കാർട്ടിൽ ചേർക്കൂ" : "Add to cart"}
+                {lang === "ml" ? "ബാഗിൽ ചേർക്കൂ" : "Add to bag"}
               </span>
             </motion.button>
           ) : (

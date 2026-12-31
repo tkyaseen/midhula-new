@@ -9,9 +9,9 @@ import {
   MessageCircle,
   Minus,
   Plus,
-  ShoppingBag,
   X,
 } from "lucide-react";
+import { FishBagIcon } from "./BrandGlyphs";
 import { FARM_DATA, buildFishWhatsAppUrl } from "@/data/farmData";
 import { useStore } from "./StoreProvider";
 
@@ -133,8 +133,8 @@ export function QuickViewModal() {
                       onClick={() => addToCart(item.id, 1)}
                       className="mfh-btn inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[var(--accent-magenta)] text-[14px] font-semibold text-white hover:opacity-90"
                     >
-                      <ShoppingBag className="h-4 w-4" />
-                      <span>{lang === "ml" ? "കാർട്ടിലേക്ക് ചേർക്കൂ" : "Add to cart"}</span>
+                      <FishBagIcon className="h-4.5 w-4.5" />
+                      <span>{lang === "ml" ? "ബാഗിലേക്ക് ചേർക്കൂ" : "Add to bag"}</span>
                     </button>
                   ) : (
                     <div className="flex items-center gap-2">
@@ -166,9 +166,9 @@ export function QuickViewModal() {
                           setQuickViewItem(null);
                           setCartOpen(true);
                         }}
-                        className="mfh-btn h-11 cursor-pointer rounded-[8px] bg-[var(--accent-green-btn)] px-4 text-[13.5px] font-semibold text-white"
+                        className="mfh-btn h-11 cursor-pointer rounded-[10px] bg-[var(--accent-green-btn)] px-4 text-[13.5px] font-semibold text-white"
                       >
-                        {lang === "ml" ? "കാർട്ട്" : "View cart"}
+                        {lang === "ml" ? "ബാഗ്" : "View bag"}
                       </button>
                     </div>
                   )}

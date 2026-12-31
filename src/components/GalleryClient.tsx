@@ -7,9 +7,9 @@ import {
   ChevronLeft,
   ChevronRight,
   MessageCircle,
-  ShoppingBag,
   X,
 } from "lucide-react";
+import { FishBagIcon } from "./BrandGlyphs";
 import {
   FARM_DATA,
   type CategoryId,
@@ -219,8 +219,8 @@ export function GalleryClient() {
                     }}
                     className="mfh-btn inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[7px] bg-[#ab1076] px-4 text-[13px] font-semibold text-white"
                   >
-                    <ShoppingBag className="h-4 w-4" />
-                    <span>{lang === "ml" ? "കാർട്ടിൽ ചേർക്കൂ" : "Add to cart"}</span>
+                    <FishBagIcon className="h-4.5 w-4.5" />
+                    <span>{lang === "ml" ? "ബാഗിൽ ചേർക്കൂ" : "Add to bag"}</span>
                   </button>
                   <a
                     href={buildFishWhatsAppUrl(activeItem.name, activeItem.price)}

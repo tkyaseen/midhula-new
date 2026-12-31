@@ -1,9 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, MessageCircle, ShoppingBag } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { FARM_DATA, buildWhatsAppUrl } from "@/data/farmData";
 import { formatRupees } from "@/lib/cartUtils";
+import { FishBagIcon } from "./BrandGlyphs";
 import { useStore } from "./StoreProvider";
 
 export function MobileQuickBar() {
@@ -25,12 +26,12 @@ export function MobileQuickBar() {
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
             onClick={() => setCartOpen(true)}
-            className="mfh-btn pointer-events-auto flex h-12 w-full cursor-pointer items-center justify-between rounded-[16px] border border-white/20 bg-[#ab1076]/95 px-4 text-white shadow-[0_14px_34px_rgba(0,0,0,0.48)] backdrop-blur-md"
+            className="mfh-btn pointer-events-auto flex h-12 w-full cursor-pointer items-center justify-between rounded-[16px] border border-white/25 bg-[#ab1076]/95 px-4 text-white shadow-[0_14px_34px_rgba(0,0,0,0.48)] backdrop-blur-md"
           >
             <div className="flex items-center gap-2.5 text-[13.5px] font-bold">
-              <ShoppingBag className="h-4.5 w-4.5 shrink-0" />
+              <FishBagIcon className="h-5 w-5 shrink-0" />
               <span className="tabular-nums">
-                {totalUnits} {lang === "ml" ? "ഇനങ്ങൾ" : totalUnits === 1 ? "item" : "items"}
+                {totalUnits} {lang === "ml" ? "ബാഗിൽ" : totalUnits === 1 ? "in bag" : "in bag"}
               </span>
               {subtotal > 0 && (
                 <span className="font-semibold tabular-nums text-white/90">
@@ -39,7 +40,7 @@ export function MobileQuickBar() {
               )}
             </div>
             <span className="inline-flex items-center gap-1 text-[13px] font-bold">
-              {lang === "ml" ? "കാർട്ട് തുറക്കൂ" : "View & order"}
+              {lang === "ml" ? "ഓർഡർ ചെയ്യൂ" : "Open bag"}
               <ArrowRight className="h-4 w-4" />
             </span>
           </motion.button>

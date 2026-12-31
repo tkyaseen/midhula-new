@@ -171,8 +171,8 @@ export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
         </div>
       )}
 
-      <div className="mt-auto flex flex-col gap-2 pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[12px] text-[var(--text-muted)]">
+      <div className="mt-5 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-[12.5px] font-medium text-[var(--text-muted)]">
           {lang === "ml"
             ? `${activeInterest.ml} · ${activeBudget.ml}${pinOrCity.trim() ? ` · ${pinOrCity.trim()}` : ""}`
             : `Ready: ${activeInterest.en} · ${activeBudget.en}${pinOrCity.trim() ? ` · ${pinOrCity.trim()}` : ""}`}
@@ -189,6 +189,37 @@ export function LeadQuoteWidget({ compact = false }: LeadQuoteWidgetProps) {
           <ArrowUpRight className="h-4 w-4 shrink-0" />
         </a>
       </div>
+
+      {!compact && (
+        <div className="mt-5 grid grid-cols-1 gap-2 border-t border-[var(--border-subtle)] pt-4 sm:grid-cols-3">
+          {[
+            {
+              title: lang === "ml" ? "തത്സമയ ലഭ്യത" : "Live stock check",
+              sub: lang === "ml" ? "ഇന്നത്തെ ബാച്ച് ഉറപ്പാക്കാം" : "Confirm current farm batch first",
+            },
+            {
+              title: lang === "ml" ? "വിലയും കൊറിയറും" : "Exact courier quote",
+              sub: lang === "ml" ? "നിങ്ങളുടെ പിൻ കോഡിലേക്ക്" : "Calculated for your PIN code",
+            },
+            {
+              title: lang === "ml" ? "നേരിട്ടുള്ള ചാറ്റ്" : "Direct with the family",
+              sub: lang === "ml" ? "+91 81291 20437" : "No middlemen · +91 81291 20437",
+            },
+          ].map((note) => (
+            <div
+              key={note.title}
+              className="rounded-[12px] border border-[var(--glass-border)] bg-[var(--glass-pill)] px-3 py-2.5"
+            >
+              <p className="text-[12.5px] font-bold text-[var(--text-primary)]">
+                {note.title}
+              </p>
+              <p className="mt-0.5 text-[11.5px] text-[var(--text-muted)]">
+                {note.sub}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

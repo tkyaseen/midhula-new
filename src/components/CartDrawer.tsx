@@ -7,12 +7,11 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   Minus,
   Plus,
-  ShoppingBag,
   Trash2,
   X,
   MessageCircle,
-  LayoutGrid,
 } from "lucide-react";
+import { FishBagIcon } from "./BrandGlyphs";
 import {
   buildBulkOrderWhatsAppUrl,
   formatRupees,
@@ -89,9 +88,9 @@ export function CartDrawer() {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-4">
               <div className="flex items-center gap-2.5">
-                <ShoppingBag className="h-5 w-5 text-[var(--accent-magenta-text)]" />
+                <FishBagIcon className="h-5.5 w-5.5 text-[var(--accent-aqua-text)]" />
                 <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold">
-                  {lang === "ml" ? "ഓർഡർ കാർട്ട്" : "Your order cart"}
+                  {lang === "ml" ? "ഫിഷ് പാക്കിംഗ് ബാഗ്" : "Your packing bag"}
                 </h2>
                 {totalUnits > 0 && (
                   <span className="rounded-full bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-bold tabular-nums text-[var(--text-secondary)]">
@@ -103,7 +102,7 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={() => setCartOpen(false)}
-                aria-label="Close cart"
+                aria-label="Close packing bag"
                 className="mfh-btn flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] hover:bg-[var(--bg-elevated-2)]"
               >
                 <X className="h-4 w-4" />
@@ -114,21 +113,21 @@ export function CartDrawer() {
             <div className="flex-1 overflow-y-auto px-5 py-4">
               {cartEntries.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)]">
-                    <ShoppingBag className="h-7 w-7" />
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-pill)] text-[var(--accent-aqua-text)]">
+                    <FishBagIcon className="h-8 w-8" />
                   </div>
                   <h3 className="mt-4 font-[family-name:var(--font-heading)] text-lg font-bold">
-                    {lang === "ml" ? "കാർട്ട് ഒഴിഞ്ഞിരിക്കുന്നു" : "Your cart is empty"}
+                    {lang === "ml" ? "ബാഗ് ഒഴിഞ്ഞിരിക്കുന്നു" : "Your fish bag is empty"}
                   </h3>
                   <p className="mt-1.5 max-w-[28ch] text-[13.5px] text-[var(--text-muted)]">
                     {lang === "ml"
                       ? "ഇഷ്ടമുള്ള മീനുകൾ ചേർത്ത് ഒരൊറ്റ വാട്സാപ്പ് മെസ്സേജിൽ ഓർഡർ ചെയ്യൂ."
-                      : "Add fish, plants or food and order everything together in one WhatsApp message."}
+                      : "Add fish, plants or food to pack together in one WhatsApp order."}
                   </p>
                   <Link
                     href="/catalogue"
                     onClick={() => setCartOpen(false)}
-                    className="mfh-btn mt-5 inline-flex h-10 items-center rounded-[7px] bg-[var(--accent-magenta)] px-5 text-[13.5px] font-semibold text-white"
+                    className="mfh-btn mt-5 inline-flex h-10.5 items-center rounded-[11px] bg-[var(--accent-magenta)] px-5 text-[13.5px] font-bold text-white"
                   >
                     {lang === "ml" ? "കാറ്റലോഗ് കാണൂ" : "Browse catalogue"}
                   </Link>
@@ -158,8 +157,8 @@ export function CartDrawer() {
                                 className="object-cover"
                               />
                             ) : (
-                              <div className="flex h-full w-full items-center justify-center text-[var(--text-muted)]">
-                                <LayoutGrid className="h-5 w-5" />
+                              <div className="flex h-full w-full items-center justify-center text-[var(--accent-aqua-text)]/75">
+                                <FishBagIcon className="h-6 w-6" />
                               </div>
                             )}
                           </div>
@@ -276,8 +275,8 @@ export function CartDrawer() {
                   <MessageCircle className="h-5 w-5 shrink-0" />
                   <span>
                     {lang === "ml"
-                      ? `എല്ലാം വാട്സാപ്പിൽ ഓർഡർ ചെയ്യൂ (${totalUnits})`
-                      : `Order all on WhatsApp (${totalUnits})`}
+                      ? `ബാഗിലുള്ളതെല്ലാം വാട്സാപ്പിൽ (${totalUnits})`
+                      : `Order all in bag on WhatsApp (${totalUnits})`}
                   </span>
                 </a>
 
@@ -286,7 +285,7 @@ export function CartDrawer() {
                   onClick={clearCart}
                   className="mt-2.5 w-full cursor-pointer py-1 text-center text-[12px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 >
-                  {lang === "ml" ? "കാർട്ട് കാലിയാക്കുക" : "Clear cart"}
+                  {lang === "ml" ? "ബാഗ് കാലിയാക്കുക" : "Clear packing bag"}
                 </button>
               </div>
             )}
