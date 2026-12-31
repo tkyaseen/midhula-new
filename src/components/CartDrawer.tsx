@@ -9,9 +9,8 @@ import {
   Plus,
   Trash2,
   X,
-  MessageCircle,
 } from "lucide-react";
-import { FishBagIcon } from "./BrandGlyphs";
+import { FishBagIcon, WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
 import {
   buildBulkOrderWhatsAppUrl,
   formatRupees,

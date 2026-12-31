@@ -2,9 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { FARM_DATA, buildWhatsAppUrl } from "@/data/farmData";
-import { InstagramGlyph as Instagram } from "./BrandGlyphs";
+import {
+  InstagramGlyph as Instagram,
+  WhatsAppGlyph as MessageCircle,
+} from "./BrandGlyphs";
 import { useStore } from "./StoreProvider";
 
 export function SiteFooter() {

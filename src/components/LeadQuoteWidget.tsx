@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowUpRight, MapPin, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowUpRight, MapPin, Sparkles } from "lucide-react";
 import { buildWhatsAppUrl } from "@/data/farmData";
+import { WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
 import { useStore } from "./StoreProvider";
 
 const INTEREST_OPTIONS = [

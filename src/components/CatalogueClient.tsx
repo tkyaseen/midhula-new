@@ -7,11 +7,11 @@ import {
   ArrowUpDown,
   ArrowUpRight,
   LayoutGrid,
-  MessageCircle,
   Search,
   Tag,
   X,
 } from "lucide-react";
+import { WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
 import {
   FARM_DATA,
   type CategoryId,

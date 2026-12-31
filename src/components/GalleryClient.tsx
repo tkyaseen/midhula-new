@@ -6,10 +6,9 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   ChevronLeft,
   ChevronRight,
-  MessageCircle,
   X,
 } from "lucide-react";
-import { FishBagIcon } from "./BrandGlyphs";
+import { FishBagIcon, WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
 import {
   FARM_DATA,
   type CategoryId,

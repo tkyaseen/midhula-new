@@ -174,7 +174,7 @@ export const FARM_DATA = {
       "നൂലുവള്ളി, മുപ്ലിയം-ചെമ്പൂച്ചിറ റോഡ്",
       "ചെമ്പൂച്ചിറ, തൃശ്ശൂർ, കേരളം 680684",
     ],
-    siteUrl: "https://midhulafarmhut.vercel.app",
+    siteUrl: "https://midhula-new.vercel.app",
     logoPath: "/images/brand/logo-mark.webp",
     logoPngPath: "/images/brand/logo-transparent.png",
     ogImagePath: "/images/brand/og-image.jpg",

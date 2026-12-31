@@ -4,8 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { FARM_DATA, buildWhatsAppUrl } from "@/data/farmData";
+import { WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
 import { useStore } from "./StoreProvider";
 
 export function JourneyClient() {
@@ -48,7 +49,7 @@ export function JourneyClient() {
           >
             <motion.div
               style={{ scaleY: reducedMotion ? 1 : lineScale }}
-              className="h-full w-full origin-top bg-gradient-to-b from-[#e11d9c] via-[#0f8f11] to-[#3b4ff5]"
+              className="h-full w-full origin-top bg-gradient-to-b from-[#9be15d] via-[#16a34a] to-[#0ea5e9]"
             />
           </div>
 
@@ -63,7 +64,7 @@ export function JourneyClient() {
                 className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-12"
               >
                 <div
-                  className={`mfh-img-bg relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-[var(--border-strong)] shadow-[var(--shadow-card)] lg:col-span-7 ${
+                  className={`mfh-img-bg relative aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-[var(--border-subtle)] lg:col-span-7 ${
                     idx % 2 === 1 ? "lg:order-2" : ""
                   }`}
                 >
@@ -74,13 +75,13 @@ export function JourneyClient() {
                     sizes="(max-width: 1023px) 94vw, 56vw"
                     className="object-cover"
                   />
-                  <span className="absolute bottom-3 left-3 rounded-[4px] bg-black/75 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-xs">
+                  <span className="absolute bottom-3 left-3 rounded-full bg-black/75 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
                     {step.caption[lang]}
                   </span>
                 </div>
 
                 <div className={`lg:col-span-5 ${idx % 2 === 1 ? "lg:order-1" : ""}`}>
-                  <span className="font-mono text-xs font-bold tracking-widest text-[var(--accent-magenta-text)]">
+                  <span className="font-mono text-xs font-semibold tracking-widest text-[var(--accent-green-text)]">
                     STEP {step.stepNumber} / 0{FARM_DATA.journey.steps.length}
                   </span>
                   <h2 className="mt-2 font-[family-name:var(--font-heading)] text-[clamp(1.5rem,2.8vw,2.35rem)] font-bold leading-tight text-[var(--text-primary)]">
@@ -108,7 +109,7 @@ export function JourneyClient() {
           <div className="mt-5 flex shrink-0 flex-wrap gap-3 sm:mt-0">
             <Link
               href="/catalogue"
-              className="mfh-btn inline-flex h-11 items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] px-4 text-[13.5px] font-semibold text-[var(--text-primary)]"
+              className="mfh-btn inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4.5 text-[13.5px] font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
             >
               <span>{lang === "ml" ? "കാറ്റലോഗ്" : "Browse catalogue"}</span>
               <ArrowRight className="h-4 w-4" />
@@ -117,7 +118,7 @@ export function JourneyClient() {
               href={buildWhatsAppUrl(FARM_DATA.hero.defaultWhatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mfh-btn inline-flex h-11 items-center gap-2 rounded-[8px] bg-[#0b7a0e] px-4 text-[13.5px] font-semibold text-white"
+              className="mfh-pill-primary inline-flex h-11 items-center gap-2 rounded-full px-5 text-[13.5px] font-semibold"
             >
               <MessageCircle className="h-4 w-4" />
               <span>{FARM_DATA.nav.whatsapp[lang]}</span>

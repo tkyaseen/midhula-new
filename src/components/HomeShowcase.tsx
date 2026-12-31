@@ -11,7 +11,6 @@ import {
   ChevronLeft,
   ChevronRight,
   MapPin,
-  MessageCircle,
   Phone,
   Play,
   Truck,
@@ -25,6 +24,7 @@ import {
   FishBagIcon,
   InstagramGlyph as Instagram,
   PondRippleIcon,
+  WhatsAppGlyph as MessageCircle,
 } from "./BrandGlyphs";
 import { LeadQuoteWidget } from "./LeadQuoteWidget";
 import { ProductCard } from "./ProductCard";
@@ -118,14 +118,14 @@ export function HomeShowcase() {
       >
         <div className="mfh-container relative flex min-h-[calc(100svh-84px)] max-h-[880px] flex-col justify-between py-6 sm:py-10 lg:py-12">
           {/* Betta hero media */}
-          <div className="relative -mx-[clamp(1rem,2.8vw,3rem)] h-[36svh] w-[calc(100%+2*clamp(1rem,2.8vw,3rem))] shrink-0 sm:h-[42svh] lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:h-full lg:w-[60%]">
+          <div className="relative -mx-[clamp(1rem,2.4vw,2.5rem)] h-[36svh] w-[calc(100%+2*clamp(1rem,2.4vw,2.5rem))] shrink-0 sm:h-[42svh] lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:h-full lg:w-[58%]">
             {reducedMotion ? (
               <Image
                 src={FARM_DATA.business.heroPosterPath}
                 alt={FARM_DATA.hero.posterAlt[lang]}
                 fill
                 priority
-                sizes="(max-width: 1023px) 100vw, 60vw"
+                sizes="(max-width: 1023px) 100vw, 58vw"
                 className="object-cover object-[66%_center]"
               />
             ) : (
@@ -155,7 +155,7 @@ export function HomeShowcase() {
             initial={{ opacity: 1, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 max-w-[min(92vw,640px)] pb-4 pt-2 lg:py-8"
+            className="relative z-10 max-w-[min(92vw,720px)] pb-4 pt-2 lg:py-8"
           >
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#a2a8a1]">
               <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#9be15d] align-middle" />

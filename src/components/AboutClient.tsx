@@ -8,7 +8,6 @@ import {
   ArrowUpRight,
   Check,
   MapPin,
-  MessageCircle,
   Play,
   Truck,
 } from "lucide-react";
@@ -17,6 +16,7 @@ import {
   FishBagIcon,
   InstagramGlyph as Instagram,
   PondRippleIcon,
+  WhatsAppGlyph as MessageCircle,
 } from "./BrandGlyphs";
 import { LeadQuoteWidget } from "./LeadQuoteWidget";
 import { SpotlightCard } from "./SpotlightCard";

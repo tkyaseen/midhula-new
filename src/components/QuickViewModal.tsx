@@ -6,12 +6,11 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   Check,
   LayoutGrid,
-  MessageCircle,
   Minus,
   Plus,
   X,
 } from "lucide-react";
-import { FishBagIcon } from "./BrandGlyphs";
+import { FishBagIcon, WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
 import { FARM_DATA, buildFishWhatsAppUrl } from "@/data/farmData";
 import { useStore } from "./StoreProvider";
 

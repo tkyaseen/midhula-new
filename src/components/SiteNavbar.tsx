@@ -11,7 +11,6 @@ import {
   LayoutGrid,
   MapPin,
   Menu,
-  MessageCircle,
   Moon,
   Search,
   Sun,
@@ -22,7 +21,7 @@ import {
   type CategoryId,
   buildWhatsAppUrl,
 } from "@/data/farmData";
-import { FishBagIcon, PondRippleIcon } from "./BrandGlyphs";
+import { FishBagIcon, PondRippleIcon, WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
 import { ScrollFishPondBar } from "./ScrollFishPondBar";
 import { SearchModal } from "./SearchModal";
 import { useStore } from "./StoreProvider";

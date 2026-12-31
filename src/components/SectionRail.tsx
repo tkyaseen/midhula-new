@@ -51,10 +51,10 @@ export function SectionRail() {
   return (
     <aside
       aria-label="Page sections"
-      className="pointer-events-none fixed right-4 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-end gap-2.5 2xl:right-6 xl:flex"
+      className="pointer-events-none fixed right-2 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-end gap-2 xl:flex"
     >
-      <div className="mfh-glass pointer-events-auto rounded-full border border-[var(--border-subtle)] bg-[var(--bg-header)] px-2.5 py-1 font-mono text-[10px] font-medium tabular-nums tracking-wider text-[var(--text-secondary)]">
-        0{activeIdx + 1} / 0{SECTIONS.length}
+      <div className="mfh-glass pointer-events-auto rounded-full border border-[var(--border-subtle)] bg-[var(--bg-header)] px-2 py-0.5 font-mono text-[9.5px] font-medium tabular-nums tracking-wider text-[var(--text-secondary)]">
+        0{activeIdx + 1}/0{SECTIONS.length}
       </div>
 
       <div className="pointer-events-auto flex flex-col items-end gap-2 pr-1">

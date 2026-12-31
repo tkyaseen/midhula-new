@@ -1,10 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { FARM_DATA, buildWhatsAppUrl } from "@/data/farmData";
 import { formatRupees } from "@/lib/cartUtils";
-import { FishBagIcon } from "./BrandGlyphs";
+import { FishBagIcon, WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
 import { useStore } from "./StoreProvider";
 
 export function MobileQuickBar() {

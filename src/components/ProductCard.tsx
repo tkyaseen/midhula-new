@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { Fish, MessageCircle, Minus, Plus } from "lucide-react";
+import { Fish, Minus, Plus } from "lucide-react";
 import {
   FARM_DATA,
   type FishItem,
   buildFishWhatsAppUrl,
 } from "@/data/farmData";
-import { FishBagIcon } from "./BrandGlyphs";
+import { FishBagIcon, WhatsAppGlyph as MessageCircle } from "./BrandGlyphs";
 import { useStore } from "./StoreProvider";
 
 interface ProductCardProps {
